@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M Magazine — 文字浴UI/UX コンポーネント・ショーケース</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-charcoal: #4E454A;
+    --color-red: #E35E44;
+    --color-dark-purple: #533D7B;
+    --color-purple: #AD66A8;
+    --color-blue: #7BADE4;
+    --color-white: #FFFFFF;
+    --color-cream: #FFF8DC;
+
+    --font-en: 'Fraunces', serif;
+    --font-jp-serif: 'Noto Serif JP', serif;
+    --font-jp-sans: 'Noto Sans JP', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #F7F5F9;
+    color: var(--color-charcoal);
+    font-family: var(--font-jp-sans);
+    line-height: 1.7;
+    padding-bottom: 80px;
+  }
+
+  /* =========================================================
+     HEADER
+     ========================================================= */
+  .catalog-header {
+    background: var(--color-white);
+    border-bottom: 1px solid rgba(83, 61, 123, 0.12);
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .catalog-kicker {
+    font-family: var(--font-en);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--color-red);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .catalog-title {
+    font-family: var(--font-jp-serif);
+    font-size: clamp(20px, 5vw, 28px);
+    color: var(--color-dark-purple);
+    margin-bottom: 8px;
+  }
+
+  .catalog-desc {
+    font-size: 13px;
+    color: #6E656A;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* =========================================================
+     CATEGORY FILTER TABS
+     ========================================================= */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 960px;
+    margin: 24px auto 0;
+    padding: 0 16px;
+  }
+
+  .filter-tab {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(83, 61, 123, 0.22);
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .filter-tab:hover {
+    border-color: var(--color-dark-purple);
+    color: var(--color-dark-purple);
+  }
+
+  .filter-tab.is-active {
+    background: var(--color-dark-purple);
+    color: var(--color-white);
+    border-color: var(--color-dark-purple);
+    box-shadow: 0 4px 12px rgba(83, 61, 123, 0.2);
+  }
+
+  /* =========================================================
+     CATEGORY SECTION & SHOWCASE GRID
+     ========================================================= */
+  .category-section {
+    max-width: 1120px;
+    margin: 36px auto 0;
+    padding: 0 16px;
+  }
+
+  .category-section.is-hidden {
+    display: none;
+  }
+
+  .category-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(83, 61, 123, 0.14);
+  }
+
+  .category-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .category-badge {
+    font-family: var(--font-en);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: var(--color-dark-purple);
+    color: var(--color-white);
+  }
+
+  .category-title {
+    font-family: var(--font-jp-serif);
+    font-size: 19px;
+    color: var(--color-dark-purple);
+  }
+
+  .category-note {
+    font-size: 12px;
+    color: #6E656A;
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .comp-card {
+    background: var(--color-white);
+    border-radius: 24px;
+    border: 1px solid rgba(83, 61, 123, 0.14);
+    box-shadow: 0 12px 32px rgba(78, 69, 74, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-head {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid rgba(78, 69, 74, 0.08);
+  }
+
+  .card-tag {
+    font-family: var(--font-en);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-red);
+    display: block;
+  }
+
+  .card-title {
+    font-family: var(--font-jp-serif);
+    font-size: 18px;
+    color: var(--color-charcoal);
+    margin: 2px 0 4px;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: #776E73;
+    margin-bottom: 10px;
+  }
+
+  /* 比較用スペックチップ */
+  .spec-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .spec-chip {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #F4F0F7;
+    color: var(--color-dark-purple);
+    font-weight: 500;
+  }
+
+  .spec-chip.is-place {
+    background: #FDF2EF;
+    color: var(--color-red);
+    font-weight: 700;
+  }
+
+  /* アニメーション実演ステージ（カード内独立空間） */
+  .stage-box {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    background: #FAF8FC;
+    border-bottom: 1px solid rgba(78, 69, 74, 0.08);
+    user-select: none;
+  }
+
+  /* パラメータ調整パネル */
+  .param-panel {
+    padding: 16px 22px 20px;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .param-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .param-label-wrap {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-charcoal);
+  }
+
+  .param-val {
+    font-family: var(--font-en);
+    font-weight: 700;
+    color: var(--color-dark-purple);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--color-dark-purple);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .mini-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(83, 61, 123, 0.28);
+    background: #F6F2F9;
+    color: var(--color-dark-purple);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: all 0.2s ease;
+  }
+
+  .mini-btn.is-active,
+  .mini-btn:active {
+    background: var(--color-dark-purple);
+    color: #FFFFFF;
+  }
+
+  /* =========================================================
+     01. 縦書き歌詞シャワー (Lyric Rain)
+     ========================================================= */
+  .rain-stage {
+    transition: background 0.4s ease;
+  }
+  .rain-stage.is-night {
+    background: #1B1426;
+  }
+  .rain-item {
+    position: absolute;
+    top: -60%;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: var(--font-jp-serif);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--color-dark-purple);
+    white-space: nowrap;
+    animation: cardRainFall linear infinite;
+  }
+  .rain-stage.is-night .rain-item {
+    color: #FFB8D9;
+    text-shadow: 0 0 10px rgba(227, 94, 68, 0.7);
+  }
+  @keyframes cardRainFall {
+    0% { transform: translateY(-20%); }
+    100% { transform: translateY(340px); }
+  }
+
+  /* =========================================================
+     02. 3Dワードトンネル (Z-Space Tunnel)
+     ========================================================= */
+  .tunnel-stage {
+    background: radial-gradient(circle at center, #332549 0%, #161020 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: var(--tunnel-persp, 480px);
+  }
+  .tunnel-item {
+    position: absolute;
+    font-family: var(--font-jp-serif);
+    font-weight: 700;
+    font-size: 17px;
+    color: #FFF2FA;
+    white-space: nowrap;
+    text-shadow: 0 0 12px rgba(227, 94, 68, 0.9);
+    animation: cardTunnelFly var(--tunnel-dur, 5s) linear infinite;
+    opacity: 0;
+  }
+  @keyframes cardTunnelFly {
+    0% {
+      transform: translate3d(var(--tx), var(--ty), -420px) scale(0.3);
+      opacity: 0;
+    }
+    20% { opacity: 0.95; }
+    85% { opacity: 1; }
+    100% {
+      transform: translate3d(calc(var(--tx) * 1.4), calc(var(--ty) * 1.4), 260px) scale(1.55);
+      opacity: 0;
+    }
+  }
+
+  /* =========================================================
+     03. 夕暮れスポットライト・マスク (Spotlight Reveal)
+     ========================================================= */
+  .spot-stage {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: crosshair;
+    --sx: 50%;
+    --sy: 50%;
+    --s-radius: 95px;
+    --s-base-alpha: 0.18;
+  }
+  .spot-base {
+    font-family: var(--font-jp-serif);
+    font-size: 15px;
+    line-height: 2.1;
+    color: rgba(83, 61, 123, var(--s-base-alpha));
+  }
+  .spot-reveal {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-family: var(--font-jp-serif);
+    font-size: 15px;
+    line-height: 2.1;
+    font-weight: 700;
+    background: linear-gradient(120deg, #533D7B, #AD66A8, #E35E44);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(circle var(--s-radius) at var(--sx) var(--sy), #000 35%, transparent 100%);
+    mask-image: radial-gradient(circle var(--s-radius) at var(--sx) var(--sy), #000 35%, transparent 100%);
+  }
+  .spot-guide {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-size: 11px;
+    color: var(--color-purple);
+  }
+
+  /* =========================================================
+     04. 字間拡散フェード (Tracking Dissolve)
+     ========================================================= */
+  .dissolve-stage {
+    background: var(--color-cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    --d-spacing: 0.36em;
+    --d-blur: 5px;
+  }
+  .dissolve-text {
+    font-family: var(--font-jp-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-dark-purple);
+    letter-spacing: 0.06em;
+    transition: letter-spacing 0.85s ease, opacity 0.8s ease, filter 0.8s ease;
+  }
+  .dissolve-text.is-out {
+    letter-spacing: var(--d-spacing);
+    opacity: 0;
+    filter: blur(var(--d-blur));
+  }
+  .dissolve-meta {
+    font-size: 12px;
+    color: var(--color-red);
+    margin-top: 8px;
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     05. キネティック・マーキー帯 (Kinetic Ribbon)
+     ========================================================= */
+  .marquee-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    background: #F4EFF8;
+    --m-speed: 18s;
+    --m-angle: -3deg;
+  }
+  .ribbon-band {
+    width: 140%;
+    margin-left: -20%;
+    padding: 10px 0;
+    background: var(--color-white);
+    border-top: 1px solid rgba(83, 61, 123, 0.2);
+    border-bottom: 1px solid rgba(83, 61, 123, 0.2);
+    transform: rotate(var(--m-angle));
+    overflow: hidden;
+  }
+  .ribbon-track {
+    display: flex;
+    width: max-content;
+    font-family: var(--font-jp-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-dark-purple);
+    letter-spacing: 0.14em;
+    animation: ribbonSlide var(--m-speed) linear infinite;
+  }
+  .ribbon-band.is-rev .ribbon-track {
+    color: var(--color-red);
+    font-size: 13px;
+    animation-direction: reverse;
+  }
+  @keyframes ribbonSlide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* =========================================================
+     06. 横書き歌詞シャワー (Horizontal Lyric Rain)
+     ========================================================= */
+  .horiz-rain-stage {
+    background: #FAF8FC;
+    transition: background 0.4s ease;
+  }
+  .horiz-rain-stage.is-dusk {
+    background: linear-gradient(180deg, #F3ECF8 0%, #FCEEE9 100%);
+  }
+  .horiz-rain-item {
+    position: absolute;
+    top: -40px;
+    font-family: var(--font-jp-serif);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--color-charcoal);
+    white-space: nowrap;
+    animation: horizFall linear infinite;
+  }
+  @keyframes horizFall {
+    0% { transform: translateY(-20px); opacity: 0; }
+    15% { opacity: 0.85; }
+    85% { opacity: 0.85; }
+    100% { transform: translateY(280px); opacity: 0; }
+  }
+
+  /* =========================================================
+     07. 単語・断片のランダム降雨 (Random Word Scatter Rain)
+     ========================================================= */
+  .word-drop-stage {
+    background: var(--color-white);
+    --word-tilt: 4deg;
+  }
+  .word-drop-item {
+    position: absolute;
+    top: -40px;
+    font-family: var(--font-jp-serif);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    animation: wordScatterFall ease-in infinite;
+  }
+  @keyframes wordScatterFall {
+    0% {
+      transform: translateY(-24px) rotate(calc(var(--w-dir, 1) * var(--word-tilt) * -1));
+      opacity: 0;
+    }
+    18% { opacity: 0.9; }
+    82% { opacity: 0.9; }
+    100% {
+      transform: translateY(280px) rotate(calc(var(--w-dir, 1) * var(--word-tilt)));
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="catalog-header">
+  <span class="catalog-kicker">M MAGAZINE / MOTION SPECIFICATION</span>
+  <h1 class="catalog-title">キリンジZINE「文字浴」UI/UX ショーケース</h1>
+  <p class="catalog-desc">
+    各アニメーションを「表現の役割」ごとに3分類しました。タブで絞り込んだり、同じカテゴリー内のスライダーを揃えて動きの違いを比較できます。
+  </p>
+</header>
+
+<!-- カテゴリー切替フィルター -->
+<nav class="filter-bar" aria-label="アニメーション分類フィルター">
+  <button type="button" class="filter-tab is-active" data-filter="all">すべて表示（7種）</button>
+  <button type="button" class="filter-tab" data-filter="rain">A. 降雨・散布系（3種比較）</button>
+  <button type="button" class="filter-tab" data-filter="space">B. 空間・流れ系（2種比較）</button>
+  <button type="button" class="filter-tab" data-filter="emotion">C. 余韻・操作系（2種比較）</button>
+</nav>
+
+<main>
+
+  <!-- =========================================================
+       CATEGORY A: 降雨・散布系（縦書き・横書き・単語の比較）
+       ========================================================= -->
+  <section class="category-section" data-category="rain">
+    <div class="category-header">
+      <div class="category-title-wrap">
+        <span class="category-badge">CATEGORY A</span>
+        <h2 class="category-title">降雨・散布系（言葉を浴びる背景演出）</h2>
+      </div>
+      <p class="category-note">「縦書き」「横書き」「単語のみ」の3パターンを並べて可読性と密度を比較できます</p>
+    </div>
+
+    <div class="showcase-grid">
+      <!-- CARD A-1: 縦書き歌詞シャワー -->
+      <article class="comp-card">
+        <div class="card-head">
+          <span class="card-tag">A-01 / VERTICAL LYRIC RAIN</span>
+          <h3 class="card-title">縦書き歌詞シャワー</h3>
+          <p class="card-sub">日本文学・ライナーノーツの情緒が最も強く出る縦組み降雨</p>
+          <div class="spec-chips">
+            <span class="spec-chip is-place">推奨: 背景全体・文字浴モード</span>
+            <span class="spec-chip">情緒感: ★★★</span>
+            <span class="spec-chip">可読性: ★★☆</span>
+          </div>
+        </div>
+
+        <div class="stage-box rain-stage" id="rainStage"></div>
+
+        <div class="param-panel">
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>落下スピード（1周の秒数）</span>
+              <span class="param-val" id="rainSpeedVal">6.0s</span>
+            </div>
+            <input type="range" id="rainSpeed" min="2" max="14" step="0.5" value="6">
+          </div>
+
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>言葉の密度（降り注ぐ本数）</span>
+              <span class="param-val" id="rainCountVal">8本</span>
+            </div>
+            <input type="range" id="rainCount" min="3" max="16" step="1" value="8">
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="mini-btn is-active" id="rainDayBtn">昼・夕暮れ（白背景）</button>
+            <button type="button" class="mini-btn" id="rainNightBtn">夜・文字浴（闇背景）</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD A-2: 横書き歌詞シャワー -->
+      <article class="comp-card">
+        <div class="card-head">
+          <span class="card-tag">A-02 / HORIZONTAL LYRIC RAIN</span>
+          <h3 class="card-title">横書き歌詞シャワー</h3>
+          <p class="card-sub">フレーズのまとまりを水平のまま降らせ、意味がスッと頭に入る設計</p>
+          <div class="spec-chips">
+            <span class="spec-chip is-place">推奨: セクション余白・カード背面</span>
+            <span class="spec-chip">情緒感: ★★☆</span>
+            <span class="spec-chip">可読性: ★★★</span>
+          </div>
+        </div>
+
+        <div class="stage-box horiz-rain-stage" id="horizRainStage"></div>
+
+        <div class="param-panel">
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>落下スピード（1周の秒数）</span>
+              <span class="param-val" id="horizSpeedVal">7.0s</span>
+            </div>
+            <input type="range" id="horizSpeed" min="3" max="15" step="0.5" value="7">
+          </div>
+
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>行の密度（本数）</span>
+              <span class="param-val" id="horizCountVal">7行</span>
+            </div>
+            <input type="range" id="horizCount" min="3" max="14" step="1" value="7">
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="mini-btn is-active" id="horizPaperBtn">紙面ホワイト</button>
+            <button type="button" class="mini-btn" id="horizDuskBtn">夕暮れグラデーション</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD A-3: 単語・断片のランダム降雨 -->
+      <article class="comp-card">
+        <div class="card-head">
+          <span class="card-tag">A-03 / RANDOM WORD RAIN</span>
+          <h3 class="card-title">単語・断片のランダム降雨</h3>
+          <p class="card-sub">象徴的なキーワードだけがZINEカラーと微細な傾きで舞い落ちる演出</p>
+          <div class="spec-chips">
+            <span class="spec-chip is-place">推奨: 04 VISUAL・FV周辺</span>
+            <span class="spec-chip">軽やかさ: ★★★</span>
+            <span class="spec-chip">邪魔しにくさ: ★★★</span>
+          </div>
+        </div>
+
+        <div class="stage-box word-drop-stage" id="wordDropStage"></div>
+
+        <div class="param-panel">
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>舞い落ちる速さ</span>
+              <span class="param-val" id="wordSpeedVal">5.5s</span>
+            </div>
+            <input type="range" id="wordSpeed" min="2.5" max="12" step="0.5" value="5.5">
+          </div>
+
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>単語の密度（個数）</span>
+              <span class="param-val" id="wordCountVal">12語</span>
+            </div>
+            <input type="range" id="wordCount" min="4" max="24" step="2" value="12">
+          </div>
+
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>紙片の傾き幅（最大角度）</span>
+              <span class="param-val" id="wordTiltVal">4deg</span>
+            </div>
+            <input type="range" id="wordTilt" min="0" max="12" step="1" value="4">
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CATEGORY B: 空間・流れ系（奥行きとリズムを作る演出）
+       ========================================================= -->
+  <section class="category-section" data-category="space">
+    <div class="category-header">
+      <div class="category-title-wrap">
+        <span class="category-badge">CATEGORY B</span>
+        <h2 class="category-title">空間・流れ系（Z軸の奥行き＆水平リズム）</h2>
+      </div>
+      <p class="category-note">「手前に迫る立体感」と「横に流れる誌面リズム」の2方向を比較できます</p>
+    </div>
+
+    <div class="showcase-grid">
+      <!-- CARD B-1: 3Dワードトンネル -->
+      <article class="comp-card">
+        <div class="card-head">
+          <span class="card-tag">B-01 / Z-SPACE TUNNEL</span>
+          <h3 class="card-title">3Dワードトンネル</h3>
+          <p class="card-sub">画面の奥底から手前へ向かって歌詞が立体的に迫る空間演出</p>
+          <div class="spec-chips">
+            <span class="spec-chip is-place">推奨: FV導入・特別演出枠</span>
+            <span class="spec-chip">没入感: ★★★</span>
+            <span class="spec-chip">主張の強さ: 高</span>
+          </div>
+        </div>
+
+        <div class="stage-box tunnel-stage" id="tunnelStage"></div>
+
+        <div class="param-panel">
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>飛来スピード</span>
+              <span class="param-val" id="tunnelSpeedVal">5.0s</span>
+            </div>
+            <input type="range" id="tunnelSpeed" min="2" max="10" step="0.5" value="5">
+          </div>
+
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>遠近感の強さ（Perspective）</span>
+              <span class="param-val" id="tunnelPerspVal">480px</span>
+            </div>
+            <input type="range" id="tunnelPersp" min="220" max="900" step="20" value="480">
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD B-2: キネティック・マーキー帯 -->
+      <article class="comp-card">
+        <div class="card-head">
+          <span class="card-tag">B-02 / KINETIC RIBBON</span>
+          <h3 class="card-title">キネティック・マーキー帯</h3>
+          <p class="card-sub">セクションの境界を斜めに横切る双方向無限スクロール帯</p>
+          <div class="spec-chips">
+            <span class="spec-chip is-place">推奨: 章の区切り・見出し帯</span>
+            <span class="spec-chip">雑誌らしさ: ★★★</span>
+            <span class="spec-chip">主張の強さ: 中</span>
+          </div>
+        </div>
+
+        <div class="stage-box marquee-stage" id="marqueeStage">
+          <div class="ribbon-band">
+            <div class="ribbon-track">
+              <span>まるで僕らはエイリアンズ　／　流星のイレズミをまぶたに刻め　／　この雨をみくびるな　／　</span>
+              <span>まるで僕らはエイリアンズ　／　流星のイレズミをまぶたに刻め　／　この雨をみくびるな　／　</span>
+            </div>
+          </div>
+          <div class="ribbon-band is-rev">
+            <div class="ribbon-track">
+              <span>ALIENS (2000) ・ DRIFTER (2001) ・ SWEET SOUL (2003) ・ 双子座グラフィティ (1998) ・ </span>
+              <span>ALIENS (2000) ・ DRIFTER (2001) ・ SWEET SOUL (2003) ・ 双子座グラフィティ (1998) ・ </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="param-panel">
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>流れる速さ（1周の秒数）</span>
+              <span class="param-val" id="marqueeSpeedVal">18s</span>
+            </div>
+            <input type="range" id="marqueeSpeed" min="6" max="40" step="2" value="18">
+          </div>
+
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>帯の傾き角度</span>
+              <span class="param-val" id="marqueeAngleVal">-3deg</span>
+            </div>
+            <input type="range" id="marqueeAngle" min="-10" max="10" step="1" value="-3">
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CATEGORY C: 余韻・操作系（触れる・溶ける情緒演出）
+       ========================================================= -->
+  <section class="category-section" data-category="emotion">
+    <div class="category-header">
+      <div class="category-title-wrap">
+        <span class="category-badge">CATEGORY C</span>
+        <h2 class="category-title">余韻・操作系（光で浮かぶ＆空気へ溶ける）</h2>
+      </div>
+      <p class="category-note">読者の指の動きや章の切り替わりに寄り添う、静かで上品なマイクロ演出です</p>
+    </div>
+
+    <div class="showcase-grid">
+      <!-- CARD C-1: 夕暮れスポットライト・マスク -->
+      <article class="comp-card">
+        <div class="card-head">
+          <span class="card-tag">C-01 / SPOTLIGHT MASK</span>
+          <h3 class="card-title">夕暮れスポットライト出現</h3>
+          <p class="card-sub">指やカーソルが触れた場所だけ夕暮れ色の歌詞が浮かぶ仕掛け</p>
+          <div class="spec-chips">
+            <span class="spec-chip is-place">推奨: 不定形ブロブ・特集枠</span>
+            <span class="spec-chip">参加感: ★★★</span>
+            <span class="spec-chip">上品さ: ★★★</span>
+          </div>
+        </div>
+
+        <div class="stage-box spot-stage" id="spotStage">
+          <div class="spot-base">
+            遠い空の向こうで　誰かが呼んでいる気がする<br>
+            アスファルトに染み込む　夕立ちの匂いとサイレン<br>
+            双子座のグラフィティ　季節外れの花火が消える<br>
+            僕らの秘密基地は　いつも黄昏の少し手前にある
+          </div>
+          <div class="spot-reveal" aria-hidden="true">
+            遠い空の向こうで　誰かが呼んでいる気がする<br>
+            アスファルトに染み込む　夕立ちの匂いとサイレン<br>
+            双子座のグラフィティ　季節外れの花火が消える<br>
+            僕らの秘密基地は　いつも黄昏の少し手前にある
+          </div>
+          <span class="spot-guide">※ 枠内をなぞって確認</span>
+        </div>
+
+        <div class="param-panel">
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>光の輪の大きさ（半径）</span>
+              <span class="param-val" id="spotRadiusVal">95px</span>
+            </div>
+            <input type="range" id="spotRadius" min="45" max="180" step="5" value="95">
+          </div>
+
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>普段のうっすら文字の濃さ</span>
+              <span class="param-val" id="spotAlphaVal">0.18</span>
+            </div>
+            <input type="range" id="spotAlpha" min="0" max="0.5" step="0.02" value="0.18">
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD C-2: 字間拡散フェード -->
+      <article class="comp-card">
+        <div class="card-head">
+          <span class="card-tag">C-02 / TRACKING DISSOLVE</span>
+          <h3 class="card-title">字間拡散フェード</h3>
+          <p class="card-sub">文字間隔が広がりながら空気中に溶けて消える上品な切替</p>
+          <div class="spec-chips">
+            <span class="spec-chip is-place">推奨: 引用カード・06 NOTE結び</span>
+            <span class="spec-chip">余韻: ★★★</span>
+            <span class="spec-chip">上品さ: ★★★</span>
+          </div>
+        </div>
+
+        <div class="stage-box dissolve-stage" id="dissolveStage">
+          <div class="dissolve-text" id="dissolveText">「遥か空にボーイング　音もなく公団の屋根の上」</div>
+          <div class="dissolve-meta" id="dissolveMeta">— エイリアンズ (2000)</div>
+        </div>
+
+        <div class="param-panel">
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>拡散時の文字間隔（letter-spacing）</span>
+              <span class="param-val" id="dissolveSpaceVal">0.36em</span>
+            </div>
+            <input type="range" id="dissolveSpace" min="0.1" max="0.7" step="0.02" value="0.36">
+          </div>
+
+          <div class="param-row">
+            <div class="param-label-wrap">
+              <span>霞み（Blur）の強さ</span>
+              <span class="param-val" id="dissolveBlurVal">5px</span>
+            </div>
+            <input type="range" id="dissolveBlur" min="0" max="12" step="1" value="5">
+          </div>
+
+          <div class="btn-group">
+            <button type="button" class="mini-btn is-active" id="triggerDissolveBtn">▶ 溶かして次の歌詞へ</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    /* ---------------------------------------------------------
+       00. カテゴリーフィルター制御
+       --------------------------------------------------------- */
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const categorySections = document.querySelectorAll('.category-section');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.filter;
+        filterTabs.forEach(t => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+
+        categorySections.forEach(sec => {
+          if (target === 'all' || sec.dataset.category === target) {
+            sec.classList.remove('is-hidden');
+          } else {
+            sec.classList.add('is-hidden');
+          }
+        });
+      });
+    });
+
+    /* ---------------------------------------------------------
+       01. 縦書き歌詞シャワー制御
+       --------------------------------------------------------- */
+    const rainStage = document.getElementById('rainStage');
+    const rainSpeedInput = document.getElementById('rainSpeed');
+    const rainCountInput = document.getElementById('rainCount');
+    const rainWords = [
+      'まるで僕らはエイリアンズ',
+      '流星のイレズミをまぶたに刻め',
+      'この雨をみくびるな',
+      '遥か空にボーイング',
+      '君の好きな歌をうたおう',
+      '夕暮れの国道沿い',
+      '祈りが言葉に変わる頃',
+      '甘い魂が震えている',
+      '双子座のグラフィティ',
+      '公団の屋根の上',
+      '銀色のスプーンで掬う黄昏',
+      '禁断の実をほおばって',
+      '衛星都市へのサウダージ',
+      'バイパスの灯り',
+      '幻でも構わない',
+      '季節外れの花火'
+    ];
+
+    function renderRain() {
+      const count = Number(rainCountInput.value);
+      const speed = Number(rainSpeedInput.value);
+      document.getElementById('rainCountVal').textContent = `${count}本`;
+      document.getElementById('rainSpeedVal').textContent = `${speed.toFixed(1)}s`;
+
+      rainStage.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'rain-item';
+        el.textContent = rainWords[i % rainWords.length];
+        el.style.left = `${(i * (92 / count)) + 3}%`;
+        el.style.animationDuration = `${speed + (i % 3) * 0.8}s`;
+        el.style.animationDelay = `${-(i * (speed / count))}s`;
+        rainStage.appendChild(el);
+      }
+    }
+
+    rainSpeedInput.addEventListener('input', renderRain);
+    rainCountInput.addEventListener('input', renderRain);
+
+    const rainDayBtn = document.getElementById('rainDayBtn');
+    const rainNightBtn = document.getElementById('rainNightBtn');
+    rainDayBtn.addEventListener('click', () => {
+      rainStage.classList.remove('is-night');
+      rainDayBtn.classList.add('is-active');
+      rainNightBtn.classList.remove('is-active');
+    });
+    rainNightBtn.addEventListener('click', () => {
+      rainStage.classList.add('is-night');
+      rainNightBtn.classList.add('is-active');
+      rainDayBtn.classList.remove('is-active');
+    });
+    renderRain();
+
+    /* ---------------------------------------------------------
+       02. 3Dワードトンネル制御
+       --------------------------------------------------------- */
+    const tunnelStage = document.getElementById('tunnelStage');
+    const tunnelSpeedInput = document.getElementById('tunnelSpeed');
+    const tunnelPerspInput = document.getElementById('tunnelPersp');
+    const tunnelData = [
+      { text: 'まるで僕らはエイリアンズ', tx: '-35px', ty: '-38px', ratio: 0 },
+      { text: '流星のイレズミをまぶたに刻め', tx: '38px', ty: '-24px', ratio: 0.2 },
+      { text: 'この雨をみくびるな', tx: '-28px', ty: '40px', ratio: 0.4 },
+      { text: '遥か空にボーイング', tx: '32px', ty: '36px', ratio: 0.6 },
+      { text: 'スウィートソウル', tx: '0px', ty: '-48px', ratio: 0.8 }
+    ];
+
+    function renderTunnel() {
+      const dur = Number(tunnelSpeedInput.value);
+      const persp = Number(tunnelPerspInput.value);
+      document.getElementById('tunnelSpeedVal').textContent = `${dur.toFixed(1)}s`;
+      document.getElementById('tunnelPerspVal').textContent = `${persp}px`;
+      tunnelStage.style.setProperty('--tunnel-dur', `${dur}s`);
+      tunnelStage.style.setProperty('--tunnel-persp', `${persp}px`);
+
+      tunnelStage.innerHTML = '';
+      tunnelData.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'tunnel-item';
+        el.textContent = item.text;
+        el.style.setProperty('--tx', item.tx);
+        el.style.setProperty('--ty', item.ty);
+        el.style.animationDelay = `${-dur * item.ratio}s`;
+        tunnelStage.appendChild(el);
+      });
+    }
+    tunnelSpeedInput.addEventListener('input', renderTunnel);
+    tunnelPerspInput.addEventListener('input', renderTunnel);
+    renderTunnel();
+
+    /* ---------------------------------------------------------
+       03. スポットライト・マスク制御
+       --------------------------------------------------------- */
+    const spotStage = document.getElementById('spotStage');
+    const spotRadiusInput = document.getElementById('spotRadius');
+    const spotAlphaInput = document.getElementById('spotAlpha');
+    let spotTouching = false;
+
+    const moveSpot = (clientX, clientY, offsetY = 0) => {
+      const rect = spotStage.getBoundingClientRect();
+      spotStage.style.setProperty('--sx', `${clientX - rect.left}px`);
+      spotStage.style.setProperty('--sy', `${clientY - rect.top + offsetY}px`);
+    };
+
+    spotStage.addEventListener('mousemove', (e) => {
+      spotTouching = true;
+      moveSpot(e.clientX, e.clientY, 0);
+    });
+    spotStage.addEventListener('touchstart', (e) => {
+      spotTouching = true;
+      if (e.touches[0]) moveSpot(e.touches[0].clientX, e.touches[0].clientY, -30);
+    }, { passive: true });
+    spotStage.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) moveSpot(e.touches[0].clientX, e.touches[0].clientY, -30);
+    }, { passive: true });
+    spotStage.addEventListener('touchend', () => {
+      setTimeout(() => { spotTouching = false; }, 1000);
+    });
+
+    let spotAngle = 0;
+    setInterval(() => {
+      if (!spotTouching) {
+        spotAngle += 0.06;
+        spotStage.style.setProperty('--sx', `${50 + Math.cos(spotAngle) * 28}%`);
+        spotStage.style.setProperty('--sy', `${50 + Math.sin(spotAngle * 0.8) * 22}%`);
+      }
+    }, 50);
+
+    spotRadiusInput.addEventListener('input', () => {
+      const r = spotRadiusInput.value;
+      document.getElementById('spotRadiusVal').textContent = `${r}px`;
+      spotStage.style.setProperty('--s-radius', `${r}px`);
+    });
+    spotAlphaInput.addEventListener('input', () => {
+      const a = Number(spotAlphaInput.value).toFixed(2);
+      document.getElementById('spotAlphaVal').textContent = a;
+      spotStage.style.setProperty('--s-base-alpha', a);
+    });
+
+    /* ---------------------------------------------------------
+       04. 字間拡散フェード制御
+       --------------------------------------------------------- */
+    const dissolveStage = document.getElementById('dissolveStage');
+    const dissolveText = document.getElementById('dissolveText');
+    const dissolveMeta = document.getElementById('dissolveMeta');
+    const dissolveSpaceInput = document.getElementById('dissolveSpace');
+    const dissolveBlurInput = document.getElementById('dissolveBlur');
+
+    const quotes = [
+      { text: '「遥か空にボーイング　音もなく公団の屋根の上」', song: '— エイリアンズ (2000)' },
+      { text: '「祈りが言葉に変わる頃　街には明かりが灯りだす」', song: '— Drifter (2001)' },
+      { text: '「君の好きな歌をうたおう　涙が乾くまで」', song: '— 君の胸に抱かれたい (2000)' },
+      { text: '「スウィートソウル　甘い魂が震えている」', song: '— スウィートソウル (2003)' }
+    ];
+    let qIdx = 0;
+
+    dissolveSpaceInput.addEventListener('input', () => {
+      const sp = `${Number(dissolveSpaceInput.value).toFixed(2)}em`;
+      document.getElementById('dissolveSpaceVal').textContent = sp;
+      dissolveStage.style.setProperty('--d-spacing', sp);
+    });
+    dissolveBlurInput.addEventListener('input', () => {
+      const bl = `${dissolveBlurInput.value}px`;
+      document.getElementById('dissolveBlurVal').textContent = bl;
+      dissolveStage.style.setProperty('--d-blur', bl);
+    });
+
+    document.getElementById('triggerDissolveBtn').addEventListener('click', () => {
+      dissolveText.classList.add('is-out');
+      setTimeout(() => {
+        qIdx = (qIdx + 1) % quotes.length;
+        dissolveText.textContent = quotes[qIdx].text;
+        dissolveMeta.textContent = quotes[qIdx].song;
+        dissolveText.classList.remove('is-out');
+      }, 750);
+    });
+
+    /* ---------------------------------------------------------
+       05. キネティック・マーキー帯制御
+       --------------------------------------------------------- */
+    const marqueeStage = document.getElementById('marqueeStage');
+    const marqueeSpeedInput = document.getElementById('marqueeSpeed');
+    const marqueeAngleInput = document.getElementById('marqueeAngle');
+
+    marqueeSpeedInput.addEventListener('input', () => {
+      const s = `${marqueeSpeedInput.value}s`;
+      document.getElementById('marqueeSpeedVal').textContent = s;
+      marqueeStage.style.setProperty('--m-speed', s);
+    });
+    marqueeAngleInput.addEventListener('input', () => {
+      const deg = `${marqueeAngleInput.value}deg`;
+      document.getElementById('marqueeAngleVal').textContent = deg;
+      marqueeStage.style.setProperty('--m-angle', deg);
+    });
+
+    /* ---------------------------------------------------------
+       06. 横書き歌詞シャワー制御
+       --------------------------------------------------------- */
+    const horizRainStage = document.getElementById('horizRainStage');
+    const horizSpeedInput = document.getElementById('horizSpeed');
+    const horizCountInput = document.getElementById('horizCount');
+    const horizLines = [
+      '♩ まるで僕らはエイリアンズ',
+      '♩ 流星のイレズミをまぶたに刻め',
+      '♩ 「夜中には止む。」この雨をみくびるな',
+      '♩ 遥か空にボーイング　音もなく公団の屋根の上',
+      '♩ 衛星都市へのサウダージ',
+      '♩ 花びらに染まってゆくのだろう',
+      '♩ 銀色の声　誰さ？恋の歌　カナリア？',
+      '♩ イカロスの末裔達の御一行',
+      '♩ 街の灯が水に滲んでゆく',
+      '♩ 君の好きな歌をうたおう',
+      '♩ 甘い魂が震えている',
+      '♩ 夕暮れの国道沿い、バイパスの灯り',
+      '♩ 寄せては返す電磁波よ',
+      '♩ 禁断の実をほおばって'
+    ];
+
+    function renderHorizRain() {
+      const count = Number(horizCountInput.value);
+      const speed = Number(horizSpeedInput.value);
+      document.getElementById('horizCountVal').textContent = `${count}行`;
+      document.getElementById('horizSpeedVal').textContent = `${speed.toFixed(1)}s`;
+
+      horizRainStage.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'horiz-rain-item';
+        el.textContent = horizLines[i % horizLines.length];
+        // 左右に程よく散らして重なりを軽減
+        el.style.left = `${(i % 2 === 0 ? 6 : 22) + ((i * 17) % 38)}%`;
+        el.style.animationDuration = `${speed + (i % 3) * 0.9}s`;
+        el.style.animationDelay = `${-(i * (speed / count))}s`;
+        horizRainStage.appendChild(el);
+      }
+    }
+
+    horizSpeedInput.addEventListener('input', renderHorizRain);
+    horizCountInput.addEventListener('input', renderHorizRain);
+
+    const horizPaperBtn = document.getElementById('horizPaperBtn');
+    const horizDuskBtn = document.getElementById('horizDuskBtn');
+    horizPaperBtn.addEventListener('click', () => {
+      horizRainStage.classList.remove('is-dusk');
+      horizPaperBtn.classList.add('is-active');
+      horizDuskBtn.classList.remove('is-active');
+    });
+    horizDuskBtn.addEventListener('click', () => {
+      horizRainStage.classList.add('is-dusk');
+      horizDuskBtn.classList.add('is-active');
+      horizPaperBtn.classList.remove('is-active');
+    });
+    renderHorizRain();
+
+    /* ---------------------------------------------------------
+       07. 単語・断片のランダム降雨制御
+       --------------------------------------------------------- */
+    const wordDropStage = document.getElementById('wordDropStage');
+    const wordSpeedInput = document.getElementById('wordSpeed');
+    const wordCountInput = document.getElementById('wordCount');
+    const wordTiltInput = document.getElementById('wordTilt');
+
+    const kirinjiWords = [
+      '流星', 'サウダージ', 'エイリアンズ', '公団', 'イカロス',
+      '銀色のスプーン', '黄昏', 'バイパス', 'カナリア', 'ボーイング',
+      '双子座', 'スウィートソウル', '禁断の実', '電磁波', '花びら',
+      '夕立ち', 'サイレン', '衛星都市', 'イレズミ', '雨', '夜中', 'ロマンチシズム'
+    ];
+    const zineInkPalette = ['#533D7B', '#AD66A8', '#7BADE4', '#E35E44', '#4E454A'];
+
+    function renderWordDrop() {
+      const count = Number(wordCountInput.value);
+      const speed = Number(wordSpeedInput.value);
+      const tilt = Number(wordTiltInput.value);
+      document.getElementById('wordCountVal').textContent = `${count}語`;
+      document.getElementById('wordSpeedVal').textContent = `${speed.toFixed(1)}s`;
+      document.getElementById('wordTiltVal').textContent = `${tilt}deg`;
+      wordDropStage.style.setProperty('--word-tilt', `${tilt}deg`);
+
+      wordDropStage.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'word-drop-item';
+        el.textContent = kirinjiWords[i % kirinjiWords.length];
+
+        // ランダムなX位置・文字サイズ・ZINEカラー・傾き方向を付与
+        const randX = Math.floor((Math.sin(i * 78.233) * 0.5 + 0.5) * 76) + 4;
+        const size = 12 + (i % 4) * 3; // 12px〜21pxのジャンプ率
+        el.style.left = `${randX}%`;
+        el.style.fontSize = `${size}px`;
+        el.style.color = zineInkPalette[i % zineInkPalette.length];
+        el.style.setProperty('--w-dir', i % 2 === 0 ? '1' : '-1');
+        el.style.animationDuration = `${speed + (i % 4) * 0.7}s`;
+        el.style.animationDelay = `${-(i * (speed / count))}s`;
+
+        wordDropStage.appendChild(el);
+      }
+    }
+
+    wordSpeedInput.addEventListener('input', renderWordDrop);
+    wordCountInput.addEventListener('input', renderWordDrop);
+    wordTiltInput.addEventListener('input', renderWordDrop);
+    renderWordDrop();
+  });
+</script>
+</body>
+</html>
