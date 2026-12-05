@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POPEYE Web Layout × Kirinji ZINE Font Pairing</title>
+  <!-- Google Fonts: Fraunces + Noto Serif JP + Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. Design Tokens (Layout & Color unchanged / Kirinji ZINE Font Pairing)
+       ========================================================================== */
+    :root {
+      --bg-paper: #ebe6e2;
+      --bg-card: #ffffff;
+      --bg-placeholder: #d8d2cd;
+
+      /* POPEYE Ink Blue Palette */
+      --ink-blue: #255ec4;
+      --ink-blue-deep: #1b499e;
+      --ink-blue-secondary: rgba(37, 94, 196, 0.82);
+      --ink-blue-muted: rgba(37, 94, 196, 0.65);
+      --border-blue: rgba(37, 94, 196, 0.22);
+
+      /* Kirinji ZINE Typography System */
+      --font-en: "Fraunces", serif;
+      --font-jp-serif: "Noto Serif JP", serif;
+      --font-jp-sans: "Noto Sans JP", sans-serif;
+
+      /* Paired Font Stacks */
+      --font-heading: var(--font-en), var(--font-jp-serif);
+      --font-body: var(--font-en), var(--font-jp-sans);
+
+      --container-max: 1220px;
+    }
+
+    /* ==========================================================================
+       2. Reset & Base Typography
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-blue);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.85;
+      letter-spacing: 0.03em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.65;
+    }
+
+    /* ダミーメディアプレースホルダー */
+    .dummy-media {
+      background-color: var(--bg-placeholder);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-blue-muted);
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       3. Site Header & Drawer Menu
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(235, 230, 226, 0.94);
+      backdrop-filter: blur(6px);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+    }
+
+    .site-logo {
+      font-family: var(--font-en);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-blue);
+      line-height: 1;
+    }
+
+    .menu-trigger {
+      position: absolute;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      z-index: 120;
+    }
+
+    .menu-trigger span {
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--ink-blue);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .menu-trigger.is-open span:nth-child(1) {
+      transform: translateY(3.75px) rotate(45deg);
+      background-color: #ffffff;
+    }
+
+    .menu-trigger.is-open span:nth-child(2) {
+      transform: translateY(-3.75px) rotate(-45deg);
+      background-color: #ffffff;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      inset: 0;
+      background-color: var(--ink-blue);
+      color: #ffffff;
+      z-index: 110;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-drawer ul {
+      list-style: none;
+      text-align: center;
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.03em;
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       4. Main Page Layout (Asymmetric 2-Column)
+       ========================================================================== */
+    .page-wrapper {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 28px 32px 96px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* ==========================================================================
+       5. Article Header & Sub-Grid Body
+       ========================================================================== */
+    .article-header {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-blue);
+      margin-bottom: 36px;
+    }
+
+    .category-label {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--ink-blue);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* H1: Fraunces (Bold) + Noto Serif JP (Bold) */
+    .article-title {
+      font-family: var(--font-heading);
+      font-size: clamp(22px, 2.5vw, 29px);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      color: var(--ink-blue);
+      font-feature-settings: "palt";
+      margin-bottom: 10px;
+    }
+
+    /* リード文: Fraunces (Regular) + Noto Sans JP (Regular) */
+    .article-lead {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-blue-secondary);
+      line-height: 1.65;
+      font-feature-settings: "palt";
+    }
+
+    .article-date {
+      display: block;
+      text-align: right;
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-blue-muted);
+      letter-spacing: 0.05em;
+      margin-top: 8px;
+    }
+
+    /* 記事内部の2カラム（左：書誌メタ / 右：本文） */
+    .article-body-grid {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    /* 左サブカラム：書誌情報・シェア */
+    .article-meta-aside {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--ink-blue);
+    }
+
+    .issue-cover {
+      width: 116px;
+      aspect-ratio: 3 / 4;
+      box-shadow: 0 4px 12px rgba(37, 94, 196, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .issue-caption {
+      font-size: 11px;
+      line-height: 1.65;
+      color: var(--ink-blue);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-blue);
+      margin-bottom: 14px;
+    }
+
+    .share-block-title {
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--ink-blue-muted);
+      margin-bottom: 8px;
+    }
+
+    .share-icons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-blue);
+    }
+
+    /* 右サブカラム：本文タイポグラフィ (Fraunces Regular + Noto Sans JP Regular) */
+    .article-prose {
+      max-width: 600px;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 2.05;
+      letter-spacing: 0.035em;
+      color: var(--ink-blue);
+    }
+
+    .article-prose p {
+      margin-bottom: 2em;
+    }
+
+    /* H2 / サブ見出し: Fraunces (Bold) + Noto Serif JP (Bold) */
+    .entry-heading {
+      text-align: center;
+      margin: 4em 0 1.75em;
+      color: var(--ink-blue);
+      font-feature-settings: "palt";
+    }
+
+    .entry-heading h2 {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.6;
+      letter-spacing: 0.04em;
+    }
+
+    .entry-heading .en-sub {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink-blue-secondary);
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    /* 記事内写真とキャプション */
+    .article-figure {
+      margin: 0 0 2.5em;
+    }
+
+    .article-figure .dummy-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+    }
+
+    .article-figure figcaption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--ink-blue-secondary);
+    }
+
+    /* ==========================================================================
+       6. Interactive Horizontal Carousels
+       ========================================================================== */
+    .related-section {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-blue);
+    }
+
+    .section-pill-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-tag {
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-blue);
+      text-transform: uppercase;
+    }
+
+    .carousel-track {
+      display: grid;
+      grid-auto-flow: column;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-track > * {
+      scroll-snap-align: start;
+    }
+
+    .track-4 {
+      grid-auto-columns: calc((100% - 54px) / 4);
+      gap: 18px;
+    }
+
+    .track-5 {
+      grid-auto-columns: calc((100% - 56px) / 5);
+      gap: 14px;
+    }
+
+    .track-1 {
+      grid-auto-columns: 100%;
+      gap: 16px;
+    }
+
+    .story-card .thumb {
+      aspect-ratio: 1 / 1;
+      margin-bottom: 10px;
+    }
+
+    .story-card .card-cat {
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--ink-blue);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* カードタイトル: Fraunces (Regular) + Noto Sans JP (Regular) */
+    .story-card .card-title {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--ink-blue);
+      font-feature-settings: "palt";
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .story-card .card-date {
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--ink-blue-muted);
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+      position: relative;
+      min-height: 26px;
+    }
+
+    .dots {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots button {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background-color: rgba(37, 94, 196, 0.25);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .dots button.active {
+      background-color: var(--ink-blue);
+      transform: scale(1.2);
+    }
+
+    .circle-arrow-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--ink-blue);
+      color: #ffffff;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .circle-arrow-btn:hover {
+      background-color: var(--ink-blue-deep);
+    }
+
+    /* ==========================================================================
+       7. Right Sidebar
+       ========================================================================== */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-blue);
+    }
+
+    .sidebar-feature-banner {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-blue);
+    }
+
+    .sidebar-graphic {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 12px;
+      background-color: var(--ink-blue);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 76px;
+      letter-spacing: -0.02em;
+    }
+
+    .sidebar-feature-banner p {
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--ink-blue);
+    }
+
+    .sidebar-block-header {
+      text-align: center;
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink-blue);
+      margin-bottom: 12px;
+    }
+
+    .ranking-list {
+      list-style: none;
+      border-top: 1px solid var(--border-blue);
+    }
+
+    .ranking-list li {
+      border-bottom: 1px solid var(--border-blue);
+      padding: 10px 0;
+    }
+
+    .ranking-list a {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink-blue);
+    }
+
+    .ranking-num {
+      font-family: var(--font-en);
+      font-weight: 700;
+      color: var(--ink-blue);
+      min-width: 14px;
+    }
+
+    .btn-pill-blue {
+      display: block;
+      width: 140px;
+      margin: 18px auto 0;
+      padding: 8px 16px;
+      background-color: var(--ink-blue);
+      color: #ffffff;
+      border-radius: 999px;
+      text-align: center;
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+
+    /* 白背景の角丸カード: 見出しは Serif Bold / 本文は Sans Regular */
+    .sidebar-white-card {
+      background-color: var(--bg-card);
+      border-radius: 14px;
+      padding: 22px 18px;
+      text-align: center;
+      color: var(--ink-blue);
+      box-shadow: 0 2px 10px rgba(37, 94, 196, 0.05);
+    }
+
+    .illustration-avatar {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px;
+      border: 1.5px solid var(--ink-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--ink-blue);
+    }
+
+    .sidebar-white-card h3 {
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink-blue);
+    }
+
+    .sidebar-white-card p {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--ink-blue-secondary);
+    }
+
+    .sidebar-store-card {
+      border-top: 1px solid var(--border-blue);
+      padding-top: 20px;
+    }
+
+    .sidebar-store-card .dummy-media {
+      aspect-ratio: 1 / 1;
+      margin-bottom: 10px;
+    }
+
+    .sidebar-store-card .title {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.55;
+      margin-bottom: 4px;
+      color: var(--ink-blue);
+    }
+
+    .sidebar-store-card .price {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-blue-muted);
+    }
+
+    .sidebar-mag-item {
+      display: grid;
+      grid-template-columns: 1fr 76px;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--border-blue);
+    }
+
+    .sidebar-mag-item .mag-label {
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--ink-blue);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .sidebar-mag-item .mag-title {
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink-blue);
+    }
+
+    .sidebar-mag-item .dummy-media {
+      aspect-ratio: 3 / 4;
+    }
+
+    .sidebar-sns-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-blue);
+    }
+
+    .sns-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-blue);
+      color: var(--ink-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 400;
+    }
+
+    /* ==========================================================================
+       8. Full-Bleed Brand Blue Footer (Inverted White Typography)
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--ink-blue);
+      color: #ffffff;
+      padding: 48px 32px 56px;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 400;
+    }
+
+    .footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+
+    .footer-top-sns {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 36px;
+      font-family: var(--font-en);
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.2fr 1.3fr;
+      gap: 36px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      opacity: 0.85;
+    }
+
+    .footer-links {
+      list-style: none;
+      line-height: 2.1;
+    }
+
+    .footer-links.dense {
+      line-height: 1.95;
+      font-size: 11px;
+    }
+
+    .footer-mag-box {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .footer-mag-box .dummy-media {
+      width: 88px;
+      aspect-ratio: 3 / 4;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .newsletter-form {
+      margin-top: 20px;
+    }
+
+    .newsletter-form label {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .newsletter-input-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .newsletter-input-group input {
+      flex: 1;
+      height: 32px;
+      border: none;
+      border-radius: 3px;
+      padding: 0 10px;
+      font-family: var(--font-en);
+      font-size: 12px;
+      color: var(--ink-blue);
+    }
+
+    .newsletter-input-group input::placeholder {
+      color: var(--ink-blue-muted);
+    }
+
+    .newsletter-input-group button {
+      height: 32px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 3px;
+      background-color: #ffffff;
+      color: var(--ink-blue);
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 10px;
+      opacity: 0.85;
+      line-height: 1.8;
+    }
+
+    .publisher-mark {
+      font-family: var(--font-en);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 14px;
+    }
+
+    /* ==========================================================================
+       9. Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        gap: 64px;
+      }
+
+      .sidebar {
+        max-width: 540px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-wrapper {
+        padding: 20px 20px 64px;
+      }
+
+      .article-body-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .article-meta-aside {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border-blue);
+      }
+
+      .issue-cover {
+        width: 72px;
+        margin-bottom: 0;
+      }
+
+      .issue-caption {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 6px;
+      }
+
+      .track-4, .track-5 {
+        grid-auto-columns: calc((100% - 14px) / 2);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#" class="site-logo" aria-label="POPEYE Home">POPEYE</a>
+    <button class="menu-trigger" id="menuTrigger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Navigation Drawer -->
+  <nav class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <ul>
+      <li><a href="#">FEATURE</a></li>
+      <li><a href="#">FASHION</a></li>
+      <li><a href="#">CULTURE</a></li>
+      <li><a href="#">LIFE</a></li>
+      <li><a href="#">FOOD</a></li>
+      <li><a href="#">MOVIE</a></li>
+      <li><a href="#">ONLINE STORE</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content & Sidebar -->
+  <div class="page-wrapper">
+
+    <!-- Left Main Column -->
+    <main>
+      <article>
+        <header class="article-header">
+          <span class="category-label">MOVIE</span>
+          <h1 class="article-title">落ち込まない映画と情けない名作たち。</h1>
+          <p class="article-lead">いつでも観返したい、気分の晴れる5本のストーリー</p>
+          <time class="article-date" datetime="2026-12-05">2026.12.05</time>
+        </header>
+
+        <div class="article-body-grid">
+          <!-- Issue Info & Share -->
+          <aside class="article-meta-aside">
+            <div class="dummy-media issue-cover">COVER</div>
+            <div>
+              <p class="issue-caption">
+                POPEYE Web 特別編集<br />
+                『映画と音楽の休日』より
+              </p>
+              <div class="share-block-title">SHARE</div>
+              <div class="share-icons">
+                <a href="#" aria-label="Xでシェア">X</a>
+                <a href="#" aria-label="Facebookでシェア">FB</a>
+                <a href="#" aria-label="リンクをコピー">URL</a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Editorial Body Copy -->
+          <div class="article-prose">
+            <p>
+              週末の午後、とくに予定もなく部屋の窓を開けてコーヒーを淹れる。そんな時間に観たくなるのは、世界を救うヒーローの活躍でも、緻密に張り巡らされたサスペンスでもなく、どこにでもいそうな誰かの少し情けなくて愛おしい日常だったりする。
+            </p>
+            <p>
+              たとえ仕事で小さな失敗をしても、予定通りに物事が進まなくても、「まあ、こういう日もあるか」と肩の力を抜かせてくれる映画がある。今回はそんな、観終わったあとに少しだけ足取りが軽くなる名作をピックアップした。
+            </p>
+
+            <div class="entry-heading">
+              <h2>『スクール・オブ・ロック』</h2>
+              <span class="en-sub">School of Rock (2003)</span>
+            </div>
+
+            <figure class="article-figure">
+              <div class="dummy-media">STILL PHOTO 01 (16:10)</div>
+              <figcaption>
+                監督：リチャード・リンクレイター／出演：ジャック・ブラック<br />
+                © Paramount Pictures / Dummy Archive
+              </figcaption>
+            </figure>
+
+            <p>
+              バンドをクビになり家賃も払えない男が、親友になりすまして名門小学校の臨時教師に潜り込む。最初は自分の欲求のためだけに子どもたちを利用しようとしていたはずが、いつしかクラス全員で本気のロックバンドを組むことに。理屈抜きで元気が出る王道の快作だ。
+            </p>
+
+            <div class="entry-heading">
+              <h2>『パンチドランク・ラブ』</h2>
+              <span class="en-sub">Punch-Drunk Love (2002)</span>
+            </div>
+
+            <figure class="article-figure">
+              <div class="dummy-media">STILL PHOTO 02 (16:10)</div>
+              <figcaption>
+                監督：ポール・トーマス・アンダーソン／出演：アダム・サンドラー、エミリー・ワトソン<br />
+                © New Line Cinema / Dummy Archive
+              </figcaption>
+            </figure>
+
+            <p>
+              7人の姉に囲まれて育ち、感情のコントロールが少し苦手な主人公のささやかな恋と冒険。鮮やかなブルーのスーツに身を包み、プリンのマイレージキャンペーンに熱中する姿はどこか滑稽なのに、まっすぐな純粋さが胸を打つ。
+            </p>
+
+            <div class="entry-heading">
+              <h2>『水の中のつぼみ』</h2>
+              <span class="en-sub">Water Lilies (2007)</span>
+            </div>
+
+            <figure class="article-figure">
+              <div class="dummy-media">STILL PHOTO 03 (16:10)</div>
+              <figcaption>
+                監督：セリーヌ・シアマ／出演：ポーリーヌ・アキュアール、アデル・エネル<br />
+                © Dummy Film Distribution
+              </figcaption>
+            </figure>
+
+            <p>
+              夏の終わりのプールサイド、シンクロナイズドスイミングに打ち込む少女たちの揺れ動く視線と距離感。言葉少なに描かれる水中の静けさと、思春期特有のぎこちなさが美しい映像とともに記憶に残る。
+            </p>
+
+            <div class="entry-heading">
+              <h2>『アメリカン・ハニー』</h2>
+              <span class="en-sub">American Honey (2016)</span>
+            </div>
+
+            <figure class="article-figure">
+              <div class="dummy-media">STILL PHOTO 04 (16:10)</div>
+              <figcaption>
+                監督：アンドレア・アーノルド／出演：サッシャ・レイン、シャイア・ラブーフ<br />
+                © A24 / Dummy Archive
+              </figcaption>
+            </figure>
+
+            <p>
+              雑誌の訪問販売を行う若者たちのバンに乗り込み、アメリカ中西部を旅するロードムービー。陽の光に照らされた車内の音楽と、行き先のない自由な空気感が、観る者をそのまま旅の仲間へと引き込んでくれる。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Related Carousel 1 (4 Columns) -->
+      <section class="related-section" data-carousel aria-label="関連記事">
+        <div class="section-pill-header">
+          <span class="section-tag">MOVIE</span>
+        </div>
+        <div class="carousel-track track-4" data-track>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">01</div>
+              <span class="card-cat">MOVIE</span>
+              <h3 class="card-title">土曜日の夜に観たい、ニューヨークが舞台のインディペンデント映画。</h3>
+              <time class="card-date">2026.11.28</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">02</div>
+              <span class="card-cat">CULTURE</span>
+              <h3 class="card-title">サントラ盤から選ぶ、90年代青春映画のベスト・トラック。</h3>
+              <time class="card-date">2026.11.21</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">03</div>
+              <span class="card-cat">BOOK</span>
+              <h3 class="card-title">映画監督たちの本棚には、どんな小説が並んでいるのか？</h3>
+              <time class="card-date">2026.11.15</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">04</div>
+              <span class="card-cat">MOVIE</span>
+              <h3 class="card-title">旅に出たくなるロードムービー案内、ヨーロッパ編。</h3>
+              <time class="card-date">2026.11.09</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">05</div>
+              <span class="card-cat">MOVIE</span>
+              <h3 class="card-title">単館系ミニシアターで出会った、忘れられないフランスの短編集。</h3>
+              <time class="card-date">2026.11.02</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">06</div>
+              <span class="card-cat">MUSIC</span>
+              <h3 class="card-title">ジャズが流れる名シーンを集めた、深夜のシネマガイド。</h3>
+              <time class="card-date">2026.10.26</time>
+            </a>
+          </article>
+        </div>
+        <div class="carousel-controls">
+          <div class="dots" data-dots></div>
+          <button class="circle-arrow-btn" data-prev aria-label="前へ">&larr;</button>
+          <button class="circle-arrow-btn" data-next aria-label="次へ">&rarr;</button>
+        </div>
+      </section>
+
+      <!-- Related Carousel 2 (5 Columns) -->
+      <section class="related-section" data-carousel aria-label="おすすめ特集">
+        <div class="section-pill-header">
+          <span class="section-tag">FEATURE</span>
+        </div>
+        <div class="carousel-track track-5" data-track>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">01</div>
+              <span class="card-cat">FASHION</span>
+              <h3 class="card-title">冬の街にちょうどいい、ネイビーのコートとスウェット。</h3>
+              <time class="card-date">2026.12.01</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">02</div>
+              <span class="card-cat">FOOD</span>
+              <h3 class="card-title">朝7時から開いている、東京の喫茶店とトースト。</h3>
+              <time class="card-date">2026.11.29</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">03</div>
+              <span class="card-cat">LIFE</span>
+              <h3 class="card-title">小さな部屋の心地よいレイアウト実例集。</h3>
+              <time class="card-date">2026.11.24</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">04</div>
+              <span class="card-cat">GOODS</span>
+              <h3 class="card-title">毎日使う文房具と、長く付き合える日用品。</h3>
+              <time class="card-date">2026.11.18</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">05</div>
+              <span class="card-cat">TRAVEL</span>
+              <h3 class="card-title">週末1泊2日、電車で行くローカル線の小さな旅。</h3>
+              <time class="card-date">2026.11.12</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">06</div>
+              <span class="card-cat">CULTURE</span>
+              <h3 class="card-title">休日に歩きたい、神保町と本郷の古書店マップ。</h3>
+              <time class="card-date">2026.11.05</time>
+            </a>
+          </article>
+          <article class="story-card">
+            <a href="#">
+              <div class="dummy-media thumb">07</div>
+              <span class="card-cat">FOOD</span>
+              <h3 class="card-title">餃子とビール、それから町中華のチャーハン研究。</h3>
+              <time class="card-date">2026.10.30</time>
+            </a>
+          </article>
+        </div>
+        <div class="carousel-controls">
+          <div class="dots" data-dots></div>
+          <button class="circle-arrow-btn" data-prev aria-label="前へ">&larr;</button>
+          <button class="circle-arrow-btn" data-next aria-label="次へ">&rarr;</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-feature-banner">
+        <div class="sidebar-graphic">5</div>
+        <p>POPEYE Web 5th Anniversary<br />特別アーカイブ公開中</p>
+      </div>
+
+      <div>
+        <h2 class="sidebar-block-header">RANKING</h2>
+        <ol class="ranking-list">
+          <li>
+            <a href="#">
+              <span class="ranking-num">1</span>
+              <span>落ち込まない映画と情けない名作たち。</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="ranking-num">2</span>
+              <span>僕らの好きなサンドイッチとコーヒーの店。</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="ranking-num">3</span>
+              <span>冬の定番、シェットランドセーターの選び方。</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="ranking-num">4</span>
+              <span>レコード屋巡りと、休日の散歩コース案内。</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <span class="ranking-num">5</span>
+              <span>部屋に飾りたくなるアートブック10選。</span>
+            </a>
+          </li>
+        </ol>
+        <a href="#" class="btn-pill-blue">MORE</a>
+      </div>
+
+      <div class="sidebar-white-card">
+        <div class="illustration-avatar">ILLUST</div>
+        <h3>シティボーイの相談室</h3>
+        <p>仕事、恋愛、部屋の片付けまで。読者から届いた小さな悩みに答える連載コラム。</p>
+      </div>
+
+      <!-- Online Store Carousel Widget -->
+      <div class="sidebar-store-card" data-carousel>
+        <h2 class="sidebar-block-header">POPEYE ONLINE STORE</h2>
+        <div class="carousel-track track-1" data-track>
+          <a href="#">
+            <div class="dummy-media">ITEM 01</div>
+            <p class="title">オリジナルロゴ入り ランチトート＆お弁当箱セット</p>
+            <span class="price">¥4,950 (tax in)</span>
+          </a>
+          <a href="#">
+            <div class="dummy-media">ITEM 02</div>
+            <p class="title">シティボーイ・カレッジスウェット（ネイビー）</p>
+            <span class="price">¥13,200 (tax in)</span>
+          </a>
+          <a href="#">
+            <div class="dummy-media">ITEM 03</div>
+            <p class="title">ロゴ刺繍入り 6パネルキャップ</p>
+            <span class="price">¥5,500 (tax in)</span>
+          </a>
+        </div>
+        <div class="carousel-controls">
+          <div class="dots" data-dots></div>
+          <button class="circle-arrow-btn" data-prev aria-label="前へ">&larr;</button>
+          <button class="circle-arrow-btn" data-next aria-label="次へ">&rarr;</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sidebar-mag-item">
+          <div>
+            <span class="mag-label">LATEST ISSUE</span>
+            <p class="mag-title">POPEYE 1月号<br />『部屋とシティボーイ』</p>
+          </div>
+          <div class="dummy-media">COVER</div>
+        </div>
+        <div class="sidebar-mag-item">
+          <div>
+            <span class="mag-label">SPECIAL ISSUE</span>
+            <p class="mag-title">特別編集<br />『僕らの好きな映画』</p>
+          </div>
+          <div class="dummy-media">COVER</div>
+        </div>
+      </div>
+
+      <div class="sidebar-sns-row">
+        <a href="#" class="sns-circle" aria-label="Instagram">IG</a>
+        <a href="#" class="sns-circle" aria-label="X">X</a>
+        <a href="#" class="sns-circle" aria-label="YouTube">YT</a>
+        <a href="#" class="sns-circle" aria-label="Facebook">FB</a>
+        <a href="#" class="sns-circle" aria-label="Podcast">PC</a>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Full-Bleed Brand Blue Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-sns">
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
+        <a href="#">YouTube</a>
+        <a href="#">Facebook</a>
+        <a href="#">Podcast</a>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <div class="footer-col-title">CATEGORY</div>
+          <ul class="footer-links">
+            <li><a href="#">FEATURE</a></li>
+            <li><a href="#">FASHION</a></li>
+            <li><a href="#">CULTURE</a></li>
+            <li><a href="#">LIFE</a></li>
+            <li><a href="#">FOOD</a></li>
+            <li><a href="#">TRAVEL</a></li>
+            <li><a href="#">MOVIE</a></li>
+            <li><a href="#">MUSIC</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">SERIES / TAGS</div>
+          <ul class="footer-links dense">
+            <li><a href="#">シティボーイの部屋</a></li>
+            <li><a href="#">味な店</a></li>
+            <li><a href="#">ぼくの好きな映画</a></li>
+            <li><a href="#">東京散歩ガイド</a></li>
+            <li><a href="#">定番品の理由</a></li>
+            <li><a href="#">週末のレコード探し</a></li>
+            <li><a href="#">喫茶店とモーニング</a></li>
+            <li><a href="#">本棚の風景</a></li>
+            <li><a href="#">カメラと散歩</a></li>
+            <li><a href="#">建築とデザイン</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">ABOUT</div>
+          <ul class="footer-links">
+            <li><a href="#">POPEYE Webについて</a></li>
+            <li><a href="#">定期購読のご案内</a></li>
+            <li><a href="#">オンラインストア</a></li>
+            <li><a href="#">広告掲載について</a></li>
+            <li><a href="#">プライバシーポリシー</a></li>
+            <li><a href="#">利用規約</a></li>
+            <li><a href="#">お問い合わせ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">MAGAZINE</div>
+          <div class="footer-mag-box">
+            <div class="dummy-media">ISSUE</div>
+            <div>
+              <p style="font-family: var(--font-heading); font-weight: 700; margin-bottom: 6px;">最新号のご案内</p>
+              <p style="font-size: 11px; line-height: 1.6; opacity: 0.9;">
+                毎月9日発売。<br />デジタル版・定期購読も受付中。
+              </p>
+            </div>
+          </div>
+
+          <form class="newsletter-form" onsubmit="return false;">
+            <label for="newsletter-email">NEWSLETTER</label>
+            <div class="newsletter-input-group">
+              <input id="newsletter-email" type="email" placeholder="mail@example.com" />
+              <button type="submit">OK</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <p>掲載記事・写真の無断転載を禁じます。</p>
+          <p>&copy; 2026 Dummy Editorial Media / All Rights Reserved.</p>
+        </div>
+        <div class="publisher-mark">MAGAZINE HOUSE</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuTrigger = document.getElementById("menuTrigger");
+    const navDrawer = document.getElementById("navDrawer");
+
+    menuTrigger.addEventListener("click", () => {
+      const isOpen = menuTrigger.classList.toggle("is-open");
+      navDrawer.classList.toggle("is-open", isOpen);
+      menuTrigger.setAttribute("aria-expanded", String(isOpen));
+      navDrawer.setAttribute("aria-hidden", String(!isOpen));
+    });
+
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+      const track = carousel.querySelector("[data-track]");
+      const dotsWrap = carousel.querySelector("[data-dots]");
+      const prevBtn = carousel.querySelector("[data-prev]");
+      const nextBtn = carousel.querySelector("[data-next]");
+      const items = Array.from(track.children);
+
+      const getStepWidth = () => {
+        const first = items[0];
+        if (!first) return track.clientWidth;
+        const gap = parseFloat(getComputedStyle(track).columnGap || "0");
+        return first.getBoundingClientRect().width + gap;
+      };
+
+      const getMaxPages = () => {
+        const step = getStepWidth();
+        const visibleCount = Math.max(1, Math.round(track.clientWidth / step));
+        return Math.max(1, items.length - visibleCount + 1);
+      };
+
+      const renderDots = () => {
+        const pageCount = getMaxPages();
+        dotsWrap.innerHTML = "";
+        for (let i = 0; i < pageCount; i++) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.setAttribute("aria-label", `スライド ${i + 1}`);
+          if (i === 0) dot.classList.add("active");
+          dot.addEventListener("click", () => {
+            track.scrollTo({ left: getStepWidth() * i, behavior: "smooth" });
+          });
+          dotsWrap.appendChild(dot);
+        }
+      };
+
+      const updateActiveDot = () => {
+        const step = getStepWidth();
+        const activeIndex = Math.round(track.scrollLeft / step);
+        dotsWrap.querySelectorAll("button").forEach((dot, idx) => {
+          dot.classList.toggle("active", idx === activeIndex);
+        });
+      };
+
+      prevBtn.addEventListener("click", () => {
+        track.scrollBy({ left: -getStepWidth(), behavior: "smooth" });
+      });
+
+      nextBtn.addEventListener("click", () => {
+        const isAtEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        if (isAtEnd) {
+          track.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          track.scrollBy({ left: getStepWidth(), behavior: "smooth" });
+        }
+      });
+
+      track.addEventListener("scroll", updateActiveDot, { passive: true });
+      window.addEventListener("resize", () => {
+        renderDots();
+        updateActiveDot();
+      });
+
+      renderDots();
+    });
+  </script>
+</body>
+</html>
