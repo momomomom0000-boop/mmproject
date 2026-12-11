@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM Magazine — ヘッダーロゴ＆しおりメニュー再現</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=JetBrains+Mono:wght@400&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-base: #faf8f5;
+    --brand-orange: #e05a2b;
+    --menu-blue: #1f51b8;
+    --leather-tan: #b88446;
+    --leather-dark: #7a5223;
+    --leather-light: #cfa166;
+    --ink-dark: #1e1e1e;
+    --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--ink-dark);
+    font-family: 'Noto Sans JP', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* =========================================
+     1. マーキー（無限横スクロール帯）共通スタイル
+     ========================================= */
+  .marquee {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: 'JetBrains Mono', 'Noto Sans JP', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    user-select: none;
+  }
+  .marquee__track {
+    display: inline-flex;
+    animation: marqueeScroll 24s linear infinite;
+  }
+  .marquee__item {
+    padding-right: 2rem;
+  }
+  @keyframes marqueeScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* =========================================
+     2. 縮小後の固定ヘッダー（スクロールでシュッと出現）
+     ========================================= */
+  .sticky-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 90;
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.42s var(--ease-snappy), opacity 0.28s ease;
+    pointer-events: none;
+  }
+  .sticky-header.is-active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sticky-header__main {
+    position: relative;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  /* 縮小したMM Magazineロゴ */
+  .brand-logo--compact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--brand-orange);
+    font-family: 'Bodoni Moda', serif;
+    line-height: 0.85;
+    transform: scale(1.35);
+    transition: transform 0.45s var(--ease-snappy);
+  }
+  .sticky-header.is-active .brand-logo--compact {
+    transform: scale(1);
+  }
+  .brand-logo--compact .mm {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+  .brand-logo--compact .mag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+
+  /* 縮小ヘッダーの下辺に収まるマーキー */
+  .sticky-header__marquee {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 4px 0;
+    font-size: 0.65rem;
+    color: #555;
+    background: #fff;
+  }
+
+  /* =========================================
+     3. ファーストビュー（POPEYE風の特大ロゴ配置）
+     ========================================= */
+  .hero-header {
+    position: relative;
+    padding-top: 0;
+  }
+
+  .hero-header__top-marquee {
+    padding: 8px 0;
+    background: #f4ece6;
+    color: var(--brand-orange);
+    border-bottom: 1px solid rgba(224, 90, 43, 0.15);
+  }
+
+  .hero-logo-stage {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 16px 0;
+    margin-bottom: clamp(-36px, -4.5vw, -16px);
+    transform-origin: top center;
+    transition: transform 0.4s var(--ease-snappy), opacity 0.3s ease;
+  }
+  .hero-logo-stage.is-shrinking {
+    transform: scale(0.32) translateY(-40px);
+    opacity: 0;
+  }
+
+  .hero-logo {
+    font-family: 'Bodoni Moda', serif;
+    color: var(--brand-orange);
+    text-align: center;
+    line-height: 0.82;
+    user-select: none;
+  }
+  .hero-logo .mm {
+    display: block;
+    font-size: clamp(5.2rem, 21vw, 15.5rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+  }
+  .hero-logo .mag {
+    display: block;
+    font-size: clamp(1.6rem, 5.8vw, 4.4rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-top: 0.04em;
+  }
+
+  /* =========================================
+     4. しおり（スピン紐＆レザータグ）＋ 引き出し式しおりメニュー
+     ========================================= */
+  .bookmark-pull {
+    position: fixed;
+    top: 0;
+    right: 22px;
+    z-index: 115;
+    width: 52px;
+    background: transparent;
+    border: none;
+    cursor: grab;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    touch-action: none;
+    transform-origin: top center;
+    /* ページ上端から垂れ下がる初期位置 */
+    transform: translateY(0px);
+    transition: transform 0.45s var(--ease-spring);
+  }
+  .bookmark-pull:active {
+    cursor: grabbing;
+  }
+  .bookmark-pull.is-dragging {
+    transition: none;
+  }
+  /* ホバー時に少し下に伸びて「引ける」ことを伝える */
+  .bookmark-pull:not(.is-dragging):hover {
+    transform: translateY(10px);
+  }
+  /* メニュー展開時は上に少し引き戻されつつ、下から青いしおり本体が出ている状態 */
+  .bookmark-pull[aria-expanded="true"]:not(.is-dragging) {
+    transform: translateY(6px);
+  }
+
+  /* 上から伸びる2本の革ひも（V字）＋結び目＋レザータグSVG */
+  .bookmark-cord-svg {
+    width: 52px;
+    height: 112px;
+    overflow: visible;
+    filter: drop-shadow(2px 4px 5px rgba(30, 20, 10, 0.24));
+    transition: height 0.38s var(--ease-snappy);
+  }
+  /* スクロールしてコンパクトヘッダー出現時はひもを少し短く収める */
+  .bookmark-pull.is-compact .bookmark-cord-svg {
+    height: 92px;
+  }
+
+  /* ロイヤルブルーのしおり型メニュー本体（上から下へスッと引き出される） */
+  .drawer-menu {
+    position: fixed;
+    top: 0;
+    right: 14px;
+    z-index: 105;
+    width: min(290px, 84vw);
+    background-color: var(--menu-blue);
+    color: #fff;
+    padding: 118px 24px 36px;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 18px 38px rgba(15, 32, 75, 0.32);
+    /* 初期状態は上（ヘッダーの奥）に収納 */
+    transform: translateY(-102%);
+    transition: transform 0.52s var(--ease-snappy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .drawer-menu.is-open {
+    transform: translateY(0);
+  }
+
+  /* しおり上部のハトメ穴（ひもが通っているディテール） */
+  .drawer-menu__eyelet {
+    position: absolute;
+    top: 92px;
+    right: 26px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(10, 22, 54, 0.55);
+    border: 2px solid var(--leather-light);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  /* COMP-27：二重ミシン目パッチ（しおりのステッチ縁取り） */
+  .drawer-menu__patch {
+    position: relative;
+    width: 100%;
+    padding: 32px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+  .drawer-menu__patch::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1.5px dashed rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+  }
+
+  .drawer-menu ul {
+    list-style: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+  .drawer-menu a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    display: inline-block;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .drawer-menu a:hover {
+    opacity: 0.75;
+    transform: translateY(-2px);
+  }
+
+  /* しおり下部の切り込み（リボンテール風ノッチ） */
+  .drawer-menu::after {
+    content: "";
+    position: absolute;
+    bottom: -16px;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    background:
+      linear-gradient(135deg, var(--menu-blue) 50%, transparent 50%) 0 0 / 50% 100% no-repeat,
+      linear-gradient(225deg, var(--menu-blue) 50%, transparent 50%) 100% 0 / 50% 100% no-repeat;
+  }
+
+  /* 背景オーバーレイ */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .drawer-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* =========================================
+     5. 確認用ヒーロービジュアル＆ダミーコンテンツ
+     ========================================= */
+  .hero-visual {
+    position: relative;
+    z-index: 10;
+    margin: 0 16px;
+    height: 70vh;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1d2238 0%, #59446b 48%, #c96f53 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 36px 20px;
+    color: #fff;
+    text-align: center;
+  }
+  .hero-visual__caption {
+    font-size: clamp(0.95rem, 2.2vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .demo-spacer {
+    height: 150vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 120px;
+    color: #666;
+    font-size: 0.9rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; }
+    .sticky-header, .brand-logo--compact, .hero-logo-stage, .bookmark-pull, .drawer-menu {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- スクロール後に「シュッ」と現れるコンパクトヘッダー -->
+  <header class="sticky-header" id="stickyHeader" aria-hidden="true">
+    <div class="sticky-header__main">
+      <a href="#" class="brand-logo--compact">
+        <span class="mm">MM</span>
+        <span class="mag">Magazine</span>
+      </a>
+    </div>
+    <div class="marquee sticky-header__marquee">
+      <div class="marquee__track">
+        <span class="marquee__item">✦ SPECIAL FEATURE: BROTHERHOOD ERA ARCHIVES (1996–2013) — SOUND, LYRICS &amp; CHRONICLE ✦</span>
+        <span class="marquee__item">✦ SPECIAL FEATURE: BROTHERHOOD ERA ARCHIVES (1996–2013) — SOUND, LYRICS &amp; CHRONICLE ✦</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 右上から垂れ下がる「しおり紐＆レザータグ」トリガー（クリック or 下に引っ張って開閉） -->
+  <button class="bookmark-pull" id="menuTrigger" aria-label="しおりを引いてメニューを開く" aria-expanded="false" aria-controls="drawerMenu" title="クリックまたは下に引っ張ってメニューを開く">
+    <svg class="bookmark-cord-svg" viewBox="0 0 52 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- ヘッダー奥からV字に伸びる2本の革ひも -->
+      <path d="M12 -14 L25 46" stroke="#9b6b34" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M40 -14 L27 46" stroke="#b88446" stroke-width="3.4" stroke-linecap="round"/>
+      <!-- タグの穴に通るループ紐 -->
+      <path d="M26 44 L26 63" stroke="#9b6b34" stroke-width="3.4" stroke-linecap="round"/>
+      <!-- レザータグ本体 -->
+      <rect x="14" y="54" width="24" height="62" rx="2.5" fill="#b88446" stroke="#7a5223" stroke-width="1.2"/>
+      <!-- タグの型押しステッチ枠 -->
+      <rect x="16.5" y="56.5" width="19" height="57" rx="1.5" stroke="#cfa166" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+      <!-- ハトメ穴 -->
+      <circle cx="26" cy="62" r="2.6" fill="#faf8f5" stroke="#7a5223" stroke-width="1"/>
+      <!-- 結び目（ノット） -->
+      <rect x="21.5" y="42" width="9" height="6.5" rx="2.5" transform="rotate(-12 26 45)" fill="#a6743a" stroke="#7a5223" stroke-width="1"/>
+      <rect x="22" y="45.5" width="8.5" height="5.5" rx="2" transform="rotate(14 26 48)" fill="#c28e50" stroke="#7a5223" stroke-width="1"/>
+      <!-- タグ表面の縦書き型押し刻印「MM」 -->
+      <text x="26" y="84" text-anchor="middle" fill="#6b4419" font-family="'Bodoni Moda', serif" font-weight="900" font-size="8.5" letter-spacing="0.5">MM</text>
+      <text x="26" y="96" text-anchor="middle" fill="#6b4419" font-family="'JetBrains Mono', monospace" font-size="5.2" letter-spacing="0.8">MENU</text>
+    </svg>
+  </button>
+
+  <!-- 上から引き出されるロイヤルブルーのしおりメニュー -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <nav class="drawer-menu" id="drawerMenu" aria-label="メインナビゲーション">
+    <span class="drawer-menu__eyelet" aria-hidden="true"></span>
+    <div class="drawer-menu__patch">
+      <ul>
+        <li><a href="#feature">FEATURE</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#history">HISTORY</a></li>
+        <li><a href="#music">MUSIC</a></li>
+        <li><a href="#lyrics">LYRICS</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ファーストビュー（最上部マーキー ＋ オーバーラップ特大ロゴ） -->
+  <section class="hero-header" id="feature">
+    <div class="marquee hero-header__top-marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__item">✦ SPECIAL FEATURE: BROTHERHOOD ERA ARCHIVES (1996–2013) — SOUND, LYRICS &amp; CHRONICLE ✦</span>
+        <span class="marquee__item">✦ SPECIAL FEATURE: BROTHERHOOD ERA ARCHIVES (1996–2013) — SOUND, LYRICS &amp; CHRONICLE ✦</span>
+      </div>
+    </div>
+
+    <div class="hero-logo-stage" id="heroLogoStage">
+      <h1 class="hero-logo">
+        <span class="mm">MM</span>
+        <span class="mag">Magazine</span>
+      </h1>
+    </div>
+
+    <div class="hero-visual">
+      <p class="hero-visual__caption">Special Feature：兄弟時代のキリンジの魅力</p>
+    </div>
+  </section>
+
+  <div class="demo-spacer">
+    <p>↑↓ スクロールするとロゴがシュッと縮小して上部に固定されます</p>
+  </div>
+
+<script>
+  const stickyHeader = document.getElementById('stickyHeader');
+  const heroLogoStage = document.getElementById('heroLogoStage');
+  const menuTrigger = document.getElementById('menuTrigger');
+  const drawerMenu = document.getElementById('drawerMenu');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+  // 1. スクロール連動：特大ロゴの縮小とコンパクトヘッダーへの切り替え
+  const SHRINK_THRESHOLD = 110;
+
+  function handleScroll() {
+    const isScrolled = window.scrollY > SHRINK_THRESHOLD;
+
+    stickyHeader.classList.toggle('is-active', isScrolled);
+    stickyHeader.setAttribute('aria-hidden', String(!isScrolled));
+    heroLogoStage.classList.toggle('is-shrinking', isScrolled);
+    menuTrigger.classList.toggle('is-compact', isScrolled);
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  // 2. しおりメニューの開閉制御（クリック ＆ 下方向ドラッグ引っ張り対応）
+  function toggleMenu(forceState) {
+    const isOpen = typeof forceState === 'boolean'
+      ? forceState
+      : menuTrigger.getAttribute('aria-expanded') !== 'true';
+
+    menuTrigger.setAttribute('aria-expanded', String(isOpen));
+    menuTrigger.setAttribute('aria-label', isOpen ? 'しおりを戻してメニューを閉じる' : 'しおりを引いてメニューを開く');
+    drawerMenu.classList.toggle('is-open', isOpen);
+    drawerBackdrop.classList.toggle('is-open', isOpen);
+  }
+
+  let startY = 0;
+  let currentDeltaY = 0;
+  let isPointerDown = false;
+  let hasDragged = false;
+
+  menuTrigger.addEventListener('pointerdown', (e) => {
+    isPointerDown = true;
+    hasDragged = false;
+    startY = e.clientY;
+    currentDeltaY = 0;
+    menuTrigger.classList.add('is-dragging');
+    menuTrigger.setPointerCapture(e.pointerId);
+  });
+
+  menuTrigger.addEventListener('pointermove', (e) => {
+    if (!isPointerDown) return;
+    const rawDelta = e.clientY - startY;
+    if (Math.abs(rawDelta) > 5) {
+      hasDragged = true;
+    }
+    // 下方向に引っ張るほど抵抗感（ダンピング）を伴って伸びる
+    if (rawDelta > 0) {
+      currentDeltaY = Math.min(rawDelta * 0.65, 72);
+    } else {
+      currentDeltaY = Math.max(rawDelta * 0.35, -24);
+    }
+    menuTrigger.style.transform = `translateY(${currentDeltaY}px)`;
+  });
+
+  function finishPull(e) {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    menuTrigger.classList.remove('is-dragging');
+    menuTrigger.style.transform = '';
+
+    if (hasDragged) {
+      // 一定以上（26px以上）下に引っ張ったらメニューを開く、上に押し戻したら閉じる
+      if (currentDeltaY >= 26) {
+        toggleMenu(true);
+      } else if (currentDeltaY <= -14) {
+        toggleMenu(false);
+      }
+    } else {
+      // 通常のクリック／タップでも開閉可能
+      toggleMenu();
+    }
+  }
+
+  menuTrigger.addEventListener('pointerup', finishPull);
+  menuTrigger.addEventListener('pointercancel', finishPull);
+
+  drawerBackdrop.addEventListener('click', () => toggleMenu(false));
+
+  drawerMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawerMenu.classList.contains('is-open')) {
+      toggleMenu(false);
+    }
+  });
+</script>
+</body>
+</html>
