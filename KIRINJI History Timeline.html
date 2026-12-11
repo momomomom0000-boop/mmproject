@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History — 兄弟時代の軌跡</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;700&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    margin: 0;
+    color: #1e293b;
+  }
+
+  /* タイムライン全体の背景色トランジション */
+  .timeline-wrapper {
+    background-color: #EBF5FB;
+    transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 年号ディスプレイ（ドラムロール風の桁アニメーション用） */
+  .year-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .digit-slot {
+    display: inline-block;
+    overflow: hidden;
+    height: 1.05em;
+  }
+  .digit {
+    display: inline-block;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+  .digit.is-changing {
+    transform: translateY(-25%);
+    opacity: 0.2;
+  }
+
+  /* メディアスタック（写真・グラフィックの重なりと切り替え） */
+  .media-item {
+    opacity: 0;
+    transform: scale(0.92) rotate(-2deg);
+    transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.12);
+    border-radius: 12px;
+  }
+  /* アクティブなセクション内のアイテムを表示 */
+  .year-section.is-active .media-item:nth-child(1) {
+    opacity: 1;
+    transform: scale(1) rotate(-3deg) translate(-6%, -4%);
+    z-index: 1;
+  }
+  .year-section.is-active .media-item:nth-child(2) {
+    opacity: 1;
+    transform: scale(1) rotate(2.5deg) translate(6%, 5%);
+    transition-delay: 0.12s;
+    z-index: 2;
+  }
+
+  /* 写真を雑誌風に馴染ませるCSSフィルタ例 */
+  .photo-vintage {
+    filter: contrast(1.05) saturate(0.85) sepia(0.12);
+  }
+
+  /* サウンド切り替えボタン */
+  .mute-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 50;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+
+  /* モーション軽減設定への配慮 */
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-wrapper, .digit, .media-item {
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="timeline" class="timeline-wrapper relative pt-16 pb-24">
+  
+  <!-- セクション見出し -->
+  <div class="text-center mb-4 px-6">
+    <h2 class="text-2xl md:text-3xl font-black tracking-tight text-slate-800">
+      History <span class="text-sm md:text-base font-bold text-slate-600 ml-2">兄弟時代の軌跡</span>
+    </h2>
+  </div>
+
+  <!-- 上部固定の年号カウンター -->
+  <div id="year-display" class="year-number sticky top-6 z-20 flex justify-center items-center text-[16vw] md:text-[9vw] text-slate-800/90 select-none">
+    <span class="digit-slot"><span class="digit">1</span></span>
+    <span class="digit-slot"><span class="digit">9</span></span>
+    <span class="digit-slot"><span class="digit">9</span></span>
+    <span class="digit-slot"><span class="digit">6</span></span>
+  </div>
+
+  <!-- 1: 1996-1998 -->
+  <section class="year-section min-h-screen flex items-center px-6 md:px-16 py-16" data-year="1996" data-color="#EBF5FB">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto w-full items-center">
+      <!-- 右側（モバイルでは上）：メディアスタック -->
+      <div class="media-stack relative w-full h-[320px] md:h-[440px] flex items-center justify-center order-1 md:order-2">
+        <!-- 素材1：写真（仮のプレースホルダー） -->
+        <img class="media-item photo-vintage absolute max-h-[75%] max-w-[75%] object-cover"
+             src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80"
+             alt="1996年 結成期のイメージ" />
+        <!-- 素材2：タイポグラフィカード（写真が少ない場合の補完アイデア） -->
+        <div class="media-item absolute bg-white/95 p-5 border border-slate-200 max-w-[220px] text-xs font-mono text-slate-700">
+          <p class="font-bold text-sky-700 mb-1">1997.05 / INDIES</p>
+          <p>『キリンジ』インディーズデビュー。兄弟2人による緻密な宅録とバンドサウンドの幕開け。</p>
+        </div>
+      </div>
+
+      <!-- 左側（モバイルでは下）：テキストブロック -->
+      <div class="order-2 md:order-1">
+        <span class="inline-block text-xs font-mono font-bold tracking-widest text-sky-700 mb-2">01 / 1996–1998</span>
+        <h3 class="text-2xl md:text-4xl font-black mb-4 leading-tight">結成・デビュー</h3>
+        <p class="text-base md:text-lg leading-relaxed text-slate-700 max-w-[42ch]">
+          兄弟2人でキリンジを結成。1年でインディーズからメジャーデビューを果たし、1998年には1stアルバム『ペイパードライヴァーズミュージック』をリリース。11月には初のツアーを行う。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2: 1999-2003 -->
+  <section class="year-section min-h-screen flex items-center px-6 md:px-16 py-16" data-year="1999" data-color="#FDF6E3">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto w-full items-center">
+      <div class="media-stack relative w-full h-[320px] md:h-[440px] flex items-center justify-center order-1 md:order-2">
+        <img class="media-item photo-vintage absolute max-h-[75%] max-w-[75%] object-cover"
+             src="https://images.unsplash.com/photo-1461784121038-f088ca1e7714?auto=format&fit=crop&w=600&q=80"
+             alt="初期〜中期のイメージ" />
+        <div class="media-item absolute bg-amber-900 text-amber-50 p-5 max-w-[220px] text-xs font-mono">
+          <p class="font-bold text-amber-300 mb-1">2000.11 / ALBUM "3"</p>
+          <p>「エイリアンズ」「グッデイ・グッバイ」収録。名盤の誕生と初の武道館公演へ。</p>
+        </div>
+      </div>
+
+      <div class="order-2 md:order-1">
+        <span class="inline-block text-xs font-mono font-bold tracking-widest text-amber-700 mb-2">02 / 1999–2003</span>
+        <h3 class="text-2xl md:text-4xl font-black mb-4 leading-tight">初期〜中期</h3>
+        <p class="text-base md:text-lg leading-relaxed text-slate-700 max-w-[42ch]">
+          『47'45"』『3』『Fine』『For Beautiful Human Life』など、初期〜中期の傑作群を次々と発表。2003年には初の日本武道館公演を成功におさめる。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: 2004-2012 -->
+  <section class="year-section min-h-screen flex items-center px-6 md:px-16 py-16" data-year="2004" data-color="#EDE7F6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto w-full items-center">
+      <div class="media-stack relative w-full h-[320px] md:h-[440px] flex items-center justify-center order-1 md:order-2">
+        <img class="media-item photo-vintage absolute max-h-[75%] max-w-[75%] object-cover"
+             src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
+             alt="音楽性の広がりのイメージ" />
+        <div class="media-item absolute bg-white/95 p-5 border border-purple-200 max-w-[220px] text-xs font-mono text-slate-700">
+          <p class="font-bold text-purple-700 mb-1">10th ANNIVERSARY</p>
+          <p>それぞれのソロ活動と並行し、より深く多彩なアレンジへと進化した円熟期。</p>
+        </div>
+      </div>
+
+      <div class="order-2 md:order-1">
+        <span class="inline-block text-xs font-mono font-bold tracking-widest text-purple-700 mb-2">03 / 2004–2012</span>
+        <h3 class="text-2xl md:text-4xl font-black mb-4 leading-tight">音楽性の広がり</h3>
+        <p class="text-base md:text-lg leading-relaxed text-slate-700 max-w-[42ch]">
+          それぞれのソロ活動と並行し、音楽的アプローチがさらに多様化。デビュー10周年を経験しながら、後期の名盤『7 -seven-』や『BUOYANCY』を生み出す。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4: 2013 -->
+  <section class="year-section min-h-screen flex items-center px-6 md:px-16 py-16" data-year="2013" data-color="#FBE9E7">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto w-full items-center">
+      <div class="media-stack relative w-full h-[320px] md:h-[440px] flex items-center justify-center order-1 md:order-2">
+        <img class="media-item photo-vintage absolute max-h-[75%] max-w-[75%] object-cover"
+             src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=600&q=80"
+             alt="兄弟時代の終わりのイメージ" />
+        <div class="media-item absolute bg-slate-900 text-white p-5 max-w-[220px] text-xs font-mono">
+          <p class="font-bold text-rose-300 mb-1">2013.04.12 / NHK HALL</p>
+          <p>全国ツアー最終公演をもって弟・堀込泰行が脱退。17年間の兄弟時代が幕を下ろす。</p>
+        </div>
+      </div>
+
+      <div class="order-2 md:order-1">
+        <span class="inline-block text-xs font-mono font-bold tracking-widest text-rose-700 mb-2">04 / 2013</span>
+        <h3 class="text-2xl md:text-4xl font-black mb-4 leading-tight">兄弟時代の終わり</h3>
+        <p class="text-base md:text-lg leading-relaxed text-slate-700 max-w-[42ch]">
+          4月の全国ツアー最終公演をもって弟の泰行が脱退。7月には新メンバーを迎え、バンド「KIRINJI」として再始動することが発表された。
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- サウンド切り替えボタン＆効果音 -->
+<button id="mute-toggle" aria-label="Toggle sound" class="mute-button" title="効果音のオン/オフ">🔇</button>
+<audio id="tick-up" src="https://ia903106.us.archive.org/22/items/43-enginestall/55_step4.mp3" preload="auto"></audio>
+<audio id="tick-down" src="https://ia903106.us.archive.org/22/items/43-enginestall/54_step3.mp3" preload="auto"></audio>
+
+<script>
+  const timeline = document.getElementById('timeline');
+  const sections = document.querySelectorAll('.year-section');
+  const digits = document.querySelectorAll('#year-display .digit');
+  const muteToggle = document.getElementById('mute-toggle');
+  const tickUp = document.getElementById('tick-up');
+  const tickDown = document.getElementById('tick-down');
+
+  let currentYear = '1996';
+  let isMuted = true;
+
+  // ミュート切り替え
+  muteToggle.addEventListener('click', () => {
+    isMuted = !isMuted;
+    muteToggle.textContent = isMuted ? '🔇' : '🔊';
+  });
+
+  // 年号の桁ごとのアニメーション更新
+  function updateYearDisplay(newYear) {
+    if (newYear === currentYear) return;
+
+    const isScrollingDown = Number(newYear) > Number(currentYear);
+    const newDigits = newYear.split('');
+
+    digits.forEach((digitEl, index) => {
+      if (digitEl.textContent !== newDigits[index]) {
+        digitEl.classList.add('is-changing');
+        setTimeout(() => {
+          digitEl.textContent = newDigits[index];
+          digitEl.classList.remove('is-changing');
+        }, 180);
+      }
+    });
+
+    // サウンドON時のみチクタク音を再生
+    if (!isMuted) {
+      const sound = isScrollingDown ? tickDown : tickUp;
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+    }
+
+    currentYear = newYear;
+  }
+
+  // スクロール位置に応じてアクティブな年代を検知
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        sections.forEach(s => s.classList.remove('is-active'));
+        entry.target.classList.add('is-active');
+
+        const year = entry.target.dataset.year;
+        const color = entry.target.dataset.color;
+
+        updateYearDisplay(year);
+        if (color) {
+          timeline.style.backgroundColor = color;
+        }
+      }
+    });
+  }, {
+    threshold: 0.45 // 画面の45%以上に入ったら切り替え
+  });
+
+  sections.forEach((section) => observer.observe(section));
+</script>
+</body>
+</html>
