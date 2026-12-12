@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M Magazine | 80-90s CD/レコード帯（オビ）風 Webマーキー・プロトタイプ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 明朝体・等幅フォント・80-90s風ゴシック体のロード -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;600;700&family=Roboto+Mono:wght@400;500;700&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --twilight-deep: #2D1E40;
+      --twilight-mid: #533D7B;
+      --twilight-sky: #6A89B8;
+      --terracotta: #D96B43;
+      --paper-bg: #FAF9F6;
+      --marquee-duration: 38s;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: #1F1A24;
+      font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+      overflow-x: hidden;
+    }
+
+    /* フォントユーティリティ */
+    .font-mincho {
+      font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+    }
+    .font-mono-code {
+      font-family: 'Courier Prime', 'Roboto Mono', monospace;
+    }
+    .font-gothic-retro {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* マーキー無制限ループアニメーション */
+    @keyframes obiMarquee {
+      0% {
+        transform: translate3d(0%, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: obiMarquee var(--marquee-duration) linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-paused .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* 帯スタイル1: クラシック白帯 × 濃紫ライン（ZINE奥付風） */
+    .obi-style-classic {
+      background-color: #FFFFFF;
+      color: #2D1E40;
+      border-top: 2px solid #2D1E40;
+      border-bottom: 2px solid #2D1E40;
+      box-shadow: inset 0 2px 0 #FFFFFF, inset 0 3px 0 #533D7B, inset 0 -2px 0 #FFFFFF, inset 0 -3px 0 #533D7B;
+    }
+
+    /* 帯スタイル2: 90年代J-POP CD帯風（白地×黒二重線＋シャープな印象） */
+    .obi-style-90s {
+      background-color: #FFFFFF;
+      color: #111111;
+      border-top: 4px double #111111;
+      border-bottom: 4px double #111111;
+    }
+
+    /* 帯スタイル3: 夕暮れグラデーション帯（黄昏パープル〜テラコッタの差し色） */
+    .obi-style-twilight {
+      background: linear-gradient(90deg, #FFFFFF 0%, #F7F2FA 35%, #FDF5F0 70%, #FFFFFF 100%);
+      color: #2D1E40;
+      border-top: 2px solid #533D7B;
+      border-bottom: 2px solid #D96B43;
+    }
+
+    /* 微細な紙質感ノイズオーバーレイ */
+    .paper-grain {
+      background-image: radial-gradient(rgba(45, 30, 64, 0.045) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1EEF5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #533D7B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="paper-grain min-h-screen flex flex-col selection:bg-[#533D7B] selection:text-white">
+
+  <!-- =========================================================
+       TOP ZINE HEADER (M Magazine タイトル＆号数表記)
+  ========================================================= -->
+  <header class="w-full bg-white/90 backdrop-blur-sm border-b border-[#2D1E40]/15 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-[#2D1E40] text-white font-mono-code font-bold text-sm tracking-tighter">
+          M
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-mincho font-bold text-base sm:text-lg tracking-wider text-[#2D1E40]">
+              M Magazine
+            </h1>
+            <span class="text-[10px] font-mono-code uppercase px-2 py-0.5 rounded-full bg-[#533D7B]/10 text-[#533D7B] border border-[#533D7B]/25">
+              Fictional Fan Zine
+            </span>
+          </div>
+          <p class="text-[11px] text-[#533D7B] font-mono-code tracking-tight">
+            ISSUE 01: TWILIGHT MYTHOLOGY IN NEWTOWN (1998–2013)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-4 text-xs font-mono-code text-[#2D1E40]/80">
+        <span class="hidden md:inline">CAT.NO: MMAG-1998-08</span>
+        <span class="px-2 py-1 rounded bg-[#FAF9F6] border border-[#2D1E40]/20 text-[11px]">
+          PROTOTYPE v1.0
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO / FV モックアップ（ニュータウンの夕暮れビジュアル）
+  ========================================================= -->
+  <section class="relative w-full overflow-hidden border-b border-[#2D1E40]/10">
+    <!-- 夕暮れグラデーション背景（CSSのみで詩的なニュータウンの黄昏を表現） -->
+    <div class="relative w-full bg-gradient-to-b from-[#2D1E40] via-[#533D7B] to-[#D96B43] text-white">
+      <!-- 夕暮れの団地・送電線シルエットSVG -->
+      <svg class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="920" cy="140" r="78" fill="#FDE68A" opacity="0.55" />
+        <!-- 遠くの丘陵と給水塔 -->
+        <path d="M0,340 Q280,290 560,335 T1200,310 L1200,420 L0,420 Z" fill="#1E132B" />
+        <rect x="210" y="235" width="44" height="90" fill="#1E132B" />
+        <rect x="202" y="218" width="60" height="22" rx="4" fill="#1E132B" />
+        <!-- 団地棟シルエット -->
+        <rect x="340" y="260" width="130" height="80" fill="#1E132B" />
+        <rect x="500" y="245" width="150" height="95" fill="#1E132B" />
+        <!-- 鉄塔と電線 -->
+        <path d="M840,330 L860,180 L880,330 M848,220 L872,220 M844,260 L876,260" stroke="#1E132B" stroke-width="3" fill="none" />
+        <path d="M0,210 Q430,275 860,220 Q1030,245 1200,205" stroke="#1E132B" stroke-width="1.2" fill="none" opacity="0.7" />
+      </svg>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-mono-code tracking-widest uppercase text-amber-200/90 bg-black/25 px-3 py-1 rounded-full backdrop-blur-xs">
+            <span>✦ SPECIAL FEATURE</span>
+            <span>/</span>
+            <span>KIRINJI ARCHIVE</span>
+          </div>
+          <h2 class="font-mincho text-2xl sm:text-4xl font-bold leading-snug tracking-wide text-white drop-shadow-sm">
+            ニュータウンの夕暮れに、<br class="sm:hidden" />神話と少しの毒を混ぜたロマンチシズム。
+          </h2>
+          <p class="text-xs sm:text-sm text-white/85 font-mincho leading-relaxed">
+            兄弟時代のキリンジが紡いだ、都会の倦怠と郊外の黄昏、そして典雅な日本語の魔術。架空の音楽文芸誌『M Magazine』創刊特集のWebマーキー帯プロトタイプ。
+          </p>
+        </div>
+
+        <!-- 疑似レコードジャケット風バッジ -->
+        <div class="shrink-0 bg-white/10 backdrop-blur-md border border-white/25 rounded-lg p-3.5 text-xs font-mono-code text-white/95 space-y-1.5 w-full md:w-auto">
+          <div class="flex items-center justify-between gap-6 border-b border-white/20 pb-1">
+            <span class="font-bold">SIDE A / B</span>
+            <span class="text-amber-200">33 1/3 RPM</span>
+          </div>
+          <div class="text-[11px] opacity-90">TITLE: 兄弟時代のキリンジの魅力</div>
+          <div class="text-[11px] opacity-75">FORMAT: DIGITAL ZINE + OBI MARQUEE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         【メイン実装】FV直下：80-90年代CD／レコード帯（オビ）風Webマーキー
+    ========================================================= -->
+    <div id="obi-top-container" class="obi-style-classic w-full select-none transition-all duration-300" role="region" aria-label="ZINEクレジット・免責事項レコード帯マーキー（上部）">
+      <div class="flex items-stretch min-h-[54px] sm:min-h-[60px]">
+        
+        <!-- 左端固定：JASRAC風架空ロゴ＆回転数バッジ（80-90年代日本盤帯の顔） -->
+        <div class="shrink-0 flex items-center gap-2.5 px-3 sm:px-4 border-r border-current/25 bg-inherit z-10">
+          <!-- JASRAC風 四角い刻印マーク -->
+          <div class="border border-current px-1.5 py-0.5 text-center leading-none">
+            <div class="font-mono-code font-bold text-[9px] sm:text-[10px] tracking-tighter">M-ZINE</div>
+            <div class="font-mono-code text-[7px] tracking-widest border-t border-current mt-0.5 pt-0.5">ARCHIVE</div>
+          </div>
+          <div class="hidden sm:flex flex-col justify-center leading-tight">
+            <span class="font-mono-code text-[10px] font-bold tracking-wider">STEREO</span>
+            <span id="obi-rpm-badge" class="font-mono-code text-[9px] opacity-80">33 1/3 RPM</span>
+          </div>
+        </div>
+
+        <!-- 中央：横書きWebマーキー（シームレスループ） -->
+        <div id="marquee-wrapper-top" class="marquee-wrapper flex-1 overflow-hidden flex items-center relative py-2.5 cursor-pointer" title="ホバーまたはタップで一時停止して読めます">
+          <div id="marquee-track-top" class="marquee-track items-center">
+            <!-- JSによって同一コンテンツが2セット描画され、途切れなくループします -->
+          </div>
+        </div>
+
+        <!-- 右端固定：規格品番・価格風表記・バーコードSVG（90年代CD帯のディテール） -->
+        <div class="shrink-0 flex items-center gap-2.5 px-3 sm:px-4 border-l border-current/25 bg-inherit z-10">
+          <div class="hidden md:flex flex-col items-end justify-center leading-tight font-mono-code">
+            <span class="text-[10px] font-bold tracking-tight">MMAG-1998-08</span>
+            <span class="text-[9px] opacity-80">税込定価 ¥0 (FREE ZINE)</span>
+          </div>
+          <!-- 90年代CD帯風バーコードSVG -->
+          <div class="flex flex-col items-center">
+            <svg class="w-12 sm:w-14 h-6 fill-current" viewBox="0 0 80 28" aria-label="架空バーコード">
+              <rect x="2" y="0" width="2" height="24" />
+              <rect x="6" y="0" width="1" height="24" />
+              <rect x="10" y="0" width="3" height="24" />
+              <rect x="16" y="0" width="1" height="24" />
+              <rect x="19" y="0" width="2" height="24" />
+              <rect x="24" y="0" width="4" height="24" />
+              <rect x="31" y="0" width="1" height="24" />
+              <rect x="35" y="0" width="2" height="24" />
+              <rect x="40" y="0" width="1" height="24" />
+              <rect x="44" y="0" width="3" height="24" />
+              <rect x="50" y="0" width="2" height="24" />
+              <rect x="55" y="0" width="1" height="24" />
+              <rect x="59" y="0" width="3" height="24" />
+              <rect x="65" y="0" width="1" height="24" />
+              <rect x="69" y="0" width="2" height="24" />
+              <rect x="74" y="0" width="3" height="24" />
+              <text x="40" y="28" font-size="4.5" font-family="monospace" text-anchor="middle" letter-spacing="1.5">4988000199808</text>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN WORKSPACE: インタラクティブ・コントロール＆編集メモ解説
+  ========================================================= -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- コントロールパネルカード -->
+    <section class="bg-white rounded-2xl border border-[#2D1E40]/15 shadow-sm overflow-hidden">
+      <div class="bg-[#2D1E40] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-amber-300 text-sm">✦</span>
+          <h3 class="font-mincho font-bold text-sm sm:text-base tracking-wide">
+            レコード帯（オビ）＆ライティング技術 リアルタイム検証スタジオ
+          </h3>
+        </div>
+        <span class="text-[11px] font-mono-code text-white/75">
+          ※帯にマウスを乗せる（スマホはタップ）と一時停止します
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        
+        <!-- 1. ライティング・パターン切替（3つのコピー表現＋カスタム） -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-mono-code font-bold uppercase tracking-wider text-[#533D7B] flex items-center gap-1.5">
+              <span>01 / WRITING PATTERN</span>
+              <span class="text-[#2D1E40] font-mincho font-normal normal-case">（コピー表現と記号リズムの選択）</span>
+            </label>
+            <button id="toggle-note-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-mono-code px-3 py-1.5 rounded-full bg-[#533D7B]/10 text-[#2D1E40] hover:bg-[#533D7B]/20 transition">
+              <span>✎ ライティング技術解説メモを表示/切替</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="pattern-selector-grid">
+            <!-- パターンA -->
+            <button type="button" data-pattern="A" class="pattern-btn text-left p-3.5 rounded-xl border-2 border-[#533D7B] bg-[#533D7B]/5 transition flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between w-full">
+                <span class="font-mono-code text-xs font-bold text-[#2D1E40]">PATTERN A</span>
+                <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-[#2D1E40] text-white">記号リズム</span>
+              </div>
+              <div class="font-mincho font-bold text-sm text-[#2D1E40]">
+                ✦ と ――― でリズムを作る
+              </div>
+              <p class="text-[11px] text-[#2D1E40]/75 leading-relaxed">
+                四芒星「✦」と三倍ダッシュ「―――」で情報の区切りを優雅に演出。ZINEの奥付らしい詩的な余韻。
+              </p>
+            </button>
+
+            <!-- パターンB -->
+            <button type="button" data-pattern="B" class="pattern-btn text-left p-3.5 rounded-xl border border-[#2D1E40]/20 hover:border-[#533D7B]/60 bg-white transition flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between w-full">
+                <span class="font-mono-code text-xs font-bold text-[#533D7B]">PATTERN B</span>
+                <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-[#533D7B]/15 text-[#2D1E40]">英字ラベル</span>
+              </div>
+              <div class="font-mincho font-bold text-sm text-[#2D1E40]">
+                [ NOTICE ] 英字ミックス仕様書風
+              </div>
+              <p class="text-[11px] text-[#2D1E40]/75 leading-relaxed">
+                等幅ブラケット見出しと全角スラッシュ「／」で構造化。「架空のアーカイブ媒体」のリアリティを強調。
+              </p>
+            </button>
+
+            <!-- パターンC -->
+            <button type="button" data-pattern="C" class="pattern-btn text-left p-3.5 rounded-xl border border-[#2D1E40]/20 hover:border-[#533D7B]/60 bg-white transition flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between w-full">
+                <span class="font-mono-code text-xs font-bold text-[#D96B43]">PATTERN C</span>
+                <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-[#D96B43]/15 text-[#9A3412]">シネマ導入</span>
+              </div>
+              <div class="font-mincho font-bold text-sm text-[#2D1E40]">
+                NOW LOADING... シネマティック導入
+              </div>
+              <p class="text-[11px] text-[#2D1E40]/75 leading-relaxed">
+                冒頭に映画やレコード針を落とす瞬間の導入句を配置し、「今から特別な作品をめくる」高揚感を喚起。
+              </p>
+            </button>
+          </div>
+
+          <!-- ライティング技術 編集メモパネル（開閉・パターン連動） -->
+          <div id="editorial-note-box" class="rounded-xl bg-[#FAF9F6] border border-[#533D7B]/30 p-4 text-xs sm:text-sm space-y-2 transition-all">
+            <div class="flex items-center gap-2 font-mono-code text-xs font-bold text-[#533D7B]">
+              <span>[ EDITORIAL NOTE / ライティング技術の狙い ]</span>
+            </div>
+            <p id="editorial-note-text" class="font-mincho text-[#2D1E40] leading-relaxed">
+              <!-- JSで選択パターンの解説を表示 -->
+            </p>
+          </div>
+
+          <!-- カスタム編集エリア -->
+          <div class="pt-1">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="custom-marquee-input" class="text-[11px] font-mono-code text-[#2D1E40]/75">
+                CUSTOM TEXT EDITOR（コピーを直接書き換えてプレビュー可能）:
+              </label>
+              <button id="reset-pattern-btn" type="button" class="text-[11px] font-mono-code text-[#533D7B] underline hover:text-[#2D1E40]">
+                選択パターンの原文に戻す
+              </button>
+            </div>
+            <textarea id="custom-marquee-input" rows="2" class="w-full rounded-xl border border-[#2D1E40]/25 bg-[#FAF9F6] px-3.5 py-2.5 text-xs sm:text-sm font-mincho text-[#1F1A24] focus:outline-none focus:ring-2 focus:ring-[#533D7B]"></textarea>
+          </div>
+        </div>
+
+        <hr class="border-[#2D1E40]/10" />
+
+        <!-- 2. レコード帯のビジュアル・フォント・回転数コントロール -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          
+          <!-- 帯デザインスタイル -->
+          <div class="space-y-2">
+            <span class="block text-xs font-mono-code font-bold text-[#533D7B]">
+              02 / OBI GRAPHIC STYLE（帯の枠線・配色）
+            </span>
+            <div class="flex flex-col gap-2">
+              <button type="button" data-style="classic" class="style-btn px-3 py-2 rounded-lg border-2 border-[#2D1E40] bg-[#2D1E40] text-white text-xs font-mincho text-left flex items-center justify-between">
+                <span>① クラシック白帯 × 濃紫ライン</span>
+                <span class="font-mono-code text-[10px] opacity-80">ZINE</span>
+              </button>
+              <button type="button" data-style="90s" class="style-btn px-3 py-2 rounded-lg border border-[#2D1E40]/25 bg-white text-[#1F1A24] text-xs font-mincho text-left flex items-center justify-between hover:border-[#2D1E40]">
+                <span>② 90年代CD帯風（黒二重線）</span>
+                <span class="font-mono-code text-[10px] opacity-70">1998</span>
+              </button>
+              <button type="button" data-style="twilight" class="style-btn px-3 py-2 rounded-lg border border-[#2D1E40]/25 bg-white text-[#1F1A24] text-xs font-mincho text-left flex items-center justify-between hover:border-[#2D1E40]">
+                <span>③ 夕暮れグラデーション帯</span>
+                <span class="font-mono-code text-[10px] text-[#D96B43]">DUSK</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- フォントミックス比率 -->
+          <div class="space-y-2">
+            <span class="block text-xs font-mono-code font-bold text-[#533D7B]">
+              03 / TYPOGRAPHY MIX（書体バランス）
+            </span>
+            <div class="flex flex-col gap-2">
+              <button type="button" data-font="mix-mincho" class="font-btn px-3 py-2 rounded-lg border-2 border-[#2D1E40] bg-[#2D1E40] text-white text-xs text-left flex items-center justify-between">
+                <span class="font-mincho">明朝体メイン × 等幅英字</span>
+                <span class="font-mono-code text-[10px] opacity-80">LITERARY</span>
+              </button>
+              <button type="button" data-font="mix-mono" class="font-btn px-3 py-2 rounded-lg border border-[#2D1E40]/25 bg-white text-[#1F1A24] text-xs text-left flex items-center justify-between hover:border-[#2D1E40]">
+                <span class="font-mono-code">等幅タイプライター主体</span>
+                <span class="font-mono-code text-[10px] opacity-70">SPEC</span>
+              </button>
+              <button type="button" data-font="mix-gothic" class="font-btn px-3 py-2 rounded-lg border border-[#2D1E40]/25 bg-white text-[#1F1A24] text-xs text-left flex items-center justify-between hover:border-[#2D1E40]">
+                <span class="font-gothic-retro font-bold">90s日本盤CD帯ゴシック×明朝</span>
+                <span class="font-mono-code text-[10px] opacity-70">RETRO</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- スクロール回転数（速度） -->
+          <div class="space-y-2">
+            <span class="block text-xs font-mono-code font-bold text-[#533D7B]">
+              04 / TURNTABLE SPEED（スクロール速度）
+            </span>
+            <div class="flex flex-col gap-2">
+              <button type="button" data-speed="38s" data-rpm="33 1/3 RPM" class="speed-btn px-3 py-2 rounded-lg border-2 border-[#2D1E40] bg-[#2D1E40] text-white text-xs font-mono-code text-left flex items-center justify-between">
+                <span>● 33 1/3 RPM（LP盤・ゆったり）</span>
+                <span class="text-[10px] opacity-80">38s</span>
+              </button>
+              <button type="button" data-speed="22s" data-rpm="45 RPM" class="speed-btn px-3 py-2 rounded-lg border border-[#2D1E40]/25 bg-white text-[#1F1A24] text-xs font-mono-code text-left flex items-center justify-between hover:border-[#2D1E40]">
+                <span>○ 45 RPM（ドーナツ盤・軽快）</span>
+                <span class="text-[10px] opacity-70">22s</span>
+              </button>
+              <button type="button" data-speed="paused" data-rpm="STOP / PAUSE" class="speed-btn px-3 py-2 rounded-lg border border-[#2D1E40]/25 bg-white text-[#1F1A24] text-xs font-mono-code text-left flex items-center justify-between hover:border-[#2D1E40]">
+                <span>■ PAUSE（静止・じっくり読む）</span>
+                <span class="text-[10px] opacity-70">HOLD</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ZINE記事プレビュー文脈モックアップ（『兄弟時代のキリンジの魅力』紙面イメージ）
+    ========================================================= -->
+    <section class="bg-white rounded-2xl border border-[#2D1E40]/15 p-6 sm:p-10 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2D1E40]/15 pb-4">
+        <div>
+          <span class="font-mono-code text-[11px] uppercase tracking-widest text-[#D96B43] font-bold">
+            ARTICLE CONTEXT PREVIEW / 紙面レイアウト馴染み検証
+          </span>
+          <h3 class="font-mincho text-xl sm:text-2xl font-bold text-[#2D1E40] mt-1">
+            第一章：『ペイパードライヴァーズミュージック』から始まる郊外の神話学
+          </h3>
+        </div>
+        <span class="font-mono-code text-xs text-[#533D7B] bg-[#533D7B]/10 px-3 py-1 rounded-full">
+          PAGE 04 — 05
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-7 space-y-4 font-mincho text-sm sm:text-base leading-loose text-[#1F1A24]/90">
+          <p>
+            1998年のメジャーデビュー以来、堀込高樹・泰行の兄弟体制によるキリンジは、日本のポップス史において極めて特異な「風景」を立ち上げた。それは高度経済成長の残滓が漂うニュータウンの夕暮れであり、国道沿いのファミリーレストランのネオンであり、あるいは古典文学の語彙を纏った現代の寓話である。
+          </p>
+          <p>
+            本Web ZINEでは、上下を濃紫と黒の罫線で引き締めた「レコード帯（オビ）」を記事の入口（FV直下）と出口（奥付）に配置することで、単なるWebページの免責表記を、アナログ盤のシュリンクを破る瞬間の儀式へと昇華させている。
+          </p>
+        </div>
+
+        <!-- ZINE仕様書風スペックボックス -->
+        <div class="md:col-span-5 bg-[#FAF9F6] border border-[#2D1E40]/20 rounded-xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[#2D1E40]/15 pb-2">
+            <span class="font-mono-code text-xs font-bold text-[#2D1E40]">ZINE SPECIFICATION</span>
+            <span class="font-mono-code text-[10px] text-[#533D7B]">COLOPHON</span>
+          </div>
+          <dl class="space-y-2 text-xs">
+            <div class="flex justify-between gap-2">
+              <dt class="font-mono-code text-[#2D1E40]/65">CONCEPT:</dt>
+              <dd class="font-mincho font-semibold text-right">ニュータウンの夕暮れ × 神話と毒</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="font-mono-code text-[#2D1E40]/65">KEY COLOR:</dt>
+              <dd class="font-mono-code text-right">#2D1E40 / #533D7B / #D96B43</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="font-mono-code text-[#2D1E40]/65">OBI MOTIF:</dt>
+              <dd class="font-mincho text-right">80–90s 日本盤CD／LP帯・奥付</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="font-mono-code text-[#2D1E40]/65">ACCESSIBILITY:</dt>
+              <dd class="font-mincho text-right">ホバー・タップ停止対応</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER & 奥付（おくづけ）エリア連動レコード帯マーキー
+  ========================================================= -->
+  <footer class="mt-10 bg-white border-t border-[#2D1E40]/15">
+    <!-- 下部連動レコード帯（上部とリアルタイム同期） -->
+    <div id="obi-bottom-container" class="obi-style-classic w-full select-none transition-all duration-300" role="region" aria-label="ZINEクレジット・免責事項レコード帯マーキー（下部奥付）">
+      <div class="flex items-stretch min-h-[48px]">
+        <div class="shrink-0 flex items-center px-3 sm:px-4 border-r border-current/25 font-mono-code text-[10px] font-bold tracking-wider">
+          COLOPHON / 奥付
+        </div>
+        <div id="marquee-wrapper-bottom" class="marquee-wrapper flex-1 overflow-hidden flex items-center relative py-2 cursor-pointer" title="ホバーまたはタップで一時停止して読めます">
+          <div id="marquee-track-bottom" class="marquee-track items-center">
+            <!-- JSによって同期描画 -->
+          </div>
+        </div>
+        <div class="shrink-0 hidden sm:flex items-center px-4 border-l border-current/25 font-mono-code text-[10px]">
+          PRINTED IN TOKYO / FICTIONAL ARCHIVE
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#2D1E40]/70 font-mono-code">
+      <div>
+        © M Magazine — Fan-made ZINE Prototype Dedicated to KIRINJI.
+      </div>
+      <div class="flex items-center gap-4">
+        <span>NO AI-GENERATED AUDIO</span>
+        <span>•</span>
+        <span>UNOFFICIAL TRIBUTE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: インタラクティブ制御＆帯タイポグラフィ描画ロジック
+  ========================================================= -->
+  <script>
+    (function () {
+      // 3つのライティング・パターン定義と編集メモ
+      const PATTERNS = {
+        A: {
+          text: '✦ 本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。 ――― ✦ ビジュアルにはフリー素材を使用しています。 ――― ✦ なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。 ―――',
+          note: '【記号でリズムを作る技術】冒頭に四芒星「✦」、文末に三倍ダッシュ「―――」を配置することで、連続する注意書きが単調な事務連絡に見えず、レコードの溝や詩の連（スタンザ）のような心地よい視覚的拍子が生まれます。'
+        },
+        B: {
+          text: '[ NOTICE / FICTIONAL ZINE ] 本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。 ／ [ VISUALS ] ビジュアルにはフリー素材を使用しています。 ／ [ DISCLAIMER ] 記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。 ／',
+          note: '【架空の媒体らしさを強調する技術】等幅フォントの英字ブラケット「[ NOTICE ]」をラベルとして立て、全角スラッシュ「／」で区切ることで、90年代CD帯の仕様書やインディーズZINEの奥付が持つ「編集されたアーカイブ感」を演出します。'
+        },
+        C: {
+          text: 'NOW LOADING THE ARCHIVE... ――― 本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。 ／ ビジュアルにはフリー素材を使用しています。 ／ なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。',
+          note: '【シネマティックな導入を足す技術】最初に「NOW LOADING THE ARCHIVE... ―――」と英字のト書きを置くことで、単なる免責事項を「これから特別な作品世界へ入っていく幕開けの演出」へと転換させています。'
+        }
+      };
+
+      // アプリケーション状態
+      const state = {
+        pattern: 'A',
+        customText: PATTERNS.A.text,
+        style: 'classic',
+        font: 'mix-mincho',
+        speed: '38s',
+        rpm: '33 1/3 RPM',
+        isManuallyPaused: false
+      };
+
+      // DOM要素の参照
+      const trackTop = document.getElementById('marquee-track-top');
+      const trackBottom = document.getElementById('marquee-track-bottom');
+      const obiTop = document.getElementById('obi-top-container');
+      const obiBottom = document.getElementById('obi-bottom-container');
+      const wrapperTop = document.getElementById('marquee-wrapper-top');
+      const wrapperBottom = document.getElementById('marquee-wrapper-bottom');
+      const rpmBadge = document.getElementById('obi-rpm-badge');
+      const customInput = document.getElementById('custom-marquee-input');
+      const noteText = document.getElementById('editorial-note-text');
+      const noteBox = document.getElementById('editorial-note-box');
+
+      /**
+       * テキスト内の記号・英字と日本語明朝体を自動判別し、
+       * 80-90年代レコード帯風のタイポグラフィ・スパンに整形する関数
+       */
+      function formatObiTypography(rawText, fontMode) {
+        // 記号や英字ブラケットを強調するための正規表現分割
+        // 例: [ NOTICE / FICTIONAL ZINE ], NOW LOADING THE ARCHIVE..., ✦, ―――, ／
+        const tokenRegex = /(\[[^\]]+\]|NOW LOADING THE ARCHIVE\.\.\.|✦|―――|／)/g;
+        const parts = rawText.split(tokenRegex);
+
+        return parts.map(part => {
+          if (!part) return '';
+
+          // 記号：四芒星 ✦
+          if (part === '✦') {
+            return `<span class="inline-block mx-2 text-[#D96B43] font-bold text-sm sm:text-base">✦</span>`;
+          }
+          // 記号：三倍ダッシュ ――― や スラッシュ ／
+          if (part === '―――' || part === '／') {
+            return `<span class="inline-block mx-3 opacity-45 font-mono-code font-normal">${escapeHtml(part)}</span>`;
+          }
+          // 英字ラベル [ ... ] や NOW LOADING...
+          if (part.startsWith('[') || part.startsWith('NOW LOADING')) {
+            return `<span class="font-mono-code font-bold tracking-wider text-xs sm:text-[13px] px-1.5 py-0.5 mx-1 rounded bg-current/10">${escapeHtml(part)}</span>`;
+          }
+
+          // 日本語本文のフォントクラス決定
+          let bodyFontClass = 'font-mincho font-medium';
+          if (fontMode === 'mix-mono') {
+            bodyFontClass = 'font-mono-code font-normal';
+          } else if (fontMode === 'mix-gothic') {
+            bodyFontClass = 'font-gothic-retro font-bold tracking-tight';
+          }
+
+          return `<span class="${bodyFontClass} text-xs sm:text-sm tracking-wide">${escapeHtml(part)}</span>`;
+        }).join('');
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      /**
+       * 上下のマーキートラックに2セット分のシームレスなHTMLを描画
+       */
+      function renderMarquee() {
+        const formattedSegment = formatObiTypography(state.customText, state.font);
+        const unitHtml = `
+          <div class="inline-flex items-center whitespace-nowrap pr-8">
+            ${formattedSegment}
+          </div>
+        `;
+        // 無限スクロールを途切れさせないため同一要素を2回並べる
+        const duplicatedHtml = unitHtml + unitHtml;
+        trackTop.innerHTML = duplicatedHtml;
+        trackBottom.innerHTML = duplicatedHtml;
+      }
+
+      /**
+       * 帯のデザインスタイル・速度・一時停止状態の反映
+       */
+      function applyVisualAndMotion() {
+        // 帯スタイルクラスの適用
+        const styleClasses = ['obi-style-classic', 'obi-style-90s', 'obi-style-twilight'];
+        obiTop.classList.remove(...styleClasses);
+        obiBottom.classList.remove(...styleClasses);
+        obiTop.classList.add(`obi-style-${state.style}`);
+        obiBottom.classList.add(`obi-style-${state.style}`);
+
+        // スピード＆一時停止制御
+        if (state.speed === 'paused' || state.isManuallyPaused) {
+          wrapperTop.classList.add('marquee-paused');
+          wrapperBottom.classList.add('marquee-paused');
+        } else {
+          wrapperTop.classList.remove('marquee-paused');
+          wrapperBottom.classList.remove('marquee-paused');
+          document.documentElement.style.setProperty('--marquee-duration', state.speed);
+        }
+
+        if (rpmBadge) {
+          rpmBadge.textContent = state.isManuallyPaused ? 'PAUSED' : state.rpm;
+        }
+      }
+
+      /**
+       * パターン選択UIと編集メモの更新
+       */
+      function updatePatternUI() {
+        document.querySelectorAll('.pattern-btn').forEach(btn => {
+          const isSelected = btn.dataset.pattern === state.pattern;
+          if (isSelected) {
+            btn.classList.remove('border', 'border-[#2D1E40]/20', 'bg-white');
+            btn.classList.add('border-2', 'border-[#533D7B]', 'bg-[#533D7B]/5');
+          } else {
+            btn.classList.remove('border-2', 'border-[#533D7B]', 'bg-[#533D7B]/5');
+            btn.classList.add('border', 'border-[#2D1E40]/20', 'bg-white');
+          }
+        });
+
+        noteText.textContent = PATTERNS[state.pattern].note;
+        customInput.value = state.customText;
+      }
+
+      // ボタン群のアクティブ表示ヘルパー
+      function setActiveButtonGroup(selector, activeKey, datasetProp) {
+        document.querySelectorAll(selector).forEach(btn => {
+          const isMatch = btn.dataset[datasetProp] === activeKey;
+          if (isMatch) {
+            btn.classList.remove('border', 'border-[#2D1E40]/25', 'bg-white', 'text-[#1F1A24]');
+            btn.classList.add('border-2', 'border-[#2D1E40]', 'bg-[#2D1E40]', 'text-white');
+          } else {
+            btn.classList.remove('border-2', 'border-[#2D1E40]', 'bg-[#2D1E40]', 'text-white');
+            btn.classList.add('border', 'border-[#2D1E40]/25', 'bg-white', 'text-[#1F1A24]');
+          }
+        });
+      }
+
+      // イベントリスナー登録：パターン切替
+      document.querySelectorAll('.pattern-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.pattern;
+          state.pattern = selected;
+          state.customText = PATTERNS[selected].text;
+          updatePatternUI();
+          renderMarquee();
+        });
+      });
+
+      // カスタムテキスト入力のリアルタイム反映
+      customInput.addEventListener('input', (e) => {
+        state.customText = e.target.value;
+        renderMarquee();
+      });
+
+      // 原文リセットボタン
+      document.getElementById('reset-pattern-btn').addEventListener('click', () => {
+        state.customText = PATTERNS[state.pattern].text;
+        customInput.value = state.customText;
+        renderMarquee();
+      });
+
+      // 編集メモ表示トグル
+      document.getElementById('toggle-note-btn').addEventListener('click', () => {
+        noteBox.classList.toggle('hidden');
+      });
+
+      // 帯スタイル切替
+      document.querySelectorAll('.style-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style = btn.dataset.style;
+          setActiveButtonGroup('.style-btn', state.style, 'style');
+          applyVisualAndMotion();
+        });
+      });
+
+      // フォントミックス切替
+      document.querySelectorAll('.font-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.font = btn.dataset.font;
+          setActiveButtonGroup('.font-btn', state.font, 'font');
+          renderMarquee();
+        });
+      });
+
+      // スピード（回転数）切替
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.speed = btn.dataset.speed;
+          state.rpm = btn.dataset.rpm;
+          state.isManuallyPaused = false;
+          setActiveButtonGroup('.speed-btn', state.speed, 'speed');
+          applyVisualAndMotion();
+        });
+      });
+
+      // タッチデバイス／クリックでの一時停止トグル（アクセシビリティ向上）
+      [wrapperTop, wrapperBottom].forEach(wrapper => {
+        wrapper.addEventListener('click', () => {
+          if (state.speed === 'paused') return;
+          state.isManuallyPaused = !state.isManuallyPaused;
+          applyVisualAndMotion();
+        });
+      });
+
+      // 初期レンダリング実行
+      updatePatternUI();
+      renderMarquee();
+      applyVisualAndMotion();
+    })();
+  </script>
+</body>
+</html>
