@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>キリンジZINE | Music - こんなときにはこの曲！</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Shippori Mincho & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-terracotta: #D95E46;
+      --bg-terracotta-dark: #C24E37;
+      --ink-cream: #FFF8F2;
+      --ink-sub: rgba(255, 248, 242, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-terracotta);
+      color: var(--ink-cream);
+      font-family: 'Shippori Mincho', serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      /* Subtle paper grain texture overlay */
+      background-image: 
+        radial-gradient(rgba(255, 248, 242, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(50, 15, 10, 0.05) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .font-serif-jp {
+      font-family: 'Shippori Mincho', serif;
+    }
+
+    .font-sans-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* Double-bracket hollow outline text effect matching the ZINE */
+    .zine-song-title {
+      letter-spacing: 0.06em;
+      text-shadow: 0 1px 8px rgba(35, 15, 12, 0.18);
+    }
+
+    /* Interactive Stage Container */
+    #blob-stage {
+      position: relative;
+      width: 100%;
+      touch-action: none; /* Prevent scrolling while stirring inside the tray */
+      user-select: none;
+      overflow: hidden;
+    }
+
+    /* Individual Organic Blob Node */
+    .blob-entity {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+      cursor: grab;
+      transition: filter 0.25s ease;
+    }
+
+    .blob-entity.is-charm {
+      cursor: pointer;
+    }
+
+    .blob-entity:active {
+      cursor: grabbing;
+    }
+
+    .blob-entity svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 10px 22px rgba(92, 27, 15, 0.22));
+      transition: filter 0.3s ease;
+    }
+
+    .blob-entity.is-charm svg {
+      filter: drop-shadow(0 5px 11px rgba(82, 22, 12, 0.18));
+    }
+
+    .blob-entity.is-hovered svg {
+      filter: drop-shadow(0 16px 32px rgba(65, 16, 8, 0.34));
+    }
+
+    .blob-path {
+      transition: stroke-width 0.25s ease, fill 0.25s ease;
+    }
+
+    .blob-entity.is-hovered .blob-path {
+      stroke-width: 3.4px;
+    }
+
+    /* Cursor Ripple / Stir Aura */
+    #cursor-aura {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 9999px;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: radial-gradient(circle, rgba(255, 248, 242, 0.22) 0%, rgba(255, 248, 242, 0.06) 45%, rgba(255, 248, 242, 0) 72%);
+      border: 1px dashed rgba(255, 248, 242, 0.28);
+      opacity: 0;
+      transition: opacity 0.25s ease, width 0.2s ease, height 0.2s ease;
+      z-index: 40;
+    }
+
+    /* Custom Range Slider for Prototype Tuning */
+    input[type="range"].zine-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 248, 242, 0.25);
+      height: 4px;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"].zine-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFF8F2;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(80, 20, 10, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].zine-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* Modal Backdrop & Card Transition */
+    #detail-modal {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #detail-modal.hidden-modal {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #detail-modal.visible-modal {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #detail-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    #detail-modal.hidden-modal #detail-card {
+      transform: translateY(20px) scale(0.96);
+      opacity: 0;
+    }
+    #detail-modal.visible-modal #detail-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Equalizer bars animation */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.75s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; animation-duration: 1.05s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; animation-duration: 0.85s; }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-[#FFF8F2] selection:text-[#D95E46]">
+
+  <!-- Main ZINE Container -->
+  <div class="w-full max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-8 flex-1 flex flex-col">
+
+    <!-- Top ZINE Editorial Header -->
+    <header class="flex items-center justify-between border-b border-[#FFF8F2]/25 pb-3 mb-6">
+      <div class="flex items-baseline gap-3">
+        <span class="font-serif-jp font-bold text-lg sm:text-xl tracking-wider text-[#FFF8F2]">Music</span>
+        <span class="font-sans-jp text-xs sm:text-sm text-[#4A251D] font-medium tracking-widest">キリンジの音楽性</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-sans-jp text-[#FFF8F2]/80">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#FFF8F2]/80 animate-pulse"></span>
+        <span>Interactive ZINE Prototype</span>
+      </div>
+    </header>
+
+    <!-- Section Title -->
+    <section class="text-center mb-3 sm:mb-4 relative z-10">
+      <h1 class="font-serif-jp text-2xl sm:text-3xl md:text-[32px] font-semibold tracking-[0.14em] text-[#FFF8F2]">
+        「こんなときにはこの曲！」
+      </h1>
+      <p class="font-sans-jp text-xs sm:text-sm text-[#FFF8F2]/85 mt-2 tracking-wider">
+        カーソルでかき混ぜたり、気になる気分に触れてみてください（クリックでライナーノーツを表示）
+      </p>
+    </section>
+
+    <!-- Interactive "Gacha Tray" Stage -->
+    <main class="relative flex-1 flex flex-col items-center justify-center my-1">
+      <div id="blob-stage" class="w-full h-[560px] sm:h-[600px] md:h-[620px] rounded-3xl border border-[#FFF8F2]/25 bg-[#C8523B]/35 shadow-inner relative">
+        <!-- Subtle corner tray marks -->
+        <div class="pointer-events-none absolute top-3 left-4 text-[11px] font-sans-jp tracking-widest text-[#FFF8F2]/45">
+          MOOD CAPSULE TRAY // 05 SELECTIONS &amp; CHARMS
+        </div>
+        <div class="pointer-events-none absolute bottom-3 right-4 text-[11px] font-sans-jp tracking-widest text-[#FFF8F2]/45 hidden sm:block">
+          STIR WITH CURSOR OR TOUCH
+        </div>
+
+        <!-- Cursor visual feedback ring -->
+        <div id="cursor-aura"></div>
+
+        <!-- Organic Blobs & Cute Charms will be injected here by JS -->
+      </div>
+    </main>
+
+    <!-- Bottom ZINE Divider & Minimal Prototype Controls -->
+    <footer class="mt-4 pt-4 border-t border-[#FFF8F2]/35 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <!-- Minimal Reset Action -->
+      <div class="flex items-center gap-3">
+        <button id="btn-reset" type="button"
+          class="px-4 py-2 rounded-full border border-[#FFF8F2]/45 text-[#FFF8F2] font-sans-jp text-xs tracking-wider hover:bg-[#FFF8F2]/15 active:scale-95 transition-all cursor-pointer">
+          元の配置に戻す
+        </button>
+        <span class="font-sans-jp text-[11px] text-[#FFF8F2]/70 hidden md:inline">
+          ※ 小さなモチーフをタップすると弾みます
+        </span>
+      </div>
+
+      <!-- Prototype Parameter Tuning: Cursor Repulsion & Stirring Strength -->
+      <div class="flex flex-wrap items-center justify-center gap-4 bg-[#9E3B27]/45 px-4 py-2 rounded-2xl border border-[#FFF8F2]/15">
+        <label for="repulsion-slider" class="flex items-center gap-2.5 text-xs font-sans-jp text-[#FFF8F2]/90">
+          <span>カーソルの押し出し感</span>
+          <input id="repulsion-slider" type="range" min="0.2" max="2.0" step="0.1" value="1.0" class="zine-slider w-24 sm:w-28" />
+          <span id="repulsion-value" class="font-mono text-[11px] w-7 text-right">1.0x</span>
+        </label>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Editorial Liner Notes Modal (Opens on Blob Click) -->
+  <div id="detail-modal" class="hidden-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#3D150D]/65 backdrop-blur-sm">
+    <div id="detail-card" class="relative w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border-2 text-[#FFF8F2] overflow-hidden"
+      style="background-color: #80463B; border-color: #FFF8F2;">
+      
+      <!-- Top Tag & Close Button -->
+      <div class="flex items-center justify-between mb-4">
+        <span id="modal-tag" class="inline-block px-3 py-1 rounded-full text-xs font-sans-jp tracking-widest bg-[#FFF8F2]/15 border border-[#FFF8F2]/30">
+          KIRINJI MUSIC SELECTION
+        </span>
+        <button id="modal-close" type="button" aria-label="閉じる"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-[#FFF8F2]/15 hover:bg-[#FFF8F2]/30 text-[#FFF8F2] transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mood Prompt -->
+      <p id="modal-mood" class="font-serif-jp text-sm sm:text-base text-[#FFF8F2]/90 mb-2 leading-relaxed">
+        “台風”が過ぎたあと、晴天の中、荒れた街を歩く時
+      </p>
+
+      <!-- Song Title -->
+      <h2 id="modal-title" class="font-serif-jp text-2xl sm:text-3xl font-bold tracking-wider mb-4 text-[#FFF8F2]">
+        『台風一過』
+      </h2>
+
+      <!-- Album / Year Metadata -->
+      <div id="modal-meta" class="font-sans-jp text-xs text-[#FFF8F2]/75 pb-4 mb-4 border-b border-[#FFF8F2]/25 flex flex-wrap gap-x-4 gap-y-1">
+        <span>収録：Album『Fine』(1999)</span>
+        <span>作詞・作曲：堀込高樹</span>
+      </div>
+
+      <!-- Editorial ZINE Liner Notes -->
+      <p id="modal-notes" class="font-serif-jp text-sm sm:text-[15px] leading-[1.9] text-[#FFF8F2]/95 mb-6">
+        嵐の去った後の澄み渡る青空と、どこか生々しい街の風景を切り取った名曲。爽やかなアコースティックの響きの中に、キリンジならではの少しシニカルで文学的な視点が光ります。
+      </p>
+
+      <!-- Simulated ZINE Audio Preview Bar -->
+      <div class="rounded-2xl bg-black/25 p-3.5 border border-[#FFF8F2]/15 flex items-center gap-3.5">
+        <button id="modal-play-btn" type="button"
+          class="w-10 h-10 rounded-full bg-[#FFF8F2] text-[#4A251D] flex items-center justify-center shrink-0 hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+          <svg id="play-icon" class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </button>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between text-xs font-sans-jp mb-1.5">
+            <span id="player-status" class="truncate font-medium">試聴プレビュー（ZINEサンプル）</span>
+            <span id="player-time" class="font-mono text-[11px] opacity-80">0:00 / 0:30</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[#FFF8F2]/20 overflow-hidden">
+            <div id="player-progress" class="h-full bg-[#FFF8F2] rounded-full w-0 transition-all duration-200"></div>
+          </div>
+        </div>
+        <!-- Animated Equalizer -->
+        <div id="eq-indicator" class="flex items-end gap-0.5 h-4 opacity-30 transition-opacity">
+          <span class="eq-bar w-1 h-full bg-[#FFF8F2] rounded-full"></span>
+          <span class="eq-bar w-1 h-full bg-[#FFF8F2] rounded-full"></span>
+          <span class="eq-bar w-1 h-full bg-[#FFF8F2] rounded-full"></span>
+          <span class="eq-bar w-1 h-full bg-[#FFF8F2] rounded-full"></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /**
+     * キリンジZINE (M Magazine) - Interactive "Mood Capsule" Physics Engine
+     *
+     * Architecture & Tactile Feel:
+     * 1. Soft "Capsule Tray" Physics:
+     *    - Each of the 5 organic hand-drawn SVG shapes acts like a flat, smooth capsule resting in a shallow tray.
+     *    - Rather than chaotic bouncing, velocities are heavily damped (viscous fluid / smooth tabletop friction)
+     *      and coupled with a gentle home-anchor spring so shapes can be stirred, pushed aside, and collided
+     *      into one another while naturally settling back into a balanced, readable composition.
+     * 2. High Readability & Anti-Flip Constraint:
+     *    - Angular rotation is strictly clamped within ±5.5 degrees with strong rotational damping, ensuring
+     *      the Shippori Mincho typography remains crisp and effortless to read at all times.
+     * 3. Cursor Stirring & Repulsion:
+     *    - Moving the mouse or finger imparts both a radial repulsion nudge and a subtle tangential "stirring"
+     *      swirl velocity proportional to cursor movement speed.
+     */
+
+    (function () {
+      const stage = document.getElementById('blob-stage');
+      const cursorAura = document.getElementById('cursor-aura');
+      const btnReset = document.getElementById('btn-reset');
+      const repulsionSlider = document.getElementById('repulsion-slider');
+      const repulsionValue = document.getElementById('repulsion-value');
+
+      // Modal Elements
+      const modal = document.getElementById('detail-modal');
+      const modalCard = document.getElementById('detail-card');
+      const modalClose = document.getElementById('modal-close');
+      const modalTitle = document.getElementById('modal-title');
+      const modalMood = document.getElementById('modal-mood');
+      const modalMeta = document.getElementById('modal-meta');
+      const modalNotes = document.getElementById('modal-notes');
+      const modalPlayBtn = document.getElementById('modal-play-btn');
+      const playIcon = document.getElementById('play-icon');
+      const playerStatus = document.getElementById('player-status');
+      const playerTime = document.getElementById('player-time');
+      const playerProgress = document.getElementById('player-progress');
+      const eqIndicator = document.getElementById('eq-indicator');
+
+      // ZINE 5 Organic Shape Definitions & Editorial Data (Faithful to ZINE layout & colors)
+      const ZINE_ITEMS = [
+        {
+          id: 'taifu',
+          title: '『台風一過』',
+          lines: ['“台風”が過ぎたあと', '晴天の中、荒れた街を歩く時'],
+          fill: '#E5A992',
+          stroke: '#F9E3D4',
+          textAlign: 'left',
+          textOffset: { x: 8, y: -2 },
+          homeX: 0.25,
+          homeY: 0.25,
+          baseW: 325,
+          baseH: 205,
+          collisionRadius: 112,
+          svgPath: 'M 42,46 C 72,34 94,16 124,16 C 154,16 172,38 202,26 C 232,14 268,32 276,62 C 282,84 274,98 294,116 C 314,134 294,160 256,170 C 218,180 184,180 144,178 C 104,176 74,198 46,192 C 22,186 24,146 22,116 C 20,86 6,62 42,46 Z',
+          meta: '収録：Album『Fine』(1999) / 作詞・作曲：堀込高樹',
+          notes: '嵐の去った後の澄み渡る青空と、どこか生々しい街の風景を切り取った名曲。爽やかなアコースティックの響きの中に、キリンジならではの少しシニカルで文学的な視点が光ります。'
+        },
+        {
+          id: 'shirt-happiness',
+          title: '『奴のシャツ』『ハピネス』',
+          lines: ['キリンジのお洒落な歌詞・音楽性に', '食らわされたい時'],
+          fill: '#7A463B',
+          stroke: '#4A3531',
+          textAlign: 'right',
+          textOffset: { x: -10, y: -12 },
+          homeX: 0.73,
+          homeY: 0.26,
+          baseW: 365,
+          baseH: 225,
+          collisionRadius: 120,
+          svgPath: 'M 28,36 C 78,10 218,8 292,26 C 352,40 356,92 342,148 C 330,196 322,216 292,208 C 262,200 232,196 202,212 C 176,226 164,196 146,174 C 122,144 82,144 48,144 C 24,144 4,84 28,36 Z',
+          meta: '収録：『奴のシャツ』(1998) / 『ハピネス』(2000)',
+          notes: '洗練されたコードワークと、思わずニヤリとしてしまうウィットに富んだ言葉選びの真骨頂。軽やかなグルーヴに身を委ねながら、その圧倒的な音楽センスに酔いしれる2曲です。'
+        },
+        {
+          id: 'jonathan',
+          title: '『ジョナサン』',
+          lines: ['逃げ出したい気持ちを', '前向きに後押ししてもらいたい時'],
+          fill: '#834857',
+          stroke: '#4A3875',
+          textAlign: 'center',
+          textOffset: { x: 0, y: -4 },
+          homeX: 0.49,
+          homeY: 0.52,
+          baseW: 360,
+          baseH: 220,
+          collisionRadius: 118,
+          svgPath: 'M 34,64 C 66,46 92,24 134,20 C 176,16 196,6 218,12 C 244,18 282,52 316,84 C 348,114 342,148 308,164 C 282,176 298,184 276,184 C 254,184 252,214 234,212 C 216,210 222,178 192,182 C 162,186 134,196 116,212 C 102,224 94,186 72,182 C 44,176 18,164 16,126 C 14,94 12,76 34,64 Z',
+          meta: '収録：Single『牡牛座ラプソディ』c/w (1999) / 作詞・作曲：堀込高樹',
+          notes: '日常のしがらみや閉塞感からふっと抜け出したくなる瞬間に聴きたい一曲。軽快なリズムと伸びやかなメロディが、背中を優しく、かつ粋に押し出してくれます。'
+        },
+        {
+          id: 'shootin-star',
+          title: '『SHOOTIN’ STAR』',
+          lines: ['Suchmosのグルーブ感や', 'マイケル・ジャクソンの歌い方を感じたい時'],
+          fill: '#B56E82',
+          stroke: '#9471C9',
+          textAlign: 'left',
+          textOffset: { x: 6, y: 28 },
+          homeX: 0.28,
+          homeY: 0.77,
+          baseW: 390,
+          baseH: 265,
+          collisionRadius: 132,
+          svgPath: 'M 32,36 C 58,12 88,44 106,74 C 124,104 152,54 182,68 C 212,82 232,124 278,136 C 324,148 368,144 374,178 C 380,212 376,256 342,256 C 308,256 292,232 256,242 C 220,252 192,236 156,248 C 120,260 88,244 54,242 C 20,240 16,204 16,144 C 16,84 12,54 32,36 Z',
+          meta: '収録：Album『3』(2000) / 作詞・作曲：堀込泰行',
+          notes: 'タイトでうねるベースラインとソウルフルなファルセットが心地よいアーバン・ファンク。時代を超えて現代のバンドシーンとも共鳴する、極上のグルーヴを体感できます。'
+        },
+        {
+          id: 'siren',
+          title: '『サイレンの歌』',
+          lines: ['夕暮れに気持ちが沈む時'],
+          fill: '#978897',
+          stroke: '#6CB4E4',
+          textAlign: 'center',
+          textOffset: { x: 4, y: 12 },
+          homeX: 0.78,
+          homeY: 0.76,
+          baseW: 280,
+          baseH: 235,
+          collisionRadius: 108,
+          svgPath: 'M 116,32 C 142,10 182,24 198,64 C 214,104 264,124 264,168 C 264,212 224,228 176,220 C 128,212 84,214 44,198 C 4,182 14,132 44,104 C 74,76 90,54 116,32 Z',
+          meta: '収録：Single『グッデイ・グッバイ』c/w (2000) / 作詞・作曲：堀込泰行',
+          notes: '日が落ちて空が群青色に染まる頃、理由もなく押し寄せる寂しさにそっと寄り添うバラード。儚く美しい旋律が、沈んだ心を静かに包み込んでくれます。'
+        }
+      ];
+
+      // 22 Cute & Organic Meaningless Decorative Shapes (Gachapon Charms & Pebbles)
+      const CHARM_SHAPES = {
+        clover: {
+          w: 58, h: 58, r: 24,
+          path: 'M 29,26 C 23,12 10,13 13,25 C 14,28 19,29 26,29 C 12,32 11,45 23,44 C 27,43 28,38 29,31 C 32,45 45,45 44,33 C 43,29 38,29 31,29 C 45,26 46,13 34,14 C 30,15 29,20 29,26 Z'
+        },
+        flower: {
+          w: 62, h: 62, r: 26,
+          path: 'M 31,10 C 37,10 40,17 37,22 C 43,19 50,23 49,29 C 48,35 41,36 37,33 C 42,38 40,46 34,48 C 29,49 26,43 28,37 C 24,43 16,42 14,36 C 12,30 18,27 24,29 C 18,26 17,18 22,14 C 26,11 30,15 31,21 Z'
+        },
+        cloud: {
+          w: 76, h: 52, r: 28,
+          path: 'M 20,42 C 11,42 7,34 11,27 C 13,23 18,22 21,23 C 22,14 31,9 39,13 C 43,15 45,18 46,21 C 51,18 59,20 62,26 C 66,33 62,42 53,42 Z'
+        },
+        star: {
+          w: 58, h: 58, r: 24,
+          path: 'M 29,8 C 32,8 34,18 37,20 C 40,22 50,21 51,24 C 52,27 44,33 43,36 C 42,39 46,49 43,51 C 40,53 33,46 29,46 C 25,46 18,53 15,51 C 12,49 16,39 15,36 C 14,33 6,27 7,24 C 8,21 18,22 21,20 C 24,18 26,8 29,8 Z'
+        },
+        sparkle: {
+          w: 48, h: 48, r: 19,
+          path: 'M 24,5 C 26,16 32,22 43,24 C 32,26 26,32 24,43 C 22,32 16,26 5,24 C 16,22 22,16 24,5 Z'
+        },
+        moon: {
+          w: 56, h: 56, r: 23,
+          path: 'M 36,10 C 23,11 14,22 16,35 C 18,46 29,52 40,48 C 31,46 25,38 26,28 C 27,20 32,14 39,11 C 38,10 37,10 36,10 Z'
+        },
+        cat: {
+          w: 62, h: 58, r: 25,
+          path: 'M 15,12 L 23,21 C 28,19 34,19 39,21 L 47,12 C 49,11 51,13 50,17 L 48,27 C 52,33 50,43 41,47 C 34,50 28,50 21,47 C 12,43 10,33 14,27 L 12,17 C 11,13 13,11 15,12 Z'
+        },
+        paw: {
+          w: 58, h: 54, r: 23,
+          path: 'M 29,27 C 36,27 42,33 41,39 C 40,44 34,45 29,44 C 24,45 18,44 17,39 C 16,33 22,27 29,27 Z M 15,19 C 18,19 20,22 19,25 C 18,28 15,28 13,26 C 11,23 12,19 15,19 Z M 24,13 C 27,13 28,17 27,20 C 26,23 23,23 21,20 C 20,17 21,13 24,13 Z M 34,13 C 37,13 38,17 37,20 C 35,23 32,23 31,20 C30,17 31,13 34,13 Z M 43,19 C 46,19 47,23 45,26 C 43,28 40,28 39,25 C38,22 40,19 43,19 Z'
+        },
+        heart: {
+          w: 54, h: 50, r: 22,
+          path: 'M 27,44 C 27,44 9,33 9,20 C 9,13 15,9 21,11 C 24,12 26,15 27,17 C 28,15 30,12 33,11 C 39,9 45,13 45,20 C 45,33 27,44 27,44 Z'
+        },
+        donut: {
+          w: 56, h: 56, r: 24,
+          path: 'M 28,8 C 40,8 48,16 48,28 C 48,40 40,48 28,48 C 16,48 8,40 8,28 C 8,16 16,8 28,8 Z M 28,20 C 23,20 20,23 20,28 C 20,33 23,36 28,36 C 33,36 36,33 36,28 C 36,23 33,20 28,20 Z'
+        },
+        droplet: {
+          w: 48, h: 58, r: 21,
+          path: 'M 24,8 C 24,8 39,26 39,37 C 39,46 32,51 24,51 C 16,51 9,46 9,37 C 9,26 24,8 24,8 Z'
+        },
+        bean: {
+          w: 68, h: 48, r: 24,
+          path: 'M 14,22 C 16,11 31,9 44,13 C 56,17 61,27 55,35 C 49,42 38,37 30,36 C 21,35 12,33 14,22 Z'
+        },
+        pebble: {
+          w: 64, h: 52, r: 24,
+          path: 'M 16,16 C 24,9 42,10 50,18 C 58,26 55,39 45,43 C 34,47 18,45 12,36 C 7,29 9,22 16,16 Z'
+        }
+      };
+
+      const DECORATIVE_CHARMS = [
+        // Top & Upper-middle gaps
+        { type: 'cloud',   homeX: 0.48, homeY: 0.13, fill: '#E5A992', stroke: '#FFF8F2', rot: -6, scale: 1.05 },
+        { type: 'sparkle', homeX: 0.08, homeY: 0.13, fill: 'transparent', stroke: '#FFF8F2', rot: 14, scale: 0.9 },
+        { type: 'cat',     homeX: 0.49, homeY: 0.30, fill: '#834857', stroke: '#4A3875', rot: 8, scale: 0.95 },
+        { type: 'star',    homeX: 0.93, homeY: 0.12, fill: '#E2B46D', stroke: '#FFF8F2', rot: -15, scale: 0.92 },
+        { type: 'donut',   homeX: 0.07, homeY: 0.38, fill: '#978897', stroke: '#6CB4E4', rot: 18, scale: 0.9 },
+
+        // Middle side & central pockets
+        { type: 'clover',  homeX: 0.14, homeY: 0.49, fill: '#E5A992', stroke: '#F9E3D4', rot: 22, scale: 1.05 },
+        { type: 'moon',    homeX: 0.87, homeY: 0.47, fill: '#6CB4E4', stroke: '#FFF8F2', rot: -18, scale: 1.0 },
+        { type: 'heart',   homeX: 0.31, homeY: 0.43, fill: '#B56E82', stroke: '#FFF8F2', rot: -12, scale: 0.85 },
+        { type: 'pebble',  homeX: 0.69, homeY: 0.42, fill: '#7A463B', stroke: '#4A3531', rot: 15, scale: 0.92 },
+        { type: 'paw',     homeX: 0.94, homeY: 0.59, fill: '#E5A992', stroke: '#FFF8F2', rot: -24, scale: 0.95 },
+        { type: 'droplet', homeX: 0.25, homeY: 0.56, fill: 'rgba(255, 248, 242, 0.22)', stroke: '#FFF8F2', rot: 16, scale: 0.88 },
+
+        // Lower-middle & bottom pockets
+        { type: 'flower',  homeX: 0.58, homeY: 0.72, fill: '#E2B46D', stroke: '#7A463B', rot: 10, scale: 1.05 },
+        { type: 'bean',    homeX: 0.54, homeY: 0.88, fill: '#834857', stroke: '#9471C9', rot: -8, scale: 1.02 },
+        { type: 'star',    homeX: 0.07, homeY: 0.67, fill: '#B56E82', stroke: '#9471C9', rot: 25, scale: 0.9 },
+        { type: 'cloud',   homeX: 0.63, homeY: 0.59, fill: 'rgba(151, 136, 151, 0.72)', stroke: '#6CB4E4', rot: 5, scale: 0.88 },
+        { type: 'cat',     homeX: 0.93, homeY: 0.88, fill: '#7A463B', stroke: '#FFF8F2', rot: -12, scale: 0.94 },
+        { type: 'sparkle', homeX: 0.46, homeY: 0.76, fill: '#FFF8F2', stroke: '#FFF8F2', rot: 20, scale: 0.78 },
+        { type: 'clover',  homeX: 0.66, homeY: 0.92, fill: '#978897', stroke: '#FFF8F2', rot: -28, scale: 0.9 },
+        { type: 'donut',   homeX: 0.13, homeY: 0.93, fill: 'transparent', stroke: '#F9E3D4', rot: 12, scale: 0.86 },
+        { type: 'pebble',  homeX: 0.40, homeY: 0.93, fill: '#E5A992', stroke: '#7A463B', rot: -14, scale: 0.88 },
+        { type: 'heart',   homeX: 0.75, homeY: 0.55, fill: '#B56E82', stroke: '#4A3875', rot: 19, scale: 0.82 },
+        { type: 'moon',    homeX: 0.41, homeY: 0.35, fill: 'rgba(255, 248, 242, 0.18)', stroke: '#F9E3D4', rot: 32, scale: 0.82 }
+      ];
+
+      // Simulation State
+      let stageRect = stage.getBoundingClientRect();
+      let scaleFactor = 1;
+      let repulsionStrength = 1.0;
+      let blobs = [];
+
+      // Pointer / Cursor State
+      const pointer = {
+        x: -9999,
+        y: -9999,
+        prevX: -9999,
+        prevY: -9999,
+        vx: 0,
+        vy: 0,
+        active: false,
+        draggingBlob: null,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+        downX: 0,
+        downY: 0,
+        movedDistance: 0
+      };
+
+      // Audio Preview Simulation State
+      let isPlaying = false;
+      let playTimer = null;
+      let playSeconds = 0;
+
+      /**
+       * Initialize DOM elements and physics entities for all 5 ZINE song blobs + 22 cute charms
+       */
+      function initBlobs() {
+        stageRect = stage.getBoundingClientRect();
+        computeResponsiveScale();
+
+        // 1. Create the 5 Main Song Blobs (heavier mass, constrained angle for crisp readability)
+        ZINE_ITEMS.forEach((item, index) => {
+          const el = document.createElement('div');
+          el.className = 'blob-entity select-none';
+          el.dataset.id = item.id;
+          el.style.zIndex = '15';
+
+          const w = item.baseW * scaleFactor;
+          const h = item.baseH * scaleFactor;
+          el.style.width = `${w}px`;
+          el.style.height = `${h}px`;
+
+          // Build organic SVG + crisp readable typography overlay
+          const textAlignClass =
+            item.textAlign === 'right'
+              ? 'items-end text-right pr-6 sm:pr-8'
+              : item.textAlign === 'center'
+              ? 'items-center text-center px-4'
+              : 'items-start text-left pl-6 sm:pl-8';
+
+          el.innerHTML = `
+            <svg viewBox="0 0 ${item.baseW} ${item.baseH}" preserveAspectRatio="none">
+              <path class="blob-path"
+                d="${item.svgPath}"
+                fill="${item.fill}"
+                stroke="${item.stroke}"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div class="absolute inset-0 flex flex-col justify-center ${textAlignClass} pointer-events-none"
+                 style="transform: translate(${item.textOffset.x * scaleFactor}px, ${item.textOffset.y * scaleFactor}px);">
+              <div class="zine-song-title font-serif-jp font-bold text-[#FFF8F2] leading-snug mb-1.5"
+                   style="font-size: ${Math.max(13, 18.5 * scaleFactor)}px;">
+                ${item.title}
+              </div>
+              <div class="font-serif-jp text-[#FFF8F2]/92 leading-relaxed"
+                   style="font-size: ${Math.max(10.5, 12.5 * scaleFactor)}px;">
+                ${item.lines.map(line => `<div>${line}</div>`).join('')}
+              </div>
+            </div>
+          `;
+
+          stage.appendChild(el);
+
+          const startX = item.homeX * stageRect.width;
+          const startY = item.homeY * stageRect.height;
+          const restAngle = (index % 2 === 0 ? 1 : -1) * 0.7;
+
+          const blobObj = {
+            ...item,
+            isCharm: false,
+            mass: 2.6,
+            maxTilt: 5.0, // Strictly readable
+            restAngle,
+            el,
+            x: startX,
+            y: startY,
+            vx: 0,
+            vy: 0,
+            angle: restAngle,
+            vAngle: 0,
+            scale: 1,
+            targetScale: 1,
+            w,
+            h,
+            radius: item.collisionRadius * scaleFactor,
+            hovered: false
+          };
+
+          el.addEventListener('pointerdown', (e) => onBlobPointerDown(e, blobObj));
+          el.addEventListener('pointerenter', () => {
+            blobObj.hovered = true;
+            blobObj.targetScale = 1.035;
+            el.classList.add('is-hovered');
+            el.style.zIndex = '30';
+          });
+          el.addEventListener('pointerleave', () => {
+            blobObj.hovered = false;
+            if (pointer.draggingBlob !== blobObj) {
+              blobObj.targetScale = 1.0;
+              el.classList.remove('is-hovered');
+              el.style.zIndex = '15';
+            }
+          });
+
+          blobs.push(blobObj);
+        });
+
+        // 2. Create the 22 Meaningless Cute Decorative Charms (lighter mass, playful tumbling rotation)
+        DECORATIVE_CHARMS.forEach((charm, idx) => {
+          const shapeDef = CHARM_SHAPES[charm.type];
+          const el = document.createElement('div');
+          el.className = 'blob-entity is-charm select-none';
+          el.dataset.id = `charm-${idx}`;
+          el.style.zIndex = '8';
+
+          const itemScale = charm.scale || 1.0;
+          const baseW = shapeDef.w * itemScale;
+          const baseH = shapeDef.h * itemScale;
+          const w = baseW * scaleFactor;
+          const h = baseH * scaleFactor;
+          el.style.width = `${w}px`;
+          el.style.height = `${h}px`;
+
+          el.innerHTML = `
+            <svg viewBox="0 0 ${shapeDef.w} ${shapeDef.h}" preserveAspectRatio="xMidYMid meet">
+              <path class="blob-path"
+                d="${shapeDef.path}"
+                fill="${charm.fill}"
+                stroke="${charm.stroke}"
+                stroke-width="2.1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          `;
+
+          stage.appendChild(el);
+
+          const startX = charm.homeX * stageRect.width;
+          const startY = charm.homeY * stageRect.height;
+
+          const charmObj = {
+            id: `charm-${idx}`,
+            isCharm: true,
+            mass: 0.75,
+            maxTilt: 165, // Can tumble & spin playfully like gachapon charms
+            restAngle: charm.rot,
+            homeX: charm.homeX,
+            homeY: charm.homeY,
+            baseW,
+            baseH,
+            collisionRadius: shapeDef.r * itemScale,
+            el,
+            x: startX,
+            y: startY,
+            vx: 0,
+            vy: 0,
+            angle: charm.rot,
+            vAngle: 0,
+            scale: 1,
+            targetScale: 1,
+            w,
+            h,
+            radius: shapeDef.r * itemScale * scaleFactor,
+            hovered: false
+          };
+
+          el.addEventListener('pointerdown', (e) => onBlobPointerDown(e, charmObj));
+          el.addEventListener('pointerenter', () => {
+            charmObj.hovered = true;
+            charmObj.targetScale = 1.15;
+            el.classList.add('is-hovered');
+            el.style.zIndex = '25';
+            // Give a tiny playful spin & nudge on hover
+            charmObj.vAngle += (Math.random() > 0.5 ? 1 : -1) * 3.2;
+          });
+          el.addEventListener('pointerleave', () => {
+            charmObj.hovered = false;
+            if (pointer.draggingBlob !== charmObj) {
+              charmObj.targetScale = 1.0;
+              el.classList.remove('is-hovered');
+              el.style.zIndex = '8';
+            }
+          });
+
+          blobs.push(charmObj);
+        });
+      }
+
+      /**
+       * Adjust blob dimensions smoothly for mobile, tablet, and desktop viewports
+       */
+      function computeResponsiveScale() {
+        const w = stageRect.width;
+        if (w < 460) {
+          scaleFactor = 0.64;
+        } else if (w < 680) {
+          scaleFactor = 0.78;
+        } else if (w < 900) {
+          scaleFactor = 0.90;
+        } else {
+          scaleFactor = 1.0;
+        }
+      }
+
+      function handleResize() {
+        stageRect = stage.getBoundingClientRect();
+        computeResponsiveScale();
+        blobs.forEach((b) => {
+          b.w = b.baseW * scaleFactor;
+          b.h = b.baseH * scaleFactor;
+          b.radius = b.collisionRadius * scaleFactor;
+          b.el.style.width = `${b.w}px`;
+          b.el.style.height = `${b.h}px`;
+
+          // Update font sizes inside song blobs
+          if (!b.isCharm) {
+            const titleEl = b.el.querySelector('.zine-song-title');
+            const descEl = titleEl.nextElementSibling;
+            const wrapEl = titleEl.parentElement;
+            titleEl.style.fontSize = `${Math.max(13, 18.5 * scaleFactor)}px`;
+            descEl.style.fontSize = `${Math.max(10.5, 12.5 * scaleFactor)}px`;
+            wrapEl.style.transform = `translate(${b.textOffset.x * scaleFactor}px, ${b.textOffset.y * scaleFactor}px)`;
+          }
+
+          // Clamp positions inside new stage bounds
+          const padX = b.w * 0.45;
+          const padY = b.h * 0.45;
+          b.x = Math.max(padX, Math.min(stageRect.width - padX, b.x));
+          b.y = Math.max(padY, Math.min(stageRect.height - padY, b.y));
+        });
+      }
+
+      /**
+       * Stage Pointer Tracking for Cursor Stirring & Repulsion
+       */
+      stage.addEventListener('pointermove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const nx = e.clientX - rect.left;
+        const ny = e.clientY - rect.top;
+
+        if (!pointer.active) {
+          pointer.prevX = nx;
+          pointer.prevY = ny;
+        }
+
+        pointer.vx = nx - pointer.prevX;
+        pointer.vy = ny - pointer.prevY;
+        pointer.prevX = nx;
+        pointer.prevY = ny;
+        pointer.x = nx;
+        pointer.y = ny;
+        pointer.active = true;
+
+        // Update visual aura position
+        cursorAura.style.left = `${nx}px`;
+        cursorAura.style.top = `${ny}px`;
+        cursorAura.style.opacity = '1';
+
+        // If user is directly dragging a blob
+        if (pointer.draggingBlob) {
+          const b = pointer.draggingBlob;
+          const dist = Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY);
+          pointer.movedDistance = Math.max(pointer.movedDistance, dist);
+
+          const targetX = nx - pointer.dragOffsetX;
+          const targetY = ny - pointer.dragOffsetY;
+          b.vx = (targetX - b.x) * 0.35;
+          b.vy = (targetY - b.y) * 0.35;
+          b.x = targetX;
+          b.y = targetY;
+        }
+      });
+
+      stage.addEventListener('pointerleave', () => {
+        pointer.active = false;
+        pointer.vx = 0;
+        pointer.vy = 0;
+        cursorAura.style.opacity = '0';
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (pointer.draggingBlob) {
+          const b = pointer.draggingBlob;
+          // If it was a tap/click (minimal drag distance):
+          if (pointer.movedDistance < 8) {
+            if (b.isCharm) {
+              // Playful pop & spin reaction for cute meaningless charms!
+              b.scale = 1.32;
+              b.vAngle += (Math.random() > 0.5 ? 1 : -1) * 14;
+              b.vy -= 4.5;
+            } else {
+              // Open ZINE Liner Notes modal for song blobs
+              openModal(b);
+            }
+          }
+          if (!b.hovered) {
+            b.targetScale = 1.0;
+            b.el.classList.remove('is-hovered');
+            b.el.style.zIndex = b.isCharm ? '8' : '15';
+          }
+          pointer.draggingBlob = null;
+        }
+      });
+
+      function onBlobPointerDown(e, blobObj) {
+        e.stopPropagation();
+        const rect = stage.getBoundingClientRect();
+        const nx = e.clientX - rect.left;
+        const ny = e.clientY - rect.top;
+
+        pointer.draggingBlob = blobObj;
+        pointer.dragOffsetX = nx - blobObj.x;
+        pointer.dragOffsetY = ny - blobObj.y;
+        pointer.downX = e.clientX;
+        pointer.downY = e.clientY;
+        pointer.movedDistance = 0;
+
+        blobObj.targetScale = blobObj.isCharm ? 1.18 : 1.045;
+        blobObj.el.classList.add('is-hovered');
+        blobObj.el.style.zIndex = '35';
+      }
+
+      /**
+       * Main 60fps Damped Capsule-Tray Physics Simulation
+       */
+      function updatePhysics() {
+        const cursorRadius = 92 * scaleFactor;
+
+        // 1. Apply Cursor Stirring, Repulsion, and Gentle Home-Anchor Spring
+        for (let i = 0; i < blobs.length; i++) {
+          const b = blobs[i];
+          if (pointer.draggingBlob === b) continue;
+
+          // Gentle restoring pull toward home composition so shapes settle back naturally
+          const homeTargetX = b.homeX * stageRect.width;
+          const homeTargetY = b.homeY * stageRect.height;
+          const springK = b.isCharm
+            ? (b.hovered ? 0.002 : 0.0045)
+            : (b.hovered ? 0.004 : 0.0095);
+          b.vx += (homeTargetX - b.x) * springK;
+          b.vy += (homeTargetY - b.y) * springK;
+
+          // Cursor Interaction (Repulsion + Stirring Swirl)
+          if (pointer.active) {
+            const dx = b.x - pointer.x;
+            const dy = b.y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            const effectiveRange = b.radius + cursorRadius;
+
+            if (dist < effectiveRange && dist > 0.001) {
+              const overlap = 1 - dist / effectiveRange;
+              const nx = dx / dist;
+              const ny = dy / dist;
+              const mobility = 1 / b.mass;
+
+              // Smooth radial push (gently nudges shapes aside like capsules in a tray)
+              const pushForce = overlap * overlap * 3.1 * repulsionStrength * mobility;
+              b.vx += nx * pushForce;
+              b.vy += ny * pushForce;
+
+              // Tangential "stirring" wake from cursor velocity
+              const cursorSpeed = Math.min(28, Math.hypot(pointer.vx, pointer.vy));
+              if (cursorSpeed > 0.4) {
+                b.vx += pointer.vx * overlap * 0.16 * repulsionStrength * mobility;
+                b.vy += pointer.vy * overlap * 0.16 * repulsionStrength * mobility;
+
+                // Rotational torque from stirring (charms spin freely, song shapes stay legible)
+                const cross = nx * pointer.vy - ny * pointer.vx;
+                const spinFactor = b.isCharm ? 0.032 : 0.004;
+                b.vAngle += cross * spinFactor * overlap * repulsionStrength;
+              }
+            }
+          }
+        }
+
+        // 2. Soft Capsule-to-Capsule & Charm Collision Resolution
+        for (let i = 0; i < blobs.length; i++) {
+          for (let j = i + 1; j < blobs.length; j++) {
+            const a = blobs[i];
+            const b = blobs[j];
+
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const dist = Math.hypot(dx, dy);
+            const spacingFactor = (a.isCharm && b.isCharm) ? 0.94 : 0.88;
+            const minDist = (a.radius + b.radius) * spacingFactor;
+
+            if (dist < minDist && dist > 0.001) {
+              const overlap = minDist - dist;
+              const nx = dx / dist;
+              const ny = dy / dist;
+
+              const totalMass = a.mass + b.mass;
+              const ratioA = b.mass / totalMass;
+              const ratioB = a.mass / totalMass;
+
+              // Soft elastic separation impulse weighted by mass
+              const separateForce = overlap * 0.085;
+              if (pointer.draggingBlob !== a) {
+                a.vx -= nx * separateForce * ratioA;
+                a.vy -= ny * separateForce * ratioA;
+              }
+              if (pointer.draggingBlob !== b) {
+                b.vx += nx * separateForce * ratioB;
+                b.vy += ny * separateForce * ratioB;
+              }
+
+              // Subtle rotational bump on contact
+              a.vAngle -= nx * (a.isCharm ? 0.35 : 0.03);
+              b.vAngle += nx * (b.isCharm ? 0.35 : 0.03);
+            }
+          }
+        }
+
+        // 3. Integrate Velocities, Viscous Damping, Boundary Cushioning & DOM Transform
+        for (let i = 0; i < blobs.length; i++) {
+          const b = blobs[i];
+
+          if (pointer.draggingBlob !== b) {
+            // Smooth viscous tray damping
+            const damping = b.isCharm ? 0.90 : (b.hovered ? 0.82 : 0.87);
+            b.vx *= damping;
+            b.vy *= damping;
+
+            // Clamp maximum velocity so nothing ever shoots unpredictably
+            const maxSpeed = b.isCharm ? 18 : 14;
+            const speed = Math.hypot(b.vx, b.vy);
+            if (speed > maxSpeed) {
+              b.vx = (b.vx / speed) * maxSpeed;
+              b.vy = (b.vy / speed) * maxSpeed;
+            }
+
+            b.x += b.vx;
+            b.y += b.vy;
+          }
+
+          // Soft Tray Walls (keep entire shape comfortably inside stage)
+          const marginX = b.w * 0.46;
+          const marginY = b.h * 0.46;
+          if (b.x < marginX) {
+            b.x = marginX;
+            b.vx *= -0.5;
+          } else if (b.x > stageRect.width - marginX) {
+            b.x = stageRect.width - marginX;
+            b.vx *= -0.5;
+          }
+
+          if (b.y < marginY) {
+            b.y = marginY;
+            b.vy *= -0.5;
+          } else if (b.y > stageRect.height - marginY) {
+            b.y = stageRect.height - marginY;
+            b.vy *= -0.5;
+          }
+
+          // Rotational spring-back + clamp (strict for song readability, playful for charms)
+          const rotSpring = b.isCharm ? 0.012 : 0.045;
+          const rotDamping = b.isCharm ? 0.91 : 0.82;
+          b.vAngle += (b.restAngle - b.angle) * rotSpring;
+          b.vAngle *= rotDamping;
+          b.angle += b.vAngle;
+          b.angle = Math.max(-b.maxTilt, Math.min(b.maxTilt, b.angle));
+
+          // Smooth hover/active scale interpolation
+          b.scale += (b.targetScale - b.scale) * 0.18;
+
+          // Apply GPU-accelerated transform
+          const drawX = b.x - b.w * 0.5;
+          const drawY = b.y - b.h * 0.5;
+          b.el.style.transform = `translate3d(${drawX.toFixed(2)}px, ${drawY.toFixed(2)}px, 0) rotate(${b.angle.toFixed(2)}deg) scale(${b.scale.toFixed(3)})`;
+        }
+
+        // Decay cursor velocity when stationary
+        pointer.vx *= 0.75;
+        pointer.vy *= 0.75;
+
+        requestAnimationFrame(updatePhysics);
+      }
+
+      /**
+       * Reset to Original Editorial Composition
+       */
+      btnReset.addEventListener('click', () => {
+        blobs.forEach((b) => {
+          b.vx = (b.homeX * stageRect.width - b.x) * 0.14;
+          b.vy = (b.homeY * stageRect.height - b.y) * 0.14;
+          b.vAngle = (b.restAngle - b.angle) * 0.18;
+        });
+      });
+
+      /**
+       * Repulsion Strength Slider Control
+       */
+      repulsionSlider.addEventListener('input', (e) => {
+        repulsionStrength = parseFloat(e.target.value);
+        repulsionValue.textContent = `${repulsionStrength.toFixed(1)}x`;
+        const auraSize = 100 + repulsionStrength * 36;
+        cursorAura.style.width = `${auraSize}px`;
+        cursorAura.style.height = `${auraSize}px`;
+      });
+
+      /**
+       * Editorial Liner Notes Modal Logic
+       */
+      function openModal(item) {
+        stopAudioPreview();
+        modalCard.style.backgroundColor = item.fill;
+        modalCard.style.borderColor = item.stroke;
+        modalTitle.textContent = item.title;
+        modalMood.textContent = item.lines.join(' ');
+        modalMeta.textContent = item.meta;
+        modalNotes.textContent = item.notes;
+
+        modal.classList.remove('hidden-modal');
+        modal.classList.add('visible-modal');
+      }
+
+      function closeModal() {
+        stopAudioPreview();
+        modal.classList.remove('visible-modal');
+        modal.classList.add('hidden-modal');
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      /**
+       * Simulated ZINE Audio Preview Player
+       */
+      function toggleAudioPreview() {
+        if (isPlaying) {
+          stopAudioPreview();
+        } else {
+          isPlaying = true;
+          playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+          playerStatus.textContent = '再生中... キリンジ ZINE プレビュー';
+          eqIndicator.style.opacity = '1';
+
+          playTimer = setInterval(() => {
+            playSeconds += 0.2;
+            if (playSeconds >= 30) {
+              stopAudioPreview();
+              return;
+            }
+            const sec = Math.floor(playSeconds);
+            playerTime.textContent = `0:${sec.toString().padStart(2, '0')} / 0:30`;
+            playerProgress.style.width = `${(playSeconds / 30) * 100}%`;
+          }, 200);
+        }
+      }
+
+      function stopAudioPreview() {
+        isPlaying = false;
+        clearInterval(playTimer);
+        playSeconds = 0;
+        playIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+        playerStatus.textContent = '試聴プレビュー（ZINEサンプル）';
+        playerTime.textContent = '0:00 / 0:30';
+        playerProgress.style.width = '0%';
+        eqIndicator.style.opacity = '0.3';
+      }
+
+      modalPlayBtn.addEventListener('click', toggleAudioPreview);
+
+      // Boot up on load
+      window.addEventListener('resize', handleResize);
+      window.onload = function () {
+        initBlobs();
+        requestAnimationFrame(updatePhysics);
+      };
+    })();
+  </script>
+</body>
+</html>
