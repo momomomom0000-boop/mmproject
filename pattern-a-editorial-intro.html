@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M Magazine — Special Feature : 兄弟時代のキリンジの魅力</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            baseWhite: '#FFFFFF',
+            cream: '#FFF8DC',
+            mountGray: '#D3C5C5',
+            charcoal: '#4E454A',
+            darkPurple: '#533D7B',
+            purple: '#AD66A8',
+            skyBlue: '#7BADE4',
+            terracotta: '#E35E44',
+            sunYellow: '#FFDC00',
+          },
+          fontFamily: {
+            fraunces: ['"Fraunces"', 'serif'],
+            serifJp: ['"Noto Serif JP"', 'serif'],
+            sansJp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"Courier Prime"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FFF8DC;
+      color: #4E454A;
+      font-feature-settings: "palt";
+      overflow-x: hidden;
+    }
+
+    /* 微細な紙繊維ノイズ */
+    .paper-noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* 縦書き見出し */
+    .vertical-title {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.26em;
+    }
+
+    /* 00 ANNOUNCE レコード帯マーキー */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* 代表曲行のホバーインタラクション */
+    .track-row {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+    }
+    .track-row:hover {
+      transform: translateX(6px);
+      background-color: rgba(255, 248, 220, 0.85);
+    }
+
+    /* 次ページへ誘う縦ラインの脈動 */
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      51% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+    .animate-scroll-line {
+      animation: scrollLine 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple selection:text-white">
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <!-- 固定ヘッダーナビゲーション（確定原稿準拠） -->
+  <header class="sticky top-0 z-40 bg-baseWhite/90 backdrop-blur-sm border-b border-charcoal/20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 h-14 flex items-center justify-between">
+      <a href="#top" class="font-fraunces font-bold text-xl sm:text-2xl tracking-tight text-charcoal">
+        M Magazine
+      </a>
+      <nav aria-label="メインナビゲーション" class="hidden md:flex items-center gap-7 font-fraunces text-sm text-charcoal/80">
+        <a href="#about" class="text-darkPurple font-bold border-b border-darkPurple pb-0.5">About KIRINJI</a>
+        <a href="#history" class="hover:text-terracotta transition-colors">History</a>
+        <a href="#music" class="hover:text-terracotta transition-colors">Music</a>
+        <a href="#visual" class="hover:text-terracotta transition-colors">Visual</a>
+        <a href="#and-beyond" class="hover:text-terracotta transition-colors">And Beyond</a>
+      </nav>
+      <span class="font-mono text-[11px] tracking-widest text-charcoal/60">ISSUE // KIRINJI</span>
+    </div>
+  </header>
+
+  <!-- 00 ANNOUNCE：レコード帯（オビ）風マーキー（原文一字一句維持） -->
+  <div id="top" class="bg-baseWhite border-b border-charcoal marquee-wrap overflow-hidden py-2.5 select-none">
+    <div class="marquee-track font-sansJp text-xs sm:text-[13px] tracking-wider text-charcoal">
+      <div class="flex items-center shrink-0">
+        <span class="font-fraunces font-bold text-darkPurple px-4">Special Feature : 兄弟時代のキリンジの魅力</span>
+        <span class="text-charcoal/40 px-2">―――</span>
+        <span class="px-3">本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。</span>
+        <span class="text-terracotta px-2">✦</span>
+        <span class="px-3">ビジュアルにはフリー素材を使用しています。</span>
+        <span class="text-terracotta px-2">✦</span>
+        <span class="px-3">なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。</span>
+        <span class="text-charcoal/40 px-4">―――</span>
+      </div>
+      <!-- シームレスループ用複製 -->
+      <div class="flex items-center shrink-0" aria-hidden="true">
+        <span class="font-fraunces font-bold text-darkPurple px-4">Special Feature : 兄弟時代のキリンジの魅力</span>
+        <span class="text-charcoal/40 px-2">―――</span>
+        <span class="px-3">本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。</span>
+        <span class="text-terracotta px-2">✦</span>
+        <span class="px-3">ビジュアルにはフリー素材を使用しています。</span>
+        <span class="text-terracotta px-2">✦</span>
+        <span class="px-3">なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。</span>
+        <span class="text-charcoal/40 px-4">―――</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 巻頭導入見開き：01 About KIRINJI -->
+  <main class="max-w-6xl mx-auto px-5 sm:px-10 pt-8 sm:pt-12 pb-20">
+    <section
+      id="about"
+      class="relative z-20 bg-baseWhite border border-charcoal/25 rounded-t-[2px] shadow-[0_24px_60px_-20px_rgba(78,69,74,0.16)] overflow-hidden"
+    >
+      <!-- 誌面インデックスバー -->
+      <div class="border-b border-charcoal/20 px-6 sm:px-12 py-3.5 flex items-center justify-between text-xs font-mono tracking-widest text-charcoal/70">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-purple"></span>
+          <span>01 / ABOUT</span>
+        </div>
+        <span class="hidden sm:inline font-serifJp text-charcoal/80">Special Feature : 兄弟時代のキリンジの魅力</span>
+        <span>OPENING SPREAD</span>
+      </div>
+
+      <!-- 見開きメイングリッド -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- 【左ページ】オーバーラップ見出し ＋ 写真 ＋ 縦書きタイトル -->
+        <div class="lg:col-span-6 p-6 sm:p-12 lg:border-r border-charcoal/20 flex flex-col justify-between relative">
+          <!-- 右ページへ橋渡しする大見出し -->
+          <div class="mb-6 lg:-mr-28 relative z-10">
+            <h1 class="font-fraunces font-bold text-5xl sm:text-6xl lg:text-[64px] leading-[1.02] tracking-tight text-darkPurple">
+              About KIRINJI
+            </h1>
+          </div>
+
+          <!-- 写真と縦書きサブタイトルの並置 -->
+          <div class="flex items-start gap-5 sm:gap-7">
+            <div class="flex-1">
+              <div class="overflow-hidden border border-charcoal/20 bg-cream aspect-[4/5]">
+                <img
+                  src="https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&w=900&q=85"
+                  alt="兄弟時代のキリンジ"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 750%22%3E%3Crect width=%22600%22 height=%22750%22 fill=%22%23D3C5C5%22/%3E%3C/svg%3E';"
+                />
+              </div>
+              <!-- 写真下の極細キャプションプレート（代表曲ホバーで連動） -->
+              <div class="mt-2.5 flex items-center justify-between font-mono text-[11px] text-charcoal/65">
+                <span id="figCaption">FIG. 01 — 1996–2013</span>
+                <span>M Magazine ARCHIVE</span>
+              </div>
+            </div>
+
+            <!-- 縦書き見出し（元のドラフト見出し） -->
+            <div class="pt-2 shrink-0">
+              <h2 class="vertical-title font-serifJp font-bold text-lg sm:text-xl text-charcoal border-l border-charcoal/25 pl-3 py-1">
+                兄弟時代のキリンジ
+              </h2>
+            </div>
+          </div>
+
+          <!-- 左ページ奥付 -->
+          <div class="mt-8 pt-3 border-t border-charcoal/15 flex justify-between items-center font-mono text-[11px] text-charcoal/55">
+            <span>KIRINJI ZINE</span>
+            <span>P. 01</span>
+          </div>
+        </div>
+
+        <!-- 【右ページ】余白の階段で下へ読み進める本文組版（原文一字一句維持） -->
+        <div class="lg:col-span-6 p-6 sm:p-12 lg:pt-28 flex flex-col justify-between bg-baseWhite">
+          <div class="space-y-9 max-w-md mx-auto w-full">
+            <!-- 段落1：1996年結成 -->
+            <p class="font-sansJp text-[15px] sm:text-base leading-[2.15] text-charcoal">
+              1996年に実の兄弟である、<br />
+              兄・堀込高樹と弟・堀込泰行の2人で結成。
+            </p>
+
+            <!-- 段落2：代表曲リスト -->
+            <div class="border-y border-charcoal/20 py-7 space-y-4">
+              <p class="font-sansJp text-[15px] sm:text-base leading-[2] text-charcoal">
+                代表曲として、
+              </p>
+              <ul class="space-y-2 font-sansJp text-[14.5px] sm:text-[15px] leading-[1.95] text-charcoal">
+                <li
+                  data-note="FIG. 01 — ALBUM『3』(2000)"
+                  class="track-row px-2.5 py-1.5 rounded-sm flex items-baseline gap-2.5 cursor-default"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-purple shrink-0 translate-y-[-2px]"></span>
+                  <span>・エイリアンズ（アルバム『3』収録）</span>
+                </li>
+                <li
+                  data-note="FIG. 01 — ALBUM『Fine』(2001)"
+                  class="track-row px-2.5 py-1.5 rounded-sm flex items-baseline gap-2.5 cursor-default"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-skyBlue shrink-0 translate-y-[-2px]"></span>
+                  <span>・Drifter（8thシングル / アルバム『Fine』収録）</span>
+                </li>
+                <li
+                  data-note="FIG. 01 — ALBUM『For Beautiful Human Life』(2003)"
+                  class="track-row px-2.5 py-1.5 rounded-sm flex items-baseline gap-2.5 cursor-default"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0 translate-y-[-2px]"></span>
+                  <span>・愛のCoda（アルバム『For Beautiful Human Life』収録）</span>
+                </li>
+              </ul>
+              <p class="font-sansJp text-[15px] sm:text-base leading-[2] text-charcoal">
+                 などが挙げられる。
+              </p>
+            </div>
+
+            <!-- 段落3：2013年春の転換点（下へ続く余韻） -->
+            <p class="font-sansJp text-[15px] sm:text-base leading-[2.15] text-charcoal">
+              2013年 春、<br />
+              弟の泰行がグループを脱退してソロアーティストとなり、<br />
+              兄の高樹が5人のメンバーを加えてバンドとして活動を継続。
+            </p>
+          </div>
+
+          <!-- 右ページ末尾：次の見開きへ視線を渡すブリッジ -->
+          <div class="mt-10 pt-3 border-t border-charcoal/15 flex items-center justify-between font-mono text-[11px] text-charcoal/60">
+            <a href="#history" class="inline-flex items-center gap-2 text-darkPurple hover:text-terracotta transition-colors">
+              <span>NEXT : 02 HISTORY</span>
+              <span>↓</span>
+            </a>
+            <span>P. 02</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 雑誌のページ束（重なり）演出：下に続く『02 History』のチラ見せエッジ -->
+    <div id="history" class="relative z-10 mx-2 sm:mx-5 -mt-1 bg-baseWhite/85 border-x border-b border-charcoal/25 rounded-b-[2px] px-6 sm:px-10 py-5 shadow-sm transition-transform duration-300 hover:translate-y-1">
+      <a href="#history" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+        <div class="flex items-center gap-4">
+          <span class="font-mono text-xs tracking-widest text-skyBlue font-bold">02 / HISTORY</span>
+          <span class="font-fraunces font-bold text-xl sm:text-2xl text-charcoal group-hover:text-darkPurple transition-colors">
+            History
+          </span>
+          <span class="font-serifJp text-sm text-charcoal/75">兄弟時代の軌跡</span>
+        </div>
+
+        <!-- スクロール促しインジケーター -->
+        <div class="flex items-center gap-3 self-end sm:self-auto">
+          <span class="font-mono text-[10px] tracking-widest text-charcoal/60">1996 — 2013</span>
+          <span class="w-[1px] h-6 bg-charcoal/20 relative overflow-hidden inline-block">
+            <span class="absolute inset-0 bg-terracotta animate-scroll-line"></span>
+          </span>
+        </div>
+      </a>
+    </div>
+    <!-- さらに奥のページ重なり（3枚目の誌面エッジ） -->
+    <div class="mx-4 sm:mx-9 h-2 bg-baseWhite/60 border-x border-b border-charcoal/20 rounded-b-[2px]"></div>
+  </main>
+
+  <script>
+    // 代表曲行にホバーした際、左ページの写真キャプションに収録アルバムをさりげなく表示
+    const trackRows = document.querySelectorAll('.track-row');
+    const figCaption = document.getElementById('figCaption');
+    const defaultCaption = 'FIG. 01 — 1996–2013';
+
+    trackRows.forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        if (figCaption && row.dataset.note) {
+          figCaption.textContent = row.dataset.note;
+        }
+      });
+      row.addEventListener('mouseleave', () => {
+        if (figCaption) {
+          figCaption.textContent = defaultCaption;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
