@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIRINJI Zine Prototype — スクロール重なりインデックスカード 5種比較</title>
+  <!-- Google Fonts: 明朝体（Shippori Mincho & Noto Serif JP） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
+          },
+          colors: {
+            terracotta: '#DF5D44',
+            card1: '#4D3C77',
+            card2: '#9E5BA1',
+            card3: '#6FA3E2',
+            offwhite: '#F7F3EE',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-terracotta: #DF5D44;
+      --text-offwhite: #F7F3EE;
+      --border-thin: rgba(247, 243, 238, 0.45);
+      --card-1: #4D3C77;
+      --card-2: #9E5BA1;
+      --card-3: #6FA3E2;
+      --v-tab-w: 32px;
+      --v-tab-h: 92px;
+      --h-tab-h: 30px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Shippori Mincho", "Noto Serif JP", serif;
+      background-color: #1c1917;
+      color: var(--text-offwhite);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Zine用紙のベース質感 */
+    .zine-surface {
+      background-color: var(--bg-terracotta);
+      background-image: radial-gradient(rgba(247, 243, 238, 0.045) 1px, transparent 0);
+      background-size: 18px 18px;
+      color: var(--text-offwhite);
+      border: 6px solid #F7F3EE;
+      border-radius: 18px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+    }
+
+    /* 横並び同時比較モード用の独立スクロールコンテナ */
+    .compare-scroll-frame {
+      height: calc(100vh - 155px);
+      min-height: 620px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    .compare-scroll-frame::-webkit-scrollbar {
+      width: 6px;
+    }
+    .compare-scroll-frame::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 999px;
+    }
+    .compare-scroll-frame::-webkit-scrollbar-thumb {
+      background: rgba(247, 243, 238, 0.45);
+      border-radius: 999px;
+    }
+
+    /* 縦書きヘルパー */
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* 有機的ブロブ形状（「こんなときにはこの曲！」用） */
+    .blob-1 { border-radius: 46% 54% 52% 48% / 48% 42% 58% 52%; }
+    .blob-2 { border-radius: 56% 44% 38% 62% / 52% 55% 45% 48%; }
+    .blob-3 { border-radius: 48% 52% 60% 40% / 44% 46% 54% 56%; }
+    .blob-4 { border-radius: 38% 62% 45% 55% / 58% 38% 62% 42%; }
+    .blob-5 { border-radius: 53% 47% 43% 57% / 45% 58% 42% 55%; }
+
+    .blob-card {
+      border: 1px solid var(--border-thin);
+      transition: transform 0.3s ease;
+    }
+    .blob-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* 破線コネクタ（01/SOUND と 02/WORDS の間） */
+    .curved-connector {
+      stroke: rgba(247, 243, 238, 0.75);
+      stroke-width: 1.3;
+      stroke-dasharray: 3 3;
+      fill: none;
+    }
+
+    /* ==========================================================================
+       card.html 継承：Sticky 重なりスタック＆インデックスタブ共通機構
+       ========================================================================== */
+    .folder-card-base {
+      position: sticky;
+      border: 1px solid var(--border-thin);
+      box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease;
+    }
+
+    /* --- パターン1 & 3 用：左外側 縦書きタブ (card.html 忠実再現) --- */
+    .stack-wrap-left-tab {
+      padding-left: var(--v-tab-w);
+    }
+    .folder-left-tab-card {
+      border-radius: 0 14px 14px 14px; /* 左上角丸なし */
+    }
+    .v-tab-left {
+      position: sticky;
+      z-index: 5;
+      width: var(--v-tab-w);
+      height: var(--v-tab-h);
+      margin-left: calc(var(--v-tab-w) * -1);
+      margin-top: -1px;
+      margin-bottom: calc(var(--v-tab-h) * -1 + 1px);
+      border: 1px solid var(--border-thin);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: -3px 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .v-tab-left::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background-color: inherit;
+    }
+
+    /* --- パターン2 & 4 用：上部 段階横タブ (カンプ造形 + Sticky重なり) --- */
+    .stack-wrap-top-tab {
+      padding-top: var(--h-tab-h);
+    }
+    .folder-top-tab-card {
+      border-radius: 14px;
+    }
+    .folder-top-tab-card.flush-tl {
+      border-top-left-radius: 0;
+    }
+    .h-tab-top {
+      position: sticky;
+      z-index: 5;
+      height: var(--h-tab-h);
+      width: 31%;
+      min-width: 82px;
+      max-width: 124px;
+      margin-top: calc(var(--h-tab-h) * -1);
+      border: 1px solid var(--border-thin);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.14);
+    }
+    .h-tab-top::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 3px;
+      background-color: inherit;
+    }
+
+    /* --- パターン5 用：右外側 縦書きタブ --- */
+    .stack-wrap-right-tab {
+      padding-right: var(--v-tab-w);
+    }
+    .folder-right-tab-card {
+      border-radius: 14px 0 14px 14px; /* 右上角丸なし */
+    }
+    .v-tab-right {
+      position: sticky;
+      z-index: 5;
+      width: var(--v-tab-w);
+      height: var(--v-tab-h);
+      margin-left: auto;
+      margin-right: calc(var(--v-tab-w) * -1);
+      margin-top: -1px;
+      margin-bottom: calc(var(--v-tab-h) * -1 + 1px);
+      border: 1px solid var(--border-thin);
+      border-left: none;
+      border-radius: 0 10px 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 3px 2px 8px rgba(0, 0, 0, 0.14);
+    }
+    .v-tab-right::after {
+      content: "";
+      position: absolute;
+      left: -1px;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background-color: inherit;
+    }
+
+    /* 写真フレーム */
+    .photo-box {
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .folder-card-base:hover .photo-box img {
+      transform: scale(1.03);
+    }
+
+    /* 横並び比較コンテナの横スクロールバー */
+    .horizontal-compare-rail::-webkit-scrollbar {
+      height: 10px;
+    }
+    .horizontal-compare-rail::-webkit-scrollbar-track {
+      background: #292524;
+      border-radius: 6px;
+    }
+    .horizontal-compare-rail::-webkit-scrollbar-thumb {
+      background: #57534e;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 固定操作ツールバー -->
+  <header class="sticky top-0 z-50 bg-stone-900/95 backdrop-blur-md border-b border-stone-700/80 px-4 py-3 shadow-xl">
+    <div class="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- タイトル -->
+      <div class="flex items-center gap-2.5">
+        <span class="w-3 h-3 rounded-full bg-[#DF5D44] ring-2 ring-[#F7F3EE]/50"></span>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-white tracking-wide font-sans">
+            KIRINJI Zine — 重なりインデックスカード 5種比較
+          </h1>
+          <p class="text-[11px] text-stone-400 font-sans hidden sm:block">
+            カンプ配色・全テキスト完全維持 ／ スクロールで重なり合うStickyアニメーション搭載
+          </p>
+        </div>
+      </div>
+
+      <!-- パターン切替ボタン -->
+      <div class="flex flex-wrap items-center gap-1.5 font-sans" id="mode-selector">
+        <button data-mode="1" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-[#DF5D44] text-white shadow">
+          01. 左縦タブ＋ジグザグ
+        </button>
+        <button data-mode="2" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-stone-800 text-stone-300 hover:bg-stone-700">
+          02. 上部段階タブ＋2段組
+        </button>
+        <button data-mode="3" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-stone-800 text-stone-300 hover:bg-stone-700">
+          03. 左縦タブ＋3分割線
+        </button>
+        <button data-mode="4" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-stone-800 text-stone-300 hover:bg-stone-700">
+          04. 上部タブ＋ポラロイド風
+        </button>
+        <button data-mode="5" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-stone-800 text-stone-300 hover:bg-stone-700">
+          05. 右縦タブ＋大判写真重ね
+        </button>
+        <div class="h-4 w-[1px] bg-stone-700 mx-1 hidden md:block"></div>
+        <button data-mode="compare" class="mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30">
+          ⊞ 5種横並び同時スクロール比較
+        </button>
+      </div>
+
+      <!-- 幅切替（個別表示時） -->
+      <div class="flex items-center gap-1 bg-stone-800 p-1 rounded-lg border border-stone-700 font-sans" id="width-selector">
+        <button data-width="430px" class="width-btn px-2.5 py-1 rounded text-xs font-medium transition bg-stone-600 text-white">
+          📱 430px
+        </button>
+        <button data-width="860px" class="width-btn px-2.5 py-1 rounded text-xs font-medium transition text-stone-400 hover:text-white">
+          💻 860px
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- メインステージ -->
+  <main id="app-stage" class="flex-1 py-6 px-3 sm:px-6">
+    <!-- JSで描画 -->
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. 厳密固定コンテンツデータ（一言一句・誤字・改行もカンプ準拠）
+     * ============================================================================
+     */
+    const BLOB_ITEMS = [
+      {
+        shape: 'blob-1',
+        bg: '#EC9E89',
+        title: '『台風一過』',
+        lines: ['“台風”が過ぎたあと', '晴天の中、荒れた街を歩く時'],
+        span: 'col-span-6 justify-self-start w-full'
+      },
+      {
+        shape: 'blob-2',
+        bg: '#753B31',
+        title: '『奴のシャツ』『ハピネス』',
+        lines: ['キリンジのお洒落な歌詞・音楽性に', '食らわされたい時'],
+        span: 'col-span-6 justify-self-end w-full'
+      },
+      {
+        shape: 'blob-3',
+        bg: '#7F3A56',
+        title: '『ジョナサン』',
+        lines: ['逃げ出しない気持ちを', '前向きに後押ししてもらいたい時'],
+        span: 'col-span-8 col-start-3 justify-self-center w-full'
+      },
+      {
+        shape: 'blob-4',
+        bg: '#BA5C88',
+        title: '『SHOOTIN\' STAR』',
+        lines: ['Suchmosのグルーヴ感や', 'マイケル・ジャクソンの歌い方を感じたい時'],
+        span: 'col-span-7 justify-self-start w-full'
+      },
+      {
+        shape: 'blob-5',
+        bg: '#8F779A',
+        title: '『サイレンの歌』',
+        lines: ['夕暮れに気持ちが沈む時'],
+        span: 'col-span-5 justify-self-end w-full'
+      }
+    ];
+
+    const CARDS_DATA = [
+      {
+        num: '01',
+        tab: 'Card.01',
+        bg: '#4D3C77', // ディープパープル
+        title: '『雨は毛布のように』 × aiko',
+        p1: ['雨の朝に気持ちを', 'そっと底上げしてくれる一曲。'],
+        p2: ['コーラスにaikoが参加していることでも', '知られ、瑞々しい歌声の重なりが楽曲の', '輪郭をいっそう鮮やかにしている。'],
+        img: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=800&q=85',
+        fallback: 'linear-gradient(135deg, #d9a773 0%, #6b538c 100%)',
+        alt: '朝焼けの草原で跳ねる女性'
+      },
+      {
+        num: '02',
+        tab: 'Card.02',
+        bg: '#9E5BA1', // モーブパープル
+        title: '『Drifter』 × ジェーン・スー',
+        p1: ['大切な人との別れや', '心の揺れに寄り添う『Drifter』。'],
+        p2: ['言葉の紡ぎ手であるジェーン・スーも', '同曲への想いを綴っており、人の記憶や', '感情に深く刺さる普遍性が光る。'],
+        img: 'https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?auto=format&fit=crop&w=800&q=85',
+        fallback: 'linear-gradient(135deg, #3c3a2e 0%, #8b7b3c 100%)',
+        alt: '静物の洋梨'
+      },
+      {
+        num: '03',
+        tab: 'Card.03',
+        bg: '#6FA3E2', // スカイブルー
+        title: '『車と女』 × 星野 源',
+        p1: ['キリンジへのリスペクトや楽曲愛を', '公言してきた星野源。'],
+        p2: ['代表曲『恋』のイントロを聴いて、', '『車と女』のメロディーを思い浮かべる', 'ファンも多く、時代を超えて響き合う', 'ポップスの系譜を感じさせる。'],
+        img: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85',
+        fallback: 'linear-gradient(135deg, #e08e45 0%, #2c4c75 100%)',
+        alt: '夕暮れの海辺とクラシックカーのカップル'
+      }
+    ];
+
+    const PATTERNS_INFO = {
+      1: {
+        badge: 'PATTERN 01',
+        title: '左縦インデックスタブ＋ジグザグ2カラム（card.htmlタブロジック×カンプ配色）',
+        desc: 'card.html同様に左端外側に縦書きタブが段階的に積み重なり、カード内部はテキストと写真が左右交互に入れ替わるカンプ構成。'
+      },
+      2: {
+        badge: 'PATTERN 02',
+        title: '上部段階タブ（左→中→右）＋ワイド写真＆2段組レイアウト',
+        desc: 'カード上辺のタブが左・中央・右へ段階配置され、スクロールで重なると上辺に3タブが横一列に整列。内部はワイド写真＋2カラム解説。'
+      },
+      3: {
+        badge: 'PATTERN 03',
+        title: '左縦タブ＋エディトリアル3分割グリッド（card.html 3カラム構成オマージュ）',
+        desc: 'card.htmlの3カラム分割線を極細オフホワイト線で再現。「縦書きタイトル＆番号 / 中央写真 / 右解説文」の雑誌的3列構成。'
+      },
+      4: {
+        badge: 'PATTERN 04',
+        title: '上部ステップタブ＋ポラロイド斜め配置・余白重視Zineレイアウト',
+        desc: '上部ステップタブの重なりスタックを活かしつつ、内部は白い縁取り付きのポラロイド写真風にわずかに傾けて配置したアートZine構成。'
+      },
+      5: {
+        badge: 'PATTERN 05',
+        title: '右縦インデックスタブ＋大判写真オーバーレイ構成',
+        desc: '右端外側に縦書きの階段状タブを配置し、カード内部は大判写真を背景に敷いてカラーグラデーションパネルにテキストを重ねた没入型。'
+      }
+    };
+
+    let appState = {
+      mode: '1',      // '1' | '2' | '3' | '4' | '5' | 'compare'
+      width: '430px'  // '430px' | '860px'
+    };
+
+    function toBr(lines) {
+      return lines.join('<br>');
+    }
+
+    function renderImg(card, extraClass = '') {
+      return `
+        <div class="photo-box ${extraClass}" style="background: ${card.fallback};">
+          <img src="${card.img}" alt="${card.alt}" loading="lazy" onerror="this.style.opacity='0';" />
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 2. 上部連続セクション描画（Music 〜 こんなときにはこの曲！ 〜 表現者たち見出し）
+     * ============================================================================
+     */
+    function renderTopSections(isWide) {
+      return `
+        <!-- 1) ヘッダー：Music / キリンジの音楽性 -->
+        <header class="pt-4 pb-3">
+          <div class="flex items-baseline gap-3">
+            <span class="text-2xl sm:text-3xl font-semibold tracking-wide text-[#F7F3EE]">Music</span>
+            <span class="text-xs sm:text-sm tracking-widest text-[#F7F3EE]/90">キリンジの音楽性</span>
+          </div>
+          <div class="border-t border-[#F7F3EE]/50 mt-3"></div>
+        </header>
+
+        <!-- 2) 01 / SOUND & 02 / WORDS -->
+        <section class="py-4 space-y-3">
+          <!-- 01 / SOUND -->
+          <div class="flex items-stretch gap-2.5 ${isWide ? 'max-w-[76%]' : 'w-[92%]'}">
+            <div class="flex-1 border border-[#F7F3EE]/45 rounded-xl bg-[#F7F3EE]/[0.06] p-4 sm:p-5">
+              <div class="text-[10px] tracking-[0.18em] text-[#F7F3EE]/80 mb-1.5">01 / SOUND</div>
+              <h2 class="text-[15px] sm:text-[18px] font-semibold tracking-wide text-[#F7F3EE] mb-2.5">
+                「コードワークの美しさと圧倒的な音楽性」
+              </h2>
+              <p class="text-[11px] sm:text-[12.5px] leading-[1.85] text-[#F7F3EE]/92">
+                楽曲に高度なコード進行や転調を多用しながらも、耳馴染みの良いポップスに昇華させている点や、切なく美しい旋律から空気感まで伝わってくるような情景描写に定評があり、音楽プロデューサーやアーティストからの評価も極めて高い存在。
+              </p>
+            </div>
+            <div class="flex flex-col items-center justify-center pl-1 border-l border-[#F7F3EE]/35">
+              <span class="writing-vertical text-[9px] tracking-[0.22em] text-[#F7F3EE]/75 whitespace-nowrap">
+                HARMONY &amp; MELODY
+              </span>
+            </div>
+          </div>
+
+          <!-- 破線コネクタ -->
+          <div class="flex justify-center py-0.5">
+            <svg width="120" height="26" viewBox="0 0 120 26" aria-hidden="true">
+              <path d="M 10 4 Q 60 6, 108 21" class="curved-connector" />
+              <circle cx="109" cy="21" r="2.3" fill="#F7F3EE" />
+            </svg>
+          </div>
+
+          <!-- 02 / WORDS -->
+          <div class="flex items-stretch gap-2.5 ml-auto ${isWide ? 'max-w-[76%]' : 'w-[92%]'}">
+            <div class="flex-1 border border-[#F7F3EE]/45 rounded-xl bg-[#F7F3EE]/[0.06] p-4 sm:p-5">
+              <div class="text-[10px] tracking-[0.18em] text-[#F7F3EE]/80 mb-1.5">02 / WORDS</div>
+              <h2 class="text-[15px] sm:text-[18px] font-semibold tracking-wide text-[#F7F3EE] mb-2.5">
+                「文学的で独特な世界観の歌詞」
+              </h2>
+              <p class="text-[11px] sm:text-[12.5px] leading-[1.85] text-[#F7F3EE]/92">
+                歌詞からは日常や都市の風景を描いた映像的な美しさが感じられ、どこか毒っぽさやシニカルさも含んだ、少し屈折した視点もあり一筋縄ではいかない魅力を持つ。文学的な比喩表現によって、何年経っても色褪せない普遍性を生み出している。
+              </p>
+            </div>
+            <div class="flex flex-col items-center justify-center pl-1 border-l border-[#F7F3EE]/35">
+              <span class="writing-vertical text-[9px] tracking-[0.22em] text-[#F7F3EE]/75 whitespace-nowrap">
+                LYRICAL WORLD
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3) 「こんなときにはこの曲！」 -->
+        <section class="pt-4 pb-7">
+          <div class="border-t border-[#F7F3EE]/55 mb-5"></div>
+          <h2 class="text-center text-[17px] sm:text-[20px] font-semibold tracking-wider text-[#F7F3EE] mb-6">
+            「こんなときにはこの曲！」
+          </h2>
+          <div class="grid grid-cols-12 gap-y-3 gap-x-2 items-center ${isWide ? 'max-w-2xl mx-auto gap-4' : ''}">
+            ${BLOB_ITEMS.map(b => `
+              <div class="${b.span}">
+                <div class="blob-card ${b.shape} px-3.5 py-4 sm:px-5 sm:py-5 text-center flex flex-col justify-center items-center min-h-[106px]" style="background-color: ${b.bg};">
+                  <h3 class="text-[12.5px] sm:text-[14.5px] font-semibold tracking-wide text-[#F7F3EE] mb-1.5 leading-snug">
+                    ${b.title}
+                  </h3>
+                  <p class="text-[10px] sm:text-[11.5px] leading-[1.6] text-[#F7F3EE]/92">
+                    ${toBr(b.lines)}
+                  </p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- 4) 「キリンジに魅了された表現者たち」見出し＆リード文 -->
+        <section class="pt-2 pb-5">
+          <div class="border-t border-[#F7F3EE]/55 mb-6"></div>
+          <h2 class="text-center text-[17px] sm:text-[21px] font-semibold tracking-wider text-[#F7F3EE] mb-2.5">
+            「キリンジに魅了された表現者たち」
+          </h2>
+          <p class="text-center text-[10.5px] sm:text-[12px] leading-[1.75] text-[#F7F3EE]/92">
+            緻密な音楽性や文学的な歌詞の世界観は、ジャンルを超えて多くの表現者を惹きつけてきた。
+          </p>
+        </section>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 3. 5種類のSticky重なりインデックスカードレイアウト
+     *    ※ baseStickyTop は単体表示時(ヘッダー下=76px)と比較枠内(枠上端=16px)で自動調整
+     * ============================================================================
+     */
+
+    /**
+     * Pattern 01: 左縦インデックスタブ＋ジグザグ2カラム（card.htmlタブロジック×カンプ配色）
+     */
+    function renderPattern01(instanceId, baseTop, isWide) {
+      const tabH = 92;
+      const overlapShift = 10;
+
+      return `
+        <div class="stack-wrap-left-tab relative pb-12">
+          ${CARDS_DATA.map((card, idx) => {
+            const cardId = `${instanceId}-card-${idx}`;
+            const cardTop = baseTop + idx * 10;
+            const tabTop = baseTop - 1 + idx * (tabH - overlapShift);
+            const isPhotoLeft = idx === 1; // Card.02のみ写真左・テキスト右
+            const marginBottom = idx < 2 ? 'mb-12' : 'mb-4';
+
+            return `
+              <article 
+                id="${cardId}" 
+                class="folder-card-base folder-left-tab-card ${marginBottom} min-h-[290px] sm:min-h-[320px]"
+                style="top: ${cardTop}px; background-color: ${card.bg}; z-index: ${10 + idx};"
+              >
+                <!-- 左外側 縦書きインデックスタブ -->
+                <div 
+                  class="v-tab-left" 
+                  onclick="scrollToCard('${instanceId}', '${cardId}', ${idx})"
+                  style="top: ${tabTop}px; background-color: ${card.bg};"
+                  title="${card.tab} へスクロール"
+                >
+                  ${card.tab}
+                </div>
+
+                <!-- カード内部：カンプ忠実ジグザグ2カラム -->
+                <div class="p-4 sm:p-6 grid grid-cols-12 gap-3.5 sm:gap-6 items-center min-h-[290px] sm:min-h-[320px]">
+                  ${isPhotoLeft ? `
+                    <div class="col-span-5">
+                      ${renderImg(card, 'aspect-[3/4] rounded-[4px]')}
+                    </div>
+                    <div class="col-span-7 text-left space-y-2.5 sm:space-y-3.5">
+                      <h3 class="text-[13px] sm:text-[16px] font-semibold tracking-wide text-[#F7F3EE] leading-snug">
+                        ${card.title}
+                      </h3>
+                      <p class="text-[10.5px] sm:text-[12.5px] leading-[1.75] text-[#F7F3EE]/95">
+                        ${toBr(card.p1)}
+                      </p>
+                      <p class="text-[10.5px] sm:text-[12.5px] leading-[1.75] text-[#F7F3EE]/95">
+                        ${toBr(card.p2)}
+                      </p>
+                    </div>
+                  ` : `
+                    <div class="col-span-7 text-left space-y-2.5 sm:space-y-3.5">
+                      <h3 class="text-[13px] sm:text-[16px] font-semibold tracking-wide text-[#F7F3EE] leading-snug">
+                        ${card.title}
+                      </h3>
+                      <p class="text-[10.5px] sm:text-[12.5px] leading-[1.75] text-[#F7F3EE]/95">
+                        ${toBr(card.p1)}
+                      </p>
+                      <p class="text-[10.5px] sm:text-[12.5px] leading-[1.75] text-[#F7F3EE]/95">
+                        ${toBr(card.p2)}
+                      </p>
+                    </div>
+                    <div class="col-span-5">
+                      ${renderImg(card, 'aspect-[3/4] rounded-[4px]')}
+                    </div>
+                  `}
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * Pattern 02: 上部段階タブ（左→中→右）＋ワイド写真＆2段組レイアウト
+     */
+    function renderPattern02(instanceId, baseTop, isWide) {
+      const tabH = 30;
+      const tabLeftOffsets = ['0%', '34.5%', '69%'];
+
+      return `
+        <div class="stack-wrap-top-tab relative pb-12">
+          ${CARDS_DATA.map((card, idx) => {
+            const cardId = `${instanceId}-card-${idx}`;
+            // 上部タブ分(30px)を空けてカード本体をピタッと重ねる
+            const cardTop = baseTop + tabH + idx * 6;
+            const tabTop = baseTop + idx * 6;
+            const marginBottom = idx < 2 ? 'mb-14' : 'mb-4';
+
+            return `
+              <article 
+                id="${cardId}" 
+                class="folder-card-base folder-top-tab-card ${idx === 0 ? 'flush-tl' : ''} ${marginBottom} min-h-[320px]"
+                style="top: ${cardTop}px; background-color: ${card.bg}; z-index: ${10 + idx};"
+              >
+                <!-- 上辺に左→中→右と段階配置される横タブ（重なると上辺に3つ横並びで揃う） -->
+                <div 
+                  class="h-tab-top" 
+                  onclick="scrollToCard('${instanceId}', '${cardId}', ${idx})"
+                  style="top: ${tabTop}px; margin-left: ${tabLeftOffsets[idx]}; background-color: ${card.bg};"
+                  title="${card.tab} へスクロール"
+                >
+                  ${card.tab}
+                </div>
+
+                <!-- カード内部：上部ワイド写真＋下部2カラム解説 -->
+                <div class="p-4 sm:p-6 space-y-4">
+                  ${renderImg(card, isWide ? 'aspect-[21/9] rounded-md' : 'aspect-[16/9] rounded-md')}
+                  <div class="grid grid-cols-12 gap-3 sm:gap-5 pt-1 border-t border-[#F7F3EE]/30 items-start">
+                    <div class="col-span-5 text-left">
+                      <span class="block text-[9.5px] tracking-widest text-[#F7F3EE]/70 mb-1">INDEX ${card.num}</span>
+                      <h3 class="text-[13px] sm:text-[15.5px] font-semibold tracking-wide text-[#F7F3EE] leading-snug">
+                        ${card.title}
+                      </h3>
+                    </div>
+                    <div class="col-span-7 text-left space-y-2">
+                      <p class="text-[10.5px] sm:text-[12px] leading-[1.7] text-[#F7F3EE]/95">
+                        ${toBr(card.p1)}
+                      </p>
+                      <p class="text-[10.5px] sm:text-[12px] leading-[1.7] text-[#F7F3EE]/95">
+                        ${toBr(card.p2)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * Pattern 03: 左縦タブ＋エディトリアル3分割グリッド（card.html 3カラム構成オマージュ）
+     */
+    function renderPattern03(instanceId, baseTop, isWide) {
+      const tabH = 92;
+      const overlapShift = 10;
+
+      return `
+        <div class="stack-wrap-left-tab relative pb-12">
+          ${CARDS_DATA.map((card, idx) => {
+            const cardId = `${instanceId}-card-${idx}`;
+            const cardTop = baseTop + idx * 10;
+            const tabTop = baseTop - 1 + idx * (tabH - overlapShift);
+            const marginBottom = idx < 2 ? 'mb-12' : 'mb-4';
+
+            return `
+              <article 
+                id="${cardId}" 
+                class="folder-card-base folder-left-tab-card ${marginBottom} min-h-[300px]"
+                style="top: ${cardTop}px; background-color: ${card.bg}; z-index: ${10 + idx};"
+              >
+                <!-- 左外側 縦書きインデックスタブ -->
+                <div 
+                  class="v-tab-left" 
+                  onclick="scrollToCard('${instanceId}', '${cardId}', ${idx})"
+                  style="top: ${tabTop}px; background-color: ${card.bg};"
+                  title="${card.tab} へスクロール"
+                >
+                  ${card.tab}
+                </div>
+
+                <!-- card.html オマージュの極細3分割グリッド -->
+                <div class="grid grid-cols-12 min-h-[300px]">
+                  <!-- 第1列：縦書きタイトル＆番号 -->
+                  <div class="col-span-3 p-2.5 sm:p-4 flex flex-col items-center justify-between border-r border-[#F7F3EE]/35">
+                    <span class="text-[10px] tracking-[0.2em] text-[#F7F3EE]/75 border-b border-[#F7F3EE]/40 pb-1">
+                      No.${card.num}
+                    </span>
+                    <h3 class="writing-vertical text-[12px] sm:text-[14px] font-semibold tracking-widest text-[#F7F3EE] max-h-[210px] leading-relaxed">
+                      ${card.title}
+                    </h3>
+                    <span class="text-[9px] tracking-widest text-[#F7F3EE]/60">ZINE</span>
+                  </div>
+
+                  <!-- 第2列：中央写真 -->
+                  <div class="col-span-4 p-2.5 sm:p-4 flex items-center justify-center border-r border-[#F7F3EE]/35">
+                    ${renderImg(card, 'aspect-[3/4] w-full rounded-[3px]')}
+                  </div>
+
+                  <!-- 第3列：右解説文 -->
+                  <div class="col-span-5 p-3 sm:p-5 flex flex-col justify-center text-left space-y-2.5 sm:space-y-3.5">
+                    <div class="text-[9.5px] tracking-widest text-[#F7F3EE]/70 uppercase">LINER NOTES</div>
+                    <p class="text-[10px] sm:text-[12px] leading-[1.75] text-[#F7F3EE]/95">
+                      ${toBr(card.p1)}
+                    </p>
+                    <p class="text-[10px] sm:text-[12px] leading-[1.75] text-[#F7F3EE]/95">
+                      ${toBr(card.p2)}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * Pattern 04: 上部ステップタブ＋ポラロイド斜め配置・余白重視Zineレイアウト
+     */
+    function renderPattern04(instanceId, baseTop, isWide) {
+      const tabH = 30;
+      const tabLeftOffsets = ['4%', '35%', '65%'];
+      const tilts = ['-rotate-2', 'rotate-2', '-rotate-1'];
+
+      return `
+        <div class="stack-wrap-top-tab relative pb-12">
+          ${CARDS_DATA.map((card, idx) => {
+            const cardId = `${instanceId}-card-${idx}`;
+            const cardTop = baseTop + tabH + idx * 6;
+            const tabTop = baseTop + idx * 6;
+            const marginBottom = idx < 2 ? 'mb-14' : 'mb-4';
+
+            return `
+              <article 
+                id="${cardId}" 
+                class="folder-card-base folder-top-tab-card ${marginBottom} min-h-[320px]"
+                style="top: ${cardTop}px; background-color: ${card.bg}; z-index: ${10 + idx};"
+              >
+                <!-- 上部ステップタブ -->
+                <div 
+                  class="h-tab-top" 
+                  onclick="scrollToCard('${instanceId}', '${cardId}', ${idx})"
+                  style="top: ${tabTop}px; margin-left: ${tabLeftOffsets[idx]}; background-color: ${card.bg};"
+                  title="${card.tab} へスクロール"
+                >
+                  ${card.tab}
+                </div>
+
+                <!-- ポラロイド斜め配置＆余白重視アートZineレイアウト -->
+                <div class="p-5 sm:p-7 grid grid-cols-12 gap-4 sm:gap-6 items-center min-h-[320px]">
+                  <div class="col-span-5 flex justify-center">
+                    <div class="bg-[#F7F3EE] p-2 pb-5 rounded-[3px] shadow-xl transform ${tilts[idx]} transition-transform duration-300 hover:rotate-0 w-full">
+                      ${renderImg(card, 'aspect-[3/4]')}
+                      <div class="mt-2 text-center text-[9px] font-bold tracking-widest text-stone-700">
+                        ${card.tab} / ARCHIVE
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-span-7 text-left space-y-3 sm:space-y-4 pl-1">
+                    <h3 class="text-[13.5px] sm:text-[16px] font-semibold tracking-wide text-[#F7F3EE] border-b border-[#F7F3EE]/35 pb-2 leading-snug">
+                      ${card.title}
+                    </h3>
+                    <p class="text-[10.5px] sm:text-[12.5px] leading-[1.8] text-[#F7F3EE]/95">
+                      ${toBr(card.p1)}
+                    </p>
+                    <p class="text-[10.5px] sm:text-[12.5px] leading-[1.8] text-[#F7F3EE]/95">
+                      ${toBr(card.p2)}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * Pattern 05: 右縦インデックスタブ＋大判写真オーバーレイ構成
+     */
+    function renderPattern05(instanceId, baseTop, isWide) {
+      const tabH = 92;
+      const overlapShift = 10;
+
+      return `
+        <div class="stack-wrap-right-tab relative pb-12">
+          ${CARDS_DATA.map((card, idx) => {
+            const cardId = `${instanceId}-card-${idx}`;
+            const cardTop = baseTop + idx * 10;
+            const tabTop = baseTop - 1 + idx * (tabH - overlapShift);
+            const marginBottom = idx < 2 ? 'mb-12' : 'mb-4';
+
+            return `
+              <article 
+                id="${cardId}" 
+                class="folder-card-base folder-right-tab-card ${marginBottom} min-h-[320px] overflow-visible"
+                style="top: ${cardTop}px; background-color: ${card.bg}; z-index: ${10 + idx};"
+              >
+                <!-- 右外側 縦書きインデックスタブ -->
+                <div 
+                  class="v-tab-right" 
+                  onclick="scrollToCard('${instanceId}', '${cardId}', ${idx})"
+                  style="top: ${tabTop}px; background-color: ${card.bg};"
+                  title="${card.tab} へスクロール"
+                >
+                  ${card.tab}
+                </div>
+
+                <!-- 大判写真オーバーレイ構成 -->
+                <div class="relative rounded-[13px] rounded-tr-none overflow-hidden min-h-[320px] flex items-end">
+                  <!-- 背景大判写真 -->
+                  <div class="absolute inset-0 z-0" style="background: ${card.fallback};">
+                    <img 
+                      src="${card.img}" 
+                      alt="${card.alt}" 
+                      class="w-full h-full object-cover opacity-65 mix-blend-luminosity"
+                      loading="lazy"
+                      onerror="this.style.opacity='0';"
+                    />
+                    <!-- カード固有色のリッチなグラデーションオーバーレイ -->
+                    <div 
+                      class="absolute inset-0" 
+                      style="background: linear-gradient(180deg, ${card.bg}55 0%, ${card.bg}D9 42%, ${card.bg}FA 100%);"
+                    ></div>
+                  </div>
+
+                  <!-- 前面テキストパネル -->
+                  <div class="relative z-10 w-full p-5 sm:p-7 pt-24 text-left space-y-2.5 sm:space-y-3.5">
+                    <div class="inline-block px-2 py-0.5 rounded border border-[#F7F3EE]/40 text-[9.5px] tracking-widest text-[#F7F3EE]/90 bg-black/15 backdrop-blur-[2px]">
+                      ${card.tab} — FEATURED
+                    </div>
+                    <h3 class="text-[14px] sm:text-[17px] font-semibold tracking-wide text-[#F7F3EE] leading-snug drop-shadow-sm">
+                      ${card.title}
+                    </h3>
+                    <p class="text-[10.5px] sm:text-[12.5px] leading-[1.78] text-[#F7F3EE]/95">
+                      ${toBr(card.p1)}
+                    </p>
+                    <p class="text-[10.5px] sm:text-[12.5px] leading-[1.78] text-[#F7F3EE]/95">
+                      ${toBr(card.p2)}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 4. Zineシート組み立て & レンダリング制御
+     * ============================================================================
+     */
+    function buildZineSheet(patternNum, options) {
+      const { widthStr, isCompare, instanceId } = options;
+      const isWide = widthStr === '860px';
+      const meta = PATTERNS_INFO[patternNum];
+      // 個別表示時は上部操作バー(約68px)+余白分、比較枠内は枠上端からの距離(16px)
+      const baseTop = isCompare ? 16 : 78;
+
+      let cardsHtml = '';
+      if (patternNum === 1) cardsHtml = renderPattern01(instanceId, baseTop, isWide);
+      if (patternNum === 2) cardsHtml = renderPattern02(instanceId, baseTop, isWide);
+      if (patternNum === 3) cardsHtml = renderPattern03(instanceId, baseTop, isWide);
+      if (patternNum === 4) cardsHtml = renderPattern04(instanceId, baseTop, isWide);
+      if (patternNum === 5) cardsHtml = renderPattern05(instanceId, baseTop, isWide);
+
+      // カードが完全に重なりきった状態と余韻を確認できる下部余白（スクロールストローク確保）
+      const bottomScrollRunway = `
+        <div class="pt-10 pb-36 text-center opacity-75">
+          <div class="border-t border-[#F7F3EE]/40 w-16 mx-auto mb-3"></div>
+          <p class="text-[10px] tracking-[0.22em] text-[#F7F3EE]/80">
+            KIRINJI ZINE ARCHIVE — END OF ISSUE
+          </p>
+        </div>
+      `;
+
+      return `
+        <div class="flex flex-col shrink-0" style="width: ${widthStr}; max-width: 100%;">
+          <!-- 比較検討用ラベルヘッダー -->
+          <div class="mb-3 bg-stone-800/95 border border-stone-700 rounded-xl p-3.5 text-left font-sans shadow-md">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded bg-[#DF5D44] text-white text-[10.5px] font-bold tracking-wider">
+                ${meta.badge}
+              </span>
+              <span class="text-[10.5px] text-stone-400">
+                ${isCompare ? '枠内スクロールで重なり確認' : (isWide ? 'Wide (860px)' : 'Mobile (430px)')}
+              </span>
+            </div>
+            <h2 class="text-xs sm:text-sm font-bold text-white leading-snug mb-1">${meta.title}</h2>
+            <p class="text-[11px] text-stone-300 leading-relaxed">${meta.desc}</p>
+          </div>
+
+          <!-- Zine本体（比較モード時は独立スクロール枠、個別モード時はページ全体スクロール） -->
+          <div 
+            id="${instanceId}-scroller" 
+            class="zine-surface w-full px-4 sm:px-6 pt-3 ${isCompare ? 'compare-scroll-frame' : ''}"
+          >
+            ${renderTopSections(isWide)}
+            ${cardsHtml}
+            ${bottomScrollRunway}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderApp() {
+      const stage = document.getElementById('app-stage');
+      const widthSelector = document.getElementById('width-selector');
+
+      if (appState.mode === 'compare') {
+        widthSelector.classList.add('opacity-40', 'pointer-events-none');
+        stage.innerHTML = `
+          <div class="w-full">
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-4 font-sans">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold">
+                ⊞ 5種横並び同時スクロール比較モード
+              </span>
+              <button 
+                type="button" 
+                onclick="jumpAllToCards()" 
+                class="px-3 py-1 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 text-xs transition cursor-pointer"
+              >
+                ↓ 5つ同時にカードセクションへスクロール
+              </button>
+              <button 
+                type="button" 
+                onclick="resetAllScroll()" 
+                class="px-3 py-1 rounded-full bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-600 text-xs transition cursor-pointer"
+              >
+                ↑ すべて最上部へ戻す
+              </button>
+            </div>
+
+            <div class="horizontal-compare-rail flex gap-6 overflow-x-auto pb-4 px-2 items-start">
+              ${[1, 2, 3, 4, 5].map(num => buildZineSheet(num, {
+                widthStr: '410px',
+                isCompare: true,
+                instanceId: `cmp-${num}`
+              })).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        widthSelector.classList.remove('opacity-40', 'pointer-events-none');
+        const pNum = parseInt(appState.mode, 10);
+        stage.innerHTML = `
+          <div class="flex justify-center">
+            ${buildZineSheet(pNum, {
+              widthStr: appState.width,
+              isCompare: false,
+              instanceId: `single-${pNum}`
+            })}
+          </div>
+        `;
+      }
+
+      syncToolbarState();
+    }
+
+    function syncToolbarState() {
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === appState.mode;
+        if (btn.dataset.mode === 'compare') {
+          btn.className = active
+            ? 'mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500 text-stone-950 shadow'
+            : 'mode-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30';
+        } else {
+          btn.className = active
+            ? 'mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-[#DF5D44] text-white shadow'
+            : 'mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-stone-800 text-stone-300 hover:bg-stone-700';
+        }
+      });
+
+      document.querySelectorAll('.width-btn').forEach(btn => {
+        const active = btn.dataset.width === appState.width;
+        btn.className = active
+          ? 'width-btn px-2.5 py-1 rounded text-xs font-medium transition bg-stone-600 text-white'
+          : 'width-btn px-2.5 py-1 rounded text-xs font-medium transition text-stone-400 hover:text-white';
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 5. card.html 継承：インデックスタブクリック時のスムーズスクロール関数
+     * ============================================================================
+     */
+    window.scrollToCard = function(instanceId, cardId, idx) {
+      const target = document.getElementById(cardId);
+      if (!target) return;
+
+      const scroller = document.getElementById(`${instanceId}-scroller`);
+      const isCompareFrame = scroller && scroller.classList.contains('compare-scroll-frame');
+
+      if (isCompareFrame) {
+        // 独立スクロール枠内でのスクロール位置計算
+        const frameTop = scroller.getBoundingClientRect().top;
+        const targetTop = target.getBoundingClientRect().top;
+        const offset = 16 + idx * 10;
+        scroller.scrollTo({
+          top: scroller.scrollTop + (targetTop - frameTop) - offset,
+          behavior: 'smooth'
+        });
+      } else {
+        // ウィンドウ全体スクロール位置計算（card.html 準拠）
+        const headerOffset = 78 + idx * 10;
+        const elementPosition = target.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: elementPosition - headerOffset,
+          behavior: 'smooth'
+        });
+      }
+    };
+
+    // 5種比較モード用一括スクロール補助
+    window.jumpAllToCards = function() {
+      [1, 2, 3, 4, 5].forEach(num => {
+        const scroller = document.getElementById(`cmp-${num}-scroller`);
+        const firstCard = document.getElementById(`cmp-${num}-card-0`);
+        if (scroller && firstCard) {
+          const frameTop = scroller.getBoundingClientRect().top;
+          const cardTop = firstCard.getBoundingClientRect().top;
+          scroller.scrollTo({
+            top: scroller.scrollTop + (cardTop - frameTop) - 46,
+            behavior: 'smooth'
+          });
+        }
+      });
+    };
+
+    window.resetAllScroll = function() {
+      [1, 2, 3, 4, 5].forEach(num => {
+        const scroller = document.getElementById(`cmp-${num}-scroller`);
+        if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    };
+
+    // ツールバーイベント
+    document.getElementById('mode-selector').addEventListener('click', e => {
+      const btn = e.target.closest('.mode-btn');
+      if (!btn) return;
+      appState.mode = btn.dataset.mode;
+      renderApp();
+    });
+
+    document.getElementById('width-selector').addEventListener('click', e => {
+      const btn = e.target.closest('.width-btn');
+      if (!btn) return;
+      appState.width = btn.dataset.width;
+      renderApp();
+    });
+
+    window.addEventListener('DOMContentLoaded', renderApp);
+  </script>
+</body>
+</html>
