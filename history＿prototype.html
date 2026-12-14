@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M Magazine — Special Feature : 兄弟時代のキリンジの魅力</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=JetBrains+Mono:wght@300;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            baseWhite: 'var(--color-white)',
+            cream: 'var(--color-cream)',
+            mountGray: 'var(--color-palette-mount)',
+            charcoal: 'var(--color-charcoal)',
+            darkPurple: 'var(--color-dark-purple)',
+            purple: 'var(--color-purple)',
+            skyBlue: 'var(--color-blue)',
+            terracotta: 'var(--color-red)',
+            sunYellow: 'var(--color-yellow)',
+          },
+          fontFamily: {
+            fraunces: ['"Fraunces"', 'serif'],
+            serifJp: ['"Noto Serif JP"', 'serif'],
+            sansJp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"Courier Prime"', 'monospace'],
+            jetMono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      /* Palette Colors */
+      --color-charcoal: #4E454A;
+      --color-red: #E35E44;        /* Primary */
+      --color-dark-purple: #533D7B;
+      --color-purple: #AD66A8;
+      --color-blue: #7BADE4;       /* Secondary */
+      --color-white: #FFFFFF;
+      --color-cream: #FFF8DC;
+      --color-yellow: #FFDC00;     /* Accent Dot */
+      --color-palette-mount: #D3C5C5;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--color-cream);
+      color: var(--color-charcoal);
+      font-feature-settings: "palt";
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* 微細な紙繊維ノイズ */
+    .paper-noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* タイトル白ふち */
+    .title-white-outline {
+      text-shadow:
+        -2px -2px 0 var(--color-white),
+         0px -2px 0 var(--color-white),
+         2px -2px 0 var(--color-white),
+        -2px  0px 0 var(--color-white),
+         2px  0px 0 var(--color-white),
+        -2px  2px 0 var(--color-white),
+         0px  2px 0 var(--color-white),
+         2px  2px 0 var(--color-white);
+    }
+
+    /* 縦書き見出し */
+    .vertical-title {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.26em;
+    }
+
+    /* 00 ANNOUNCE レコード帯マーキー */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* 代表曲行のホバーインタラクション */
+    .track-row {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+    }
+    .track-row:hover {
+      transform: translateX(6px);
+      background-color: rgba(255, 248, 220, 0.22);
+    }
+
+    /* タイムライン全体（カンプの水色 #7BADE4 ベース） */
+    .timeline-wrapper {
+      background-color: var(--color-blue);
+      color: var(--color-white);
+      transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 年号ディスプレイ（ドラムロール風の桁アニメーション用） */
+    .year-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .digit-slot {
+      display: inline-block;
+      overflow: hidden;
+      height: 1.05em;
+    }
+    .digit {
+      display: inline-block;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    .digit.is-changing {
+      transform: translateY(-25%);
+      opacity: 0.2;
+    }
+
+    /* メディアスタック */
+    .media-item {
+      opacity: 0;
+      transform: scale(0.92) rotate(-2deg);
+      transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 18px 36px rgba(78, 69, 74, 0.2);
+      border-radius: 12px;
+    }
+    .year-section.is-active .media-item:nth-child(1) {
+      opacity: 1;
+      transform: scale(1) rotate(-3deg) translate(-6%, -4%);
+      z-index: 1;
+    }
+    .year-section.is-active .media-item:nth-child(2) {
+      opacity: 1;
+      transform: scale(1) rotate(2.5deg) translate(6%, 5%);
+      transition-delay: 0.12s;
+      z-index: 2;
+    }
+
+    .photo-vintage {
+      filter: contrast(1.05) saturate(0.85) sepia(0.12);
+    }
+
+    /* サウンド切り替えボタン */
+    .mute-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: var(--color-white);
+      color: var(--color-charcoal);
+      border: 1px solid rgba(78, 69, 74, 0.25);
+      box-shadow: 0 4px 12px rgba(78, 69, 74, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .timeline-wrapper,
+      .digit,
+      .media-item {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-darkPurple selection:text-cream">
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <!-- 固定ヘッダーナビゲーション -->
+  <header class="sticky top-0 z-40 bg-baseWhite/90 backdrop-blur-sm border-b border-charcoal/20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10 h-14 flex items-center justify-between">
+      <a href="#top" class="font-fraunces font-bold text-xl sm:text-2xl tracking-tight text-charcoal">
+        M Magazine
+      </a>
+      <nav aria-label="メインナビゲーション" class="hidden md:flex items-center gap-7 font-fraunces text-sm text-charcoal/80">
+        <a href="#about" class="hover:text-terracotta transition-colors">About KIRINJI</a>
+        <a href="#history" class="text-darkPurple font-bold border-b border-darkPurple pb-0.5">History</a>
+        <a href="#music" class="hover:text-terracotta transition-colors">Music</a>
+        <a href="#visual" class="hover:text-terracotta transition-colors">Visual</a>
+        <a href="#and-beyond" class="hover:text-terracotta transition-colors">And Beyond</a>
+      </nav>
+      <span class="font-mono text-[11px] tracking-widest text-charcoal/60">ISSUE // KIRINJI</span>
+    </div>
+  </header>
+
+  <!-- 00 ANNOUNCE：レコード帯（オビ）風マーキー -->
+  <div id="top" class="bg-baseWhite border-b border-charcoal marquee-wrap overflow-hidden py-2.5 select-none">
+    <div class="marquee-track font-sansJp text-xs sm:text-[13px] tracking-wider text-charcoal">
+      <div class="flex items-center shrink-0">
+        <span class="font-fraunces font-bold text-darkPurple px-4">Special Feature : 兄弟時代のキリンジの魅力</span>
+        <span class="text-charcoal/40 px-2">―――</span>
+        <span class="px-3">本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。</span>
+        <span class="text-terracotta px-2">✦</span>
+        <span class="px-3">ビジュアルにはフリー素材を使用しています。</span>
+        <span class="text-terracotta px-2">✦</span>
+        <span class="px-3">なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。</span>
+        <span class="text-charcoal/40 px-4">―――</span>
+      </div>
+      <div class="flex items-center shrink-0" aria-hidden="true">
+        <span class="font-fraunces font-bold text-darkPurple px-4">Special Feature : 兄弟時代のキリンジの魅力</span>
+        <span class="text-charcoal/40 px-2">―――</span>
+        <span class="px-3">本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。</span>
+        <span class="text-terracotta px-2">✦</span>
+        <span class="px-3">ビジュアルにはフリー素材を使用しています。</span>
+        <span class="text-terracotta px-2">✦</span>
+        <span class="px-3">なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。</span>
+        <span class="text-charcoal/40 px-4">―――</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 巻頭導入見開き：01 About KIRINJI -->
+  <main class="max-w-6xl mx-auto px-5 sm:px-10 pt-8 sm:pt-12 pb-12">
+    <section
+      id="about"
+      class="relative z-20 bg-purple text-cream border border-cream/35 rounded-t-[2px] shadow-[0_24px_60px_-20px_rgba(83,61,123,0.42)] overflow-hidden"
+    >
+      <div class="border-b border-cream/25 px-6 sm:px-12 py-3.5 flex items-center justify-between text-xs font-mono tracking-widest text-cream/90">
+        <div class="flex items-center gap-3">
+          <span class="w-2 h-2 rounded-full bg-sunYellow"></span>
+          <span>01 / ABOUT</span>
+        </div>
+        <span class="hidden sm:inline font-serifJp text-cream">Special Feature : 兄弟時代のキリンジの魅力</span>
+        <span>OPENING SPREAD</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- 左ページ -->
+        <div class="lg:col-span-6 p-6 sm:p-12 lg:border-r border-cream/25 flex flex-col justify-between relative bg-purple">
+          <div class="mb-6 lg:-mr-28 relative z-10">
+            <h1 class="font-fraunces font-bold text-5xl sm:text-6xl lg:text-[64px] leading-[1.02] tracking-tight text-darkPurple title-white-outline">
+              About KIRINJI
+            </h1>
+          </div>
+
+          <div class="flex items-start gap-5 sm:gap-7">
+            <div class="flex-1">
+              <div class="overflow-hidden border border-cream/40 bg-cream aspect-[4/5]">
+                <img
+                  src="https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&w=900&q=85"
+                  alt="兄弟時代のキリンジ"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+                  onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 750%22%3E%3Crect width=%22600%22 height=%22750%22 fill=%22%23FFF8DC%22/%3E%3C/svg%3E';"
+                />
+              </div>
+              <div class="mt-2.5 flex items-center justify-between font-mono text-[11px] text-cream/90">
+                <span id="figCaption">FIG. 01 — 1996–2013</span>
+                <span>M Magazine ARCHIVE</span>
+              </div>
+            </div>
+
+            <div class="pt-2 shrink-0">
+              <h2 class="vertical-title font-serifJp font-bold text-lg sm:text-xl text-cream border-l border-cream/35 pl-3 py-1">
+                兄弟時代のキリンジ
+              </h2>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-3 border-t border-cream/25 flex justify-between items-center font-mono text-[11px] text-cream/85">
+            <span>KIRINJI ZINE</span>
+            <span>P. 01</span>
+          </div>
+        </div>
+
+        <!-- 右ページ -->
+        <div class="lg:col-span-6 p-6 sm:p-12 lg:pt-28 flex flex-col justify-between bg-purple">
+          <div class="space-y-9 max-w-md mx-auto w-full">
+            <p class="font-sansJp text-[15px] sm:text-base leading-[2.15] text-cream">
+              1996年に実の兄弟である、<br />
+              兄・堀込高樹と弟・堀込泰行の2人で結成。
+            </p>
+
+            <div class="border-y border-cream/30 py-7 space-y-4">
+              <p class="font-sansJp text-[15px] sm:text-base leading-[2] text-cream">
+                代表曲として、
+              </p>
+              <ul class="space-y-2 font-sansJp text-[14.5px] sm:text-[15px] leading-[1.95] text-cream">
+                <li
+                  data-note="FIG. 01 — ALBUM『3』(2000)"
+                  class="track-row px-2.5 py-1.5 rounded-sm flex items-baseline gap-2.5 cursor-default"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-sunYellow shrink-0 translate-y-[-2px]"></span>
+                  <span>・エイリアンズ（アルバム『3』収録）</span>
+                </li>
+                <li
+                  data-note="FIG. 01 — ALBUM『Fine』(2001)"
+                  class="track-row px-2.5 py-1.5 rounded-sm flex items-baseline gap-2.5 cursor-default"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-skyBlue shrink-0 translate-y-[-2px]"></span>
+                  <span>・Drifter（8thシングル / アルバム『Fine』収録）</span>
+                </li>
+                <li
+                  data-note="FIG. 01 — ALBUM『For Beautiful Human Life』(2003)"
+                  class="track-row px-2.5 py-1.5 rounded-sm flex items-baseline gap-2.5 cursor-default"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0 translate-y-[-2px]"></span>
+                  <span>・愛のCoda（アルバム『For Beautiful Human Life』収録）</span>
+                </li>
+              </ul>
+              <p class="font-sansJp text-[15px] sm:text-base leading-[2] text-cream">
+                 などが挙げられる。
+              </p>
+            </div>
+
+            <p class="font-sansJp text-[15px] sm:text-base leading-[2.15] text-cream">
+              2013年 春、<br />
+              弟の泰行がグループを脱退してソロアーティストとなり、<br />
+              兄の高樹が5人のメンバーを加えてバンドとして活動を継続。
+            </p>
+          </div>
+
+          <div class="mt-10 pt-3 border-t border-cream/25 flex items-center justify-between font-mono text-[11px] text-cream/90">
+            <a href="#history" class="inline-flex items-center gap-2 text-cream font-bold hover:text-sunYellow transition-colors">
+              <span>NEXT : 02 HISTORY</span>
+              <span>↓</span>
+            </a>
+            <span>P. 02</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 02 HISTORY：兄弟時代の軌跡（カンプの水色 #7BADE4 ベース） -->
+  <div id="history" class="timeline-wrapper relative pt-16 pb-28 border-t border-baseWhite/30">
+    <div class="max-w-6xl mx-auto px-5 sm:px-10">
+
+      <!-- History セクション見出し＆インデックス -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-baseWhite/35">
+        <div>
+          <span class="font-mono text-xs tracking-widest text-cream font-bold block mb-2">02 / HISTORY</span>
+          <h2 class="font-serifJp font-bold text-4xl sm:text-5xl text-baseWhite tracking-tight">
+            History <span class="font-serifJp text-lg sm:text-2xl font-bold text-baseWhite/90 ml-2">兄弟時代の軌跡</span>
+          </h2>
+        </div>
+
+        <!-- 年代ジャンプタブ -->
+        <div id="step-switcher" class="flex flex-wrap gap-2 font-mono text-xs">
+          <button type="button" data-step-index="0" class="step-pill px-3 py-1.5 border border-baseWhite/50 bg-baseWhite text-skyBlue font-bold transition-colors cursor-pointer">
+            1 / 1996–1998
+          </button>
+          <button type="button" data-step-index="1" class="step-pill px-3 py-1.5 border border-baseWhite/40 bg-baseWhite/15 text-baseWhite hover:bg-baseWhite hover:text-skyBlue transition-colors cursor-pointer">
+            2 / 1999–2003
+          </button>
+          <button type="button" data-step-index="2" class="step-pill px-3 py-1.5 border border-baseWhite/40 bg-baseWhite/15 text-baseWhite hover:bg-baseWhite hover:text-skyBlue transition-colors cursor-pointer">
+            3 / 2004–2012
+          </button>
+          <button type="button" data-step-index="3" class="step-pill px-3 py-1.5 border border-baseWhite/40 bg-baseWhite/15 text-baseWhite hover:bg-baseWhite hover:text-skyBlue transition-colors cursor-pointer">
+            4 / 2013
+          </button>
+        </div>
+      </div>
+
+      <!-- 上部固定のドラムロール年号カウンター -->
+      <div id="year-display" class="year-number sticky top-16 z-20 flex justify-center items-center text-[15vw] md:text-[8.5vw] text-baseWhite/90 select-none pt-6 pb-2">
+        <span class="digit-slot"><span class="digit">1</span></span>
+        <span class="digit-slot"><span class="digit">9</span></span>
+        <span class="digit-slot"><span class="digit">9</span></span>
+        <span class="digit-slot"><span class="digit">6</span></span>
+      </div>
+
+      <!-- 1: 1996-1998 -->
+      <section
+        class="year-section min-h-screen flex items-center px-2 sm:px-6 py-16 border-t border-baseWhite/25"
+        data-year="1996"
+        data-color="#7BADE4"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto w-full items-center">
+          <div class="media-stack relative w-full h-[320px] md:h-[440px] flex items-center justify-center order-1 md:order-2">
+            <img class="media-item photo-vintage absolute max-h-[75%] max-w-[75%] object-cover border border-baseWhite/50"
+                 src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80"
+                 alt="1996年 結成期のイメージ" />
+            <div class="media-item absolute bg-cream text-charcoal p-5 border border-baseWhite/60 max-w-[240px] text-xs font-mono">
+              <p class="font-bold text-terracotta mb-1">1997.05 / INDIES</p>
+              <p>『キリンジ』インディーズデビュー。兄弟2人による緻密な宅録とバンドサウンドの幕開け。</p>
+            </div>
+          </div>
+
+          <div class="order-2 md:order-1">
+            <div class="flex items-baseline gap-3 mb-3">
+              <span class="font-serifJp font-bold text-2xl text-baseWhite">1</span>
+              <span class="font-serifJp font-bold text-lg md:text-xl text-baseWhite">1996-1998 / 結成・デビュー</span>
+            </div>
+            <p class="border-l-2 border-baseWhite/65 pl-4 text-base md:text-lg leading-relaxed text-baseWhite/95 max-w-[44ch]">
+              兄弟2人でキリンジを結成。1年でインディーズからメジャーデビューを果たし、1998年には1stアルバム『ペイパードライヴァーズミュージック』をリリース。11月には初のツアーを行う。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2: 1999-2003 -->
+      <section
+        class="year-section min-h-screen flex items-center px-2 sm:px-6 py-16 border-t border-baseWhite/25"
+        data-year="1999"
+        data-color="#7BADE4"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto w-full items-center">
+          <div class="media-stack relative w-full h-[320px] md:h-[440px] flex items-center justify-center order-1 md:order-2">
+            <img class="media-item photo-vintage absolute max-h-[75%] max-w-[75%] object-cover border border-baseWhite/50"
+                 src="https://images.unsplash.com/photo-1461784121038-f088ca1e7714?auto=format&fit=crop&w=600&q=80"
+                 alt="初期〜中期のイメージ" />
+            <div class="media-item absolute bg-darkPurple text-cream p-5 border border-baseWhite/40 max-w-[240px] text-xs font-mono">
+              <p class="font-bold text-sunYellow mb-1">2000.11 / ALBUM "3"</p>
+              <p>「エイリアンズ」「グッデイ・グッバイ」収録。名盤の誕生と初の武道館公演へ。</p>
+            </div>
+          </div>
+
+          <div class="order-2 md:order-1">
+            <div class="flex items-baseline gap-3 mb-3">
+              <span class="font-serifJp font-bold text-2xl text-baseWhite">2</span>
+              <span class="font-serifJp font-bold text-lg md:text-xl text-baseWhite">1999-2003 / 初期〜中期</span>
+            </div>
+            <p class="border-l-2 border-baseWhite/65 pl-4 text-base md:text-lg leading-relaxed text-baseWhite/95 max-w-[44ch]">
+              『47'45"』『3』『Fine』『For Beautiful Human Life』など、初期〜中期の傑作群を次々と発表。2003年には初の日本武道館公演を成功におさめる。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3: 2004-2012 -->
+      <section
+        class="year-section min-h-screen flex items-center px-2 sm:px-6 py-16 border-t border-baseWhite/25"
+        data-year="2004"
+        data-color="#7BADE4"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto w-full items-center">
+          <div class="media-stack relative w-full h-[320px] md:h-[440px] flex items-center justify-center order-1 md:order-2">
+            <img class="media-item photo-vintage absolute max-h-[75%] max-w-[75%] object-cover border border-baseWhite/50"
+                 src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
+                 alt="音楽性の広がりのイメージ" />
+            <div class="media-item absolute bg-cream text-charcoal p-5 border border-baseWhite/60 max-w-[240px] text-xs font-mono">
+              <p class="font-bold text-darkPurple mb-1">10th ANNIVERSARY</p>
+              <p>それぞれのソロ活動と並行し、より深く多彩なアレンジへと進化した円熟期。</p>
+            </div>
+          </div>
+
+          <div class="order-2 md:order-1">
+            <div class="flex items-baseline gap-3 mb-3">
+              <span class="font-serifJp font-bold text-2xl text-baseWhite">3</span>
+              <span class="font-serifJp font-bold text-lg md:text-xl text-baseWhite">2004-2012 / 音楽性の広がり</span>
+            </div>
+            <p class="border-l-2 border-baseWhite/65 pl-4 text-base md:text-lg leading-relaxed text-baseWhite/95 max-w-[44ch]">
+              それぞれのソロ活動と並行し、音楽的アプローチがさらに多様化。デビュー10周年を経験しながら、後期の名盤『7 -seven-』や『BUOYANCY』を生み出す。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4: 2013 -->
+      <section
+        class="year-section min-h-screen flex items-center px-2 sm:px-6 py-16 border-t border-baseWhite/25"
+        data-year="2013"
+        data-color="#7BADE4"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto w-full items-center">
+          <div class="media-stack relative w-full h-[320px] md:h-[440px] flex items-center justify-center order-1 md:order-2">
+            <img class="media-item photo-vintage absolute max-h-[75%] max-w-[75%] object-cover border border-baseWhite/50"
+                 src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=600&q=80"
+                 alt="兄弟時代の終わりのイメージ" />
+            <div class="media-item absolute bg-charcoal text-cream p-5 border border-baseWhite/40 max-w-[245px] text-xs font-mono">
+              <p class="font-bold text-terracotta mb-1">2013.04.12 / NHK HALL</p>
+              <p>全国ツアー最終公演をもって弟・堀込泰行が脱退。17年間の兄弟時代が幕を下ろす。</p>
+            </div>
+          </div>
+
+          <div class="order-2 md:order-1">
+            <div class="flex items-baseline gap-3 mb-3">
+              <span class="font-serifJp font-bold text-2xl text-baseWhite">4</span>
+              <span class="font-serifJp font-bold text-lg md:text-xl text-baseWhite">2013 / 兄弟時代の終わり</span>
+            </div>
+            <p class="border-l-2 border-baseWhite/65 pl-4 text-base md:text-lg leading-relaxed text-baseWhite/95 max-w-[44ch]">
+              4月の全国ツアー最終公演をもって弟の泰行が脱退。7月には新メンバーを迎え、バンド「KIRINJI」として再始動することが発表された。
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- サウンド切り替えボタン＆効果音 -->
+  <button id="mute-toggle" aria-label="Toggle sound" class="mute-button" title="効果音のオン/オフ">🔇</button>
+  <audio id="tick-up" src="https://ia903106.us.archive.org/22/items/43-enginestall/55_step4.mp3" preload="auto"></audio>
+  <audio id="tick-down" src="https://ia903106.us.archive.org/22/items/43-enginestall/54_step3.mp3" preload="auto"></audio>
+
+  <script>
+    // 代表曲行にホバーした際、左ページの写真キャプションに収録アルバムをさりげなく表示
+    const trackRows = document.querySelectorAll('.track-row');
+    const figCaption = document.getElementById('figCaption');
+    const defaultCaption = 'FIG. 01 — 1996–2013';
+
+    trackRows.forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        if (figCaption && row.dataset.note) {
+          figCaption.textContent = row.dataset.note;
+        }
+      });
+      row.addEventListener('mouseleave', () => {
+        if (figCaption) {
+          figCaption.textContent = defaultCaption;
+        }
+      });
+    });
+
+    // History タイムライン制御
+    const timeline = document.getElementById('timeline');
+    const sections = Array.from(document.querySelectorAll('.year-section'));
+    const digits = document.querySelectorAll('#year-display .digit');
+    const muteToggle = document.getElementById('mute-toggle');
+    const tickUp = document.getElementById('tick-up');
+    const tickDown = document.getElementById('tick-down');
+    const stepPills = Array.from(document.querySelectorAll('.step-pill'));
+
+    let currentYear = '1996';
+    let isMuted = true;
+
+    muteToggle.addEventListener('click', () => {
+      isMuted = !isMuted;
+      muteToggle.textContent = isMuted ? '🔇' : '🔊';
+    });
+
+    function syncActivePill(sectionEl) {
+      const activeIdx = sections.indexOf(sectionEl);
+      stepPills.forEach((pill, idx) => {
+        const isActive = idx === activeIdx;
+        pill.classList.toggle('bg-baseWhite', isActive);
+        pill.classList.toggle('text-skyBlue', isActive);
+        pill.classList.toggle('font-bold', isActive);
+        pill.classList.toggle('bg-baseWhite/15', !isActive);
+        pill.classList.toggle('text-baseWhite', !isActive);
+      });
+    }
+
+    stepPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const idx = Number(pill.dataset.stepIndex);
+        const targetSection = sections[idx];
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          syncActivePill(targetSection);
+        }
+      });
+    });
+
+    function updateYearDisplay(newYear) {
+      if (newYear === currentYear) return;
+
+      const isScrollingDown = Number(newYear) > Number(currentYear);
+      const newDigits = String(newYear).padStart(4, '0').split('');
+
+      digits.forEach((digitEl, index) => {
+        if (digitEl.textContent !== newDigits[index]) {
+          digitEl.classList.add('is-changing');
+          setTimeout(() => {
+            digitEl.textContent = newDigits[index];
+            digitEl.classList.remove('is-changing');
+          }, 180);
+        }
+      });
+
+      if (!isMuted) {
+        const sound = isScrollingDown ? tickDown : tickUp;
+        if (sound) {
+          sound.currentTime = 0;
+          sound.play().catch(() => {});
+        }
+      }
+
+      currentYear = newYear;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          sections.forEach((s) => s.classList.remove('is-active'));
+          entry.target.classList.add('is-active');
+
+          const year = entry.target.dataset.year;
+          const color = entry.target.dataset.color;
+
+          updateYearDisplay(year);
+          syncActivePill(entry.target);
+
+          if (color && timeline) {
+            timeline.style.backgroundColor = color;
+          }
+        }
+      });
+    }, {
+      threshold: 0.45
+    });
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>
