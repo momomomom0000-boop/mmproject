@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIRINJI ZINE — 兄弟時代のキリンジの魅力 | M Magazine Prototype</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (欧文), Noto Serif JP (和文見出し), Noto Sans JP (和文本文・UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400;1,9..144,700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       確定デザイン変数（:root CSSカスタムプロパティ）
+       ===================================================================== */
+    :root {
+      --color-charcoal: #4E454A;
+      --color-red: #E35E44;        /* Primary */
+      --color-dark-purple: #533D7B;
+      --color-purple: #AD66A8;
+      --color-blue: #7BADE4;       /* Secondary */
+      --color-white: #FFFFFF;
+      --color-cream: #FFF8DC;
+      --color-yellow: #FFDC00;     /* Accent Dot */
+      --color-paper: #D3C5C5;
+      --font-en: 'Fraunces', serif;
+      --font-jp-serif: 'Noto Serif JP', serif;
+      --font-jp-sans: 'Noto Sans JP', sans-serif;
+
+      /* ヘッダー基準高さ */
+      --header-height: 96px;
+    }
+
+    body {
+      font-family: var(--font-jp-sans);
+      background-color: var(--color-white);
+      color: var(--color-charcoal);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-feature-settings: "palt";
+    }
+
+    /* =====================================================================
+       確定タイポグラフィ階層（PC基準実寸 + モバイルレスポンシブ最適化）
+       ===================================================================== */
+    /* H1 / FVメインタイトル: Fraunces (Bold) / Noto Serif JP (Bold) / 64px */
+    .typo-h1 {
+      font-family: var(--font-en), var(--font-jp-serif);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 4.5vw, 64px);
+      line-height: 1.25;
+      letter-spacing: 0.03em;
+    }
+
+    /* H2 / セクション大見出し: Fraunces (Bold) / Noto Serif JP (Bold) / 48px */
+    .typo-h2 {
+      font-family: var(--font-en), var(--font-jp-serif);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 3.6vw, 48px);
+      line-height: 1.3;
+      letter-spacing: 0.03em;
+    }
+
+    /* H3 / サブ見出し: Fraunces (Bold) / Noto Serif JP (Bold) / 40px */
+    .typo-h3 {
+      font-family: var(--font-en), var(--font-jp-serif);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 40px);
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+
+    /* リード文 / キャッチ: Fraunces (Regular) / Noto Sans JP (Regular) / 36px */
+    .typo-lead {
+      font-family: var(--font-en), var(--font-jp-sans);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 2.6vw, 36px);
+      line-height: 1.5;
+    }
+
+    /* 中見出し / カードタイトル: Fraunces (Regular) / Noto Sans JP (Regular) / 32px */
+    .typo-card-title {
+      font-family: var(--font-en), var(--font-jp-sans);
+      font-weight: 400;
+      font-size: clamp(1.25rem, 2.3vw, 32px);
+      line-height: 1.45;
+    }
+
+    /* 本文 / UIテキスト: Fraunces (Regular) / Noto Sans JP (Regular) / 24px */
+    .typo-body {
+      font-family: var(--font-en), var(--font-jp-sans);
+      font-weight: 400;
+      font-size: clamp(1.05rem, 1.75vw, 24px);
+      line-height: 1.85;
+    }
+
+    /* ナビゲーションUI（PC時は仕様準拠の Fraunces Regular 24px） */
+    .typo-nav {
+      font-family: var(--font-en);
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--color-charcoal);
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .typo-nav:hover {
+      color: var(--color-red);
+    }
+    .typo-nav::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--color-red);
+      transition: width 0.25s ease;
+    }
+    .typo-nav:hover::after {
+      width: 100%;
+    }
+
+    /* =====================================================================
+       WMモノグラムロゴ 3層ステッカー表現（#E35E44 → #FFFFFF → #4E454A）
+       ===================================================================== */
+    .logo-mode-sticker {
+      filter: drop-shadow(0 10px 22px rgba(78, 69, 74, 0.22));
+    }
+    .logo-mode-sticker .wm-stroke-charcoal,
+    .logo-mode-sticker .wm-stroke-white {
+      opacity: 1;
+    }
+
+    .logo-mode-transparent {
+      filter: drop-shadow(0 4px 10px rgba(78, 69, 74, 0.14));
+    }
+    .logo-mode-transparent .wm-stroke-charcoal,
+    .logo-mode-transparent .wm-stroke-white {
+      opacity: 0;
+    }
+
+    .logo-mode-card {
+      background-color: var(--color-white);
+      border: 2px solid var(--color-charcoal);
+      border-radius: 24px;
+      box-shadow: 6px 6px 0px var(--color-charcoal);
+      padding: 16px;
+    }
+    .logo-mode-card .wm-stroke-charcoal,
+    .logo-mode-card .wm-stroke-white {
+      opacity: 0;
+    }
+
+    .wm-stroke-charcoal,
+    .wm-stroke-white {
+      transition: opacity 0.25s ease;
+    }
+
+    /* =====================================================================
+       ヘッダー＆スクロール追従アニメーション
+       ===================================================================== */
+    #site-header {
+      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+    #logo-wrapper {
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #logo-wrapper:hover {
+      transform: scale(1.03);
+    }
+
+    /* スクロール後のコンパクトヘッダー状態（64px） */
+    #site-header.is-scrolled {
+      height: 64px !important;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(78, 69, 74, 0.14);
+      box-shadow: 0 6px 24px rgba(78, 69, 74, 0.06);
+    }
+    #site-header.is-scrolled .typo-nav {
+      font-size: 20px;
+    }
+
+    @keyframes logoPopIn {
+      0% { opacity: 0; transform: translateY(-6px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-logo-pop {
+      animation: logoPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* =====================================================================
+       00 ANNOUNCE レコード帯無限マーキーアニメーション
+       ===================================================================== */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 36s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* =====================================================================
+       ZINE特有の紙質感・装飾ユーティリティ
+       ===================================================================== */
+    .zine-card-shadow {
+      box-shadow: 8px 8px 0px var(--color-charcoal);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .zine-card-shadow:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 11px 11px 0px var(--color-charcoal);
+    }
+
+    /* SPプレビューフレームのトランジション */
+    #preview-viewport {
+      transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1), margin 0.45s ease, box-shadow 0.45s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       共通 WM モノグラムパス定義
+       （最前面：#E35E44 Primary → 中間：#FFFFFF 太白ふち → 最背面：#4E454A 細黒ふち）
+       ===================================================================== -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <g id="wm-monogram-shape">
+        <!-- W 文字本体 -->
+        <path d="M 148 56
+                 C 155 75, 152 110, 141 150
+                 L 111 248
+                 L 206 113
+                 L 220 113
+                 L 226 244
+                 L 264 150
+                 C 271 132, 267 125, 250 125
+                 L 246 125
+                 L 251 110
+                 L 322 110
+                 L 317 125
+                 C 299 126, 290 135, 281 157
+                 L 228 282
+                 L 193 282
+                 L 188 168
+                 L 106 282
+                 L 66 282
+                 L 71 268
+                 C 84 267, 92 260, 99 240
+                 L 132 135
+                 C 138 112, 139 84, 132 64
+                 Z" />
+        <!-- W 左上シングルループ装飾 -->
+        <path d="M 144 52
+                 C 118 22, 62 12, 28 32
+                 C 6 45, 2 76, 24 89
+                 C 49 103, 95 88, 142 59
+                 C 175 39, 215 36, 232 50
+                 C 242 58, 238 71, 226 70
+                 L 225 76
+                 C 240 87, 265 81, 271 63
+                 C 278 41, 252 21, 212 22
+                 C 182 23, 156 36, 133 50
+                 C 90 76, 52 86, 36 76
+                 C 24 69, 26 51, 41 42
+                 C 67 27, 111 35, 134 62
+                 Z" />
+        <!-- M 文字本体 -->
+        <path d="M 244 218
+                 L 304 218
+                 L 311 334
+                 L 388 218
+                 L 447 218
+                 L 442 233
+                 C 427 234, 420 241, 414 261
+                 L 378 377
+                 C 371 402, 370 426, 376 444
+                 L 360 452
+                 C 352 432, 355 399, 366 361
+                 L 396 259
+                 L 307 390
+                 L 291 390
+                 L 285 259
+                 L 251 354
+                 C 244 373, 248 379, 265 380
+                 L 269 380
+                 L 264 395
+                 L 193 395
+                 L 198 380
+                 C 215 379, 223 371, 232 348
+                 L 266 254
+                 C 271 239, 266 233, 249 233
+                 L 239 233
+                 Z" />
+        <!-- M 右下シングルループ装飾 -->
+        <path d="M 364 452
+                 C 390 482, 444 492, 478 472
+                 C 500 459, 504 428, 482 415
+                 C 457 401, 411 416, 364 445
+                 C 331 465, 291 468, 274 454
+                 C 264 446, 268 433, 280 434
+                 L 281 428
+                 C 266 417, 241 423, 235 441
+                 C 228 463, 254 483, 294 482
+                 C 324 481, 350 468, 373 454
+                 C 416 428, 454 418, 470 428
+                 C 482 435, 480 453, 465 462
+                 C 439 477, 395 469, 372 442
+                 Z" />
+      </g>
+
+      <!-- キリンジZINE アクセントスターアイコン（#E35E44） -->
+      <symbol id="zine-star-icon" viewBox="0 0 32 32">
+        <path d="M16 1 L19.8 11.2 L30.5 11.8 L22.2 18.6 L25 29.2 L16 23.2 L7 29.2 L9.8 18.6 L1.5 11.8 L12.2 11.2 Z" fill="var(--color-red)" stroke="var(--color-charcoal)" stroke-width="1.5" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =====================================================================
+       メインプレビューコンテナ（PC / SP 切替対応）
+       ===================================================================== -->
+  <div id="preview-viewport" class="w-full max-w-full mx-auto bg-white min-h-screen relative">
+
+    <!-- *******************************************************************
+         EDITORIAL OVERLAP HEADER（WMモノグラム + 確定5項目ナビ）
+         ******************************************************************* -->
+    <header id="site-header" class="sticky top-0 w-full bg-white border-b border-transparent z-40" style="height: var(--header-height);">
+      <div class="max-w-[1440px] mx-auto h-full px-4 sm:px-8 lg:px-12 flex items-center justify-between relative">
+        
+        <!-- オーバーラップする「WM」モノグラムロゴ（初期：FVへはみ出し → スクロール後：ヘッダー左端へ縮小収納） -->
+        <a href="#top" id="logo-wrapper" aria-label="M Magazine ホームへ戻る"
+           class="absolute top-2 sm:top-3 left-5 sm:left-10 lg:left-12 z-50 block focus:outline-none select-none"
+           style="width: 230px; height: 230px;">
+          <div id="logo-visual-container" class="w-full h-full logo-mode-sticker transition-all duration-300 flex items-center justify-center">
+            <svg class="w-full h-full block overflow-visible" viewBox="-20 -20 540 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 最背面：細いチャコール黒ふち（--color-charcoal: #4E454A） -->
+              <use href="#wm-monogram-shape" class="wm-stroke-charcoal"
+                   fill="none" stroke="#4E454A" stroke-width="30" stroke-linejoin="round" stroke-linecap="round" />
+              <!-- 中間層：太い白ふち（--color-white: #FFFFFF） -->
+              <use href="#wm-monogram-shape" class="wm-stroke-white"
+                   fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round" />
+              <!-- 最前面：Primary レッド文字本体（--color-red: #E35E44） -->
+              <use href="#wm-monogram-shape" fill="#E35E44" />
+            </svg>
+          </div>
+        </a>
+
+        <!-- PC用 確定ナビゲーション（Fraunces Regular 24px / 5項目） -->
+        <nav id="desktop-nav" aria-label="メインナビゲーション" class="hidden lg:flex items-center space-x-8 xl:space-x-10 ml-auto">
+          <a href="#about" class="typo-nav">About KIRINJI</a>
+          <a href="#history" class="typo-nav">History</a>
+          <a href="#music" class="typo-nav">Music</a>
+          <a href="#visual" class="typo-nav">Visual</a>
+          <a href="#beyond" class="typo-nav">And Beyond</a>
+        </nav>
+
+        <!-- SP / タブレット用 ハンバーガーボタン -->
+        <button id="sp-menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false"
+                class="lg:hidden ml-auto p-3 rounded-xl text-[#4E454A] hover:bg-[#FFF8DC] focus:outline-none transition">
+          <svg id="icon-hamburger" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" />
+          </svg>
+          <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- SP用 ドロワーメニュー -->
+      <div id="sp-drawer" class="hidden lg:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b-2 border-[#4E454A] shadow-2xl z-40">
+        <div class="px-8 pt-24 pb-10 flex flex-col space-y-5">
+          <a href="#about" class="sp-nav-item typo-nav inline-block w-fit">About KIRINJI</a>
+          <a href="#history" class="sp-nav-item typo-nav inline-block w-fit">History</a>
+          <a href="#music" class="sp-nav-item typo-nav inline-block w-fit">Music</a>
+          <a href="#visual" class="sp-nav-item typo-nav inline-block w-fit">Visual</a>
+          <a href="#beyond" class="sp-nav-item typo-nav inline-block w-fit">And Beyond</a>
+          <div class="pt-4 border-t border-[#D3C5C5] text-sm text-[#4E454A]">
+            M Magazine — 兄弟時代のキリンジの魅力
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         FIRST VIEW（キリンジ『3』の黄昏・ネオン都市イメージ × エディトリアルFV）
+         ===================================================================== -->
+    <section id="top" class="relative max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-10">
+      <div id="hero-visual"
+           class="relative min-h-[72vh] sm:min-h-[78vh] rounded-3xl overflow-hidden border-2 border-[#4E454A] flex flex-col justify-end p-6 sm:p-12 lg:p-16 text-white transition-all duration-500"
+           style="background: linear-gradient(135deg, #533D7B 0%, #AD66A8 54%, #E35E44 100%);">
+
+        <!-- 都市の黄昏風景イメージ（背景オーバーレイ） -->
+        <img id="hero-bg-image"
+             src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1800&q=80"
+             onerror="this.onerror=null; this.src='https://placehold.co/1600x900/533D7B/FFF8DC?text=KIRINJI+ZINE+SPECIAL';"
+             alt="黄昏の東京・都市風景"
+             class="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-65 transition-all duration-700" />
+
+        <!-- キリンジ名盤『3』オマージュのジオメトリック・レコードグラフィック装飾 -->
+        <div class="hidden md:flex absolute top-8 right-10 items-center gap-4 pointer-events-none select-none opacity-90">
+          <div class="w-40 h-40 rounded-full border-2 border-[#FFF8DC]/50 flex items-center justify-center relative animate-[spin_28s_linear_infinite]">
+            <div class="w-28 h-28 rounded-full border border-dashed border-[#FFDC00]/70 flex items-center justify-center">
+              <div class="w-10 h-10 rounded-full bg-[#E35E44] border-2 border-[#FFF8DC]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FV メインコピー（H1 64px / リード 36px） -->
+        <div class="relative z-10 max-w-4xl pt-36 sm:pt-44 space-y-5">
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#FFF8DC] text-[#4E454A] border border-[#4E454A] text-sm sm:text-base font-medium">
+            <span class="w-3 h-3 rounded-full bg-[#FFDC00] border border-[#4E454A]"></span>
+            <span style="font-family: var(--font-en);">M Magazine Special ZINE / 1996 — 2013</span>
+          </div>
+
+          <h1 class="typo-h1 text-white drop-shadow-[0_4px_16px_rgba(78,69,74,0.45)]">
+            兄弟時代のキリンジの魅力
+          </h1>
+
+          <p class="typo-lead text-[#FFF8DC] max-w-3xl">
+            極上のポップスとシニカルな詩情が交差する、17年間の音楽紀行。
+          </p>
+
+          <div class="pt-4 flex flex-wrap items-center gap-4">
+            <a href="#about" class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#E35E44] text-white border-2 border-[#4E454A] font-medium text-base sm:text-lg hover:bg-[#FFDC00] hover:text-[#4E454A] transition-colors shadow-[4px_4px_0px_#4E454A]">
+              <span>記事を読む</span>
+              <span>&darr;</span>
+            </a>
+            <span class="text-sm sm:text-base text-white/85" style="font-family: var(--font-en);">
+              Scroll to shrink WM Monogram Header
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         00. ANNOUNCE（レコード帯マーキー / 免責・企画説明）
+         ===================================================================== -->
+    <div id="announce" aria-label="企画アナウンス帯"
+         class="w-full bg-[#FFF8DC] border-y-2 border-[#4E454A] py-3.5 overflow-hidden select-none">
+      <div class="animate-marquee flex items-center whitespace-nowrap">
+        <!-- ループ1 -->
+        <div class="flex items-center gap-6 px-6 text-base sm:text-lg text-[#4E454A]">
+          <span class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#E35E44] text-white text-sm font-bold" style="font-family: var(--font-en);">
+            Special Feature
+          </span>
+          <span class="font-bold">兄弟時代のキリンジの魅力</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FFDC00] border border-[#4E454A]"></span>
+          <span>本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。ビジュアルにはフリー素材を使用しています。なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#AD66A8] border border-[#4E454A]"></span>
+        </div>
+        <!-- ループ2（シームレス接続用） -->
+        <div class="flex items-center gap-6 px-6 text-base sm:text-lg text-[#4E454A]" aria-hidden="true">
+          <span class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-[#E35E44] text-white text-sm font-bold" style="font-family: var(--font-en);">
+            Special Feature
+          </span>
+          <span class="font-bold">兄弟時代のキリンジの魅力</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#FFDC00] border border-[#4E454A]"></span>
+          <span>本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。ビジュアルにはフリー素材を使用しています。なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#AD66A8] border border-[#4E454A]"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         01. ABOUT（About KIRINJI / 兄弟時代のキリンジ）
+         ===================================================================== -->
+    <section id="about" class="scroll-mt-24 py-20 sm:py-28 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto">
+      <div class="bg-[#FFF8DC] border-2 border-[#4E454A] rounded-3xl p-7 sm:p-12 lg:p-16 zine-card-shadow">
+        
+        <!-- セクションヘッダー -->
+        <div class="flex flex-wrap items-center gap-4 mb-6">
+          <span class="px-4 py-1 rounded-full bg-[#533D7B] text-white text-sm sm:text-base font-bold" style="font-family: var(--font-en);">
+            01 / ABOUT
+          </span>
+          <span class="w-3.5 h-3.5 rounded-full bg-[#FFDC00] border border-[#4E454A]"></span>
+        </div>
+
+        <h2 class="typo-h2 text-[#4E454A] mb-3">
+          About KIRINJI <span class="block sm:inline text-[#E35E44] sm:ml-3">— 兄弟時代のキリンジ</span>
+        </h2>
+
+        <p class="typo-lead text-[#533D7B] mb-10 pb-8 border-b-2 border-dashed border-[#D3C5C5]">
+          1996年結成、兄・堀込高樹と弟・堀込泰行による唯一無二の兄弟ポップ・デュオ。
+        </p>
+
+        <!-- 解説本文（24px基準） -->
+        <div class="space-y-8 typo-body text-[#4E454A]">
+          <p>
+            1996年、兄・堀込高樹（Gt/Vo）と弟・堀込泰行（Vo/Gt）によって結成された「キリンジ」。AOR、ソウル、ジャズ、フォーク、ソフトロックなど古今東西の音楽エッセンスを精緻なコードワークへと昇華させながら、日常の機微や都市の哀愁をシニカルかつ文学的に描く作風で、音楽ファンから熱狂的な支持を集めました。
+          </p>
+
+          <!-- 代表曲3選ハイライトボックス -->
+          <div class="bg-white border-2 border-[#4E454A] rounded-2xl p-6 sm:p-8 my-8">
+            <div class="flex items-center gap-3 mb-5">
+              <svg class="w-7 h-7 shrink-0"><use href="#zine-star-icon"/></svg>
+              <h3 class="typo-card-title font-bold text-[#4E454A]">兄弟時代を象徴する代表曲 3選</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="p-5 rounded-xl bg-[#FFF8DC]/70 border border-[#4E454A]">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-[#E35E44] text-white" style="font-family: var(--font-en);">2000 / 3rd Album『3』</span>
+                <p class="typo-card-title font-bold text-[#4E454A] mt-2">『エイリアンズ』</p>
+                <p class="text-base sm:text-lg text-[#4E454A]/85 mt-1">時代を超えて愛され続ける、郊外の夜空に浮かぶ永遠のスタンダード。</p>
+              </div>
+              <div class="p-5 rounded-xl bg-[#FFF8DC]/70 border border-[#4E454A]">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-[#533D7B] text-white" style="font-family: var(--font-en);">2001 / 4th Album『Fine』</span>
+                <p class="typo-card-title font-bold text-[#4E454A] mt-2">『Drifter』</p>
+                <p class="text-base sm:text-lg text-[#4E454A]/85 mt-1">揺れ動く心と希望を静謐なバンドアンサンブルで描き切った名バラード。</p>
+              </div>
+              <div class="p-5 rounded-xl bg-[#FFF8DC]/70 border border-[#4E454A]">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-[#AD66A8] text-white" style="font-family: var(--font-en);">2004 / 6th Single</span>
+                <p class="typo-card-title font-bold text-[#4E454A] mt-2">『愛のCoda』</p>
+                <p class="text-base sm:text-lg text-[#4E454A]/85 mt-1">劇的なストリングスと切実なファルセットが胸を締めつける終幕のドラマ。</p>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            2013年春、弟・堀込泰行の脱退をもって約17年に及ぶ「兄弟時代」は幕を閉じます。その後、キリンジは表記をアルファベットの「KIRINJI」へと改め、バンド編成を経て現在は堀込高樹のソロプロジェクトとして進化を続けています。本ZINEでは、今なお色褪せない「兄弟時代（1996〜2013）」の軌跡と魅力を紐解きます。
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         02. HISTORY（History / 兄弟時代の軌跡）
+         ===================================================================== -->
+    <section id="history" class="scroll-mt-24 py-20 sm:py-28 bg-[#7BADE4] border-y-2 border-[#4E454A]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        
+        <div class="flex flex-wrap items-center gap-4 mb-4">
+          <span class="px-4 py-1 rounded-full bg-white text-[#4E454A] border border-[#4E454A] text-sm sm:text-base font-bold" style="font-family: var(--font-en);">
+            02 / HISTORY
+          </span>
+          <span class="w-3.5 h-3.5 rounded-full bg-[#FFDC00] border border-[#4E454A]"></span>
+        </div>
+
+        <h2 class="typo-h2 text-white drop-shadow-[2px_2px_0px_#4E454A] mb-4">
+          History — 兄弟時代の軌跡
+        </h2>
+        <p class="typo-lead text-white/95 mb-14">
+          1996年の結成から2013年の終幕まで、4つの時代で辿る17年間のクロニクル。
+        </p>
+
+        <!-- 4段階タイムライン -->
+        <div class="relative pl-6 sm:pl-12 border-l-4 border-white space-y-10">
+
+          <!-- Step 1 -->
+          <article class="relative bg-white border-2 border-[#4E454A] rounded-3xl p-6 sm:p-10 zine-card-shadow">
+            <span class="absolute -left-[37px] sm:-left-[61px] top-8 w-6 h-6 rounded-full bg-[#FFDC00] border-2 border-[#4E454A]"></span>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="px-3.5 py-1 rounded-full bg-[#E35E44] text-white font-bold text-base sm:text-lg" style="font-family: var(--font-en);">
+                01. 1996 — 1998
+              </span>
+              <span class="text-sm sm:text-base font-bold text-[#533D7B]">結成・デビュー期</span>
+            </div>
+            <h3 class="typo-h3 text-[#4E454A] mb-4">
+              インディーズでの胎動と衝撃のメジャーデビュー
+            </h3>
+            <p class="typo-body text-[#4E454A]">
+              1996年に兄弟デュオとして結成。インディーズ盤『キリンジ』『冬のオルカ』で耳の早いリスナーとミュージシャンを唸らせ、1998年シングル『双子座グラフィティ』でメジャーデビュー。1stアルバム『ペイパードライヴァーズミュージック』で瑞々しくもひねりの効いたポップスを確立しました。
+            </p>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="relative bg-white border-2 border-[#4E454A] rounded-3xl p-6 sm:p-10 zine-card-shadow">
+            <span class="absolute -left-[37px] sm:-left-[61px] top-8 w-6 h-6 rounded-full bg-[#FFDC00] border-2 border-[#4E454A]"></span>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="px-3.5 py-1 rounded-full bg-[#533D7B] text-white font-bold text-base sm:text-lg" style="font-family: var(--font-en);">
+                02. 1999 — 2003
+              </span>
+              <span class="text-sm sm:text-base font-bold text-[#533D7B]">初期〜中期・黄金期の到来</span>
+            </div>
+            <h3 class="typo-h3 text-[#4E454A] mb-4">
+              名盤『3』『Fine』の誕生と、初の日本武道館公演
+            </h3>
+            <p class="typo-body text-[#4E454A]">
+              冨田恵一プロデュースのもと、『47'45"』、そして『エイリアンズ』を収録した3rdアルバム『3』（2000年）、4th『Fine』（2001年）をリリース。2003年には初の日本武道館公演を成功させ、緻密なスタジオワークと芳醇なライブバンドとしての評価を不動のものにしました。
+            </p>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="relative bg-white border-2 border-[#4E454A] rounded-3xl p-6 sm:p-10 zine-card-shadow">
+            <span class="absolute -left-[37px] sm:-left-[61px] top-8 w-6 h-6 rounded-full bg-[#FFDC00] border-2 border-[#4E454A]"></span>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="px-3.5 py-1 rounded-full bg-[#AD66A8] text-white font-bold text-base sm:text-lg" style="font-family: var(--font-en);">
+                03. 2004 — 2012
+              </span>
+              <span class="text-sm sm:text-base font-bold text-[#533D7B]">音楽性の広がり・後期名盤期</span>
+            </div>
+            <h3 class="typo-h3 text-[#4E454A] mb-4">
+              セルフプロデュースへの移行と『7 -seven-』『BUOYANCY』
+            </h3>
+            <p class="typo-body text-[#4E454A]">
+              セルフプロデュース期へと突入し、高樹・泰行それぞれのソングライティングの個性がより鮮明に開花。『DODECAGON』や、円熟の極みを見せた後期の名盤『7 -seven-』（2008年）、『BUOYANCY』（2010年）、『SUPER VIEW』（2012年）など、実験性と王道ポップスが高次元で融合した傑作を連発しました。
+            </p>
+          </article>
+
+          <!-- Step 4 -->
+          <article class="relative bg-[#FFF8DC] border-2 border-[#4E454A] rounded-3xl p-6 sm:p-10 zine-card-shadow">
+            <span class="absolute -left-[37px] sm:-left-[61px] top-8 w-6 h-6 rounded-full bg-[#E35E44] border-2 border-[#4E454A]"></span>
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="px-3.5 py-1 rounded-full bg-[#4E454A] text-white font-bold text-base sm:text-lg" style="font-family: var(--font-en);">
+                04. 2013 Spring
+              </span>
+              <span class="text-sm sm:text-base font-bold text-[#E35E44]">兄弟時代の終わり</span>
+            </div>
+            <h3 class="typo-h3 text-[#4E454A] mb-4">
+              10thアルバム『Ten』とNHKホールでのラストステージ
+            </h3>
+            <p class="typo-body text-[#4E454A]">
+              兄弟体制ラストとなる10枚目のオリジナルアルバム『Ten』を発表し、2013年4月12日・NHKホールでの全国ツアー最終公演をもって堀込泰行が脱退。観客の鳴り止まない拍手の中で、17年間にわたる「兄弟時代のキリンジ」は美しい完結を迎えました。
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         03. MUSIC（Music / キリンジの音楽性・選曲・表現者たち）
+         ===================================================================== -->
+    <section id="music" class="scroll-mt-24 py-20 sm:py-28 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto space-y-20">
+      
+      <!-- セクションタイトル -->
+      <div>
+        <div class="flex flex-wrap items-center gap-4 mb-4">
+          <span class="px-4 py-1 rounded-full bg-[#E35E44] text-white text-sm sm:text-base font-bold" style="font-family: var(--font-en);">
+            03 / MUSIC
+          </span>
+          <span class="w-3.5 h-3.5 rounded-full bg-[#FFDC00] border border-[#4E454A]"></span>
+        </div>
+        <h2 class="typo-h2 text-[#4E454A] mb-3">
+          Music — キリンジの音楽性
+        </h2>
+        <p class="typo-lead text-[#4E454A]/80">
+          職人的なサウンド構築と、毒気と優しさが同居する言葉の魔法。
+        </p>
+      </div>
+
+      <!-- ① 音楽性分析 2軸 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- 軸1 -->
+        <div class="bg-[#FFF8DC] border-2 border-[#4E454A] rounded-3xl p-7 sm:p-10 zine-card-shadow">
+          <div class="flex items-center gap-3 mb-4">
+            <svg class="w-8 h-8 shrink-0"><use href="#zine-star-icon"/></svg>
+            <span class="text-sm sm:text-base font-bold uppercase tracking-wider text-[#E35E44]" style="font-family: var(--font-en);">Axis 01 / Sound & Harmony</span>
+          </div>
+          <h3 class="typo-h3 text-[#4E454A] mb-4">
+            コードワークの美しさと圧倒的な音楽性
+          </h3>
+          <p class="typo-body text-[#4E454A]">
+            テンションコードを巧みに織り交ぜた転調の妙、ホーンやストリングスの緻密なアレンジ、そして兄弟ならではの絶妙な声質のコントラスト。兄・高樹の理知的で艶やかなバリトンと、弟・泰行の伸びやかで切ないハイトーンが交差することで、一度聴いたら忘れられない立体的なハーモニーが生まれます。
+          </p>
+        </div>
+
+        <!-- 軸2 -->
+        <div class="bg-[#FFF8DC] border-2 border-[#4E454A] rounded-3xl p-7 sm:p-10 zine-card-shadow">
+          <div class="flex items-center gap-3 mb-4">
+            <svg class="w-8 h-8 shrink-0"><use href="#zine-star-icon"/></svg>
+            <span class="text-sm sm:text-base font-bold uppercase tracking-wider text-[#533D7B]" style="font-family: var(--font-en);">Axis 02 / Poetics & Lyrics</span>
+          </div>
+          <h3 class="typo-h3 text-[#4E454A] mb-4">
+            文学的で独特な世界観の歌詞
+          </h3>
+          <p class="typo-body text-[#4E454A]">
+            『エイリアンズ』に代表される叙情的な風景描写から、『千年紀末に降る雪は』『スウィートソウル』のようなブラックユーモアや風刺の効いた寓話まで。美しいメロディに乗せて歌われる少し屈折した大人の視点や、日常の細部をすくい取る語彙の豊かさが、短編小説を読むような余韻を残します。
+          </p>
+        </div>
+      </div>
+
+      <!-- ②「こんなときにはこの曲！」シーン別選曲タグ -->
+      <div class="bg-[#D3C5C5]/35 border-2 border-[#4E454A] rounded-3xl p-7 sm:p-12">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-4 h-4 rounded-full bg-[#FFDC00] border border-[#4E454A]"></span>
+          <span class="text-sm sm:text-base font-bold text-[#533D7B]" style="font-family: var(--font-en);">Scene Selection</span>
+        </div>
+        <h3 class="typo-h3 text-[#4E454A] mb-8">
+          こんなときにはこの曲！
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-white border-2 border-[#4E454A] rounded-2xl p-6 flex flex-col justify-between">
+            <span class="inline-block w-fit px-3 py-1 rounded-full bg-[#533D7B] text-white text-sm font-medium mb-3">
+              # 深夜の帰り道・ひとり歩きたい夜に
+            </span>
+            <p class="typo-card-title font-bold text-[#4E454A]">『エイリアンズ』</p>
+            <p class="text-base sm:text-lg text-[#4E454A]/80 mt-2">街灯と遠くのバイパスの光が滲む、静かな夜のサウンドトラック。</p>
+          </div>
+
+          <div class="bg-white border-2 border-[#4E454A] rounded-2xl p-6 flex flex-col justify-between">
+            <span class="inline-block w-fit px-3 py-1 rounded-full bg-[#E35E44] text-white text-sm font-medium mb-3">
+              # 休日の朝・窓を開けて深呼吸したいとき
+            </span>
+            <p class="typo-card-title font-bold text-[#4E454A]">『グッデイ・グッバイ』</p>
+            <p class="text-base sm:text-lg text-[#4E454A]/80 mt-2">軽やかなブラスと疾走感が、少し憂鬱な朝を鮮やかに塗り替える。</p>
+          </div>
+
+          <div class="bg-white border-2 border-[#4E454A] rounded-2xl p-6 flex flex-col justify-between">
+            <span class="inline-block w-fit px-3 py-1 rounded-full bg-[#AD66A8] text-white text-sm font-medium mb-3">
+              # センチメンタルな夕暮れ・心を整えたいとき
+            </span>
+            <p class="typo-card-title font-bold text-[#4E454A]">『Drifter』</p>
+            <p class="text-base sm:text-lg text-[#4E454A]/80 mt-2">「ささやかながら僕らは祈る」という一節がそっと背中を支えてくれる名曲。</p>
+          </div>
+
+          <div class="bg-white border-2 border-[#4E454A] rounded-2xl p-6 flex flex-col justify-between">
+            <span class="inline-block w-fit px-3 py-1 rounded-full bg-[#7BADE4] text-[#4E454A] border border-[#4E454A] text-sm font-bold mb-3">
+              # 雨の日の午後・コーヒーを淹れながら
+            </span>
+            <p class="typo-card-title font-bold text-[#4E454A]">『雨は毛布のように』</p>
+            <p class="text-base sm:text-lg text-[#4E454A]/80 mt-2">冷たい雨音さえも温かい毛布に変えてしまう、極上のメロウ・グルーヴ。</p>
+          </div>
+
+          <div class="bg-white border-2 border-[#4E454A] rounded-2xl p-6 flex flex-col justify-between">
+            <span class="inline-block w-fit px-3 py-1 rounded-full bg-[#FFDC00] text-[#4E454A] border border-[#4E454A] text-sm font-bold mb-3">
+              # 夜の高速道路・都会の夜景ドライブに
+            </span>
+            <p class="typo-card-title font-bold text-[#4E454A]">『車と女』</p>
+            <p class="text-base sm:text-lg text-[#4E454A]/80 mt-2">スリリングなブラスと大人の色気が交錯する、都会派ファンクの傑作。</p>
+          </div>
+
+          <div class="bg-white border-2 border-[#4E454A] rounded-2xl p-6 flex flex-col justify-between">
+            <span class="inline-block w-fit px-3 py-1 rounded-full bg-[#4E454A] text-white text-sm font-medium mb-3">
+              # 恋の終わりや季節の変わり目に
+            </span>
+            <p class="typo-card-title font-bold text-[#4E454A]">『愛のCoda』</p>
+            <p class="text-base sm:text-lg text-[#4E454A]/80 mt-2">言葉にならない感情を壮大なオーケストレーションが浄化する一曲。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ③「キリンジに魅了された表現者たち」3カラムカード -->
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <svg class="w-8 h-8 shrink-0"><use href="#zine-star-icon"/></svg>
+          <span class="text-sm sm:text-base font-bold text-[#E35E44]" style="font-family: var(--font-en);">Creators & Admirers</span>
+        </div>
+        <h3 class="typo-h3 text-[#4E454A] mb-8">
+          キリンジに魅了された表現者たち
+        </h3>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Card.01 -->
+          <article class="bg-white border-2 border-[#4E454A] rounded-3xl p-7 sm:p-8 zine-card-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-[#FFDC00] text-[#4E454A] border border-[#4E454A] font-bold text-sm" style="font-family: var(--font-en);">
+                  Card.01
+                </span>
+                <span class="text-sm font-bold text-[#AD66A8]">Musician</span>
+              </div>
+              <h4 class="typo-card-title font-bold text-[#4E454A] mb-2">
+                『雨は毛布のように』<br>
+                <span class="text-[#E35E44]">× aiko</span>
+              </h4>
+              <p class="typo-body text-[#4E454A] mt-4">
+                自身のラジオ番組やライブでのカバーを通じ、キリンジへの深い敬愛を公言してきたaiko。『雨は毛布のように』の切なさと温もりが溶け合うメロディラインや、恋心の揺らぎを繊細に描く歌詞の世界観に強く共鳴しています。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#D3C5C5] text-sm font-medium text-[#533D7B]" style="font-family: var(--font-en);">
+              Album: Fine (2001)
+            </div>
+          </article>
+
+          <!-- Card.02 -->
+          <article class="bg-white border-2 border-[#4E454A] rounded-3xl p-7 sm:p-8 zine-card-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-[#FFDC00] text-[#4E454A] border border-[#4E454A] font-bold text-sm" style="font-family: var(--font-en);">
+                  Card.02
+                </span>
+                <span class="text-sm font-bold text-[#AD66A8]">Columnist / Lyricist</span>
+              </div>
+              <h4 class="typo-card-title font-bold text-[#4E454A] mb-2">
+                『Drifter』<br>
+                <span class="text-[#E35E44]">× ジェーン・スー</span>
+              </h4>
+              <p class="typo-body text-[#4E454A] mt-4">
+                コラムニスト・作詞家のジェーン・スーが人生の大切な局面で支えられてきた一曲として挙げる『Drifter』。迷いながらも前へ進もうとする大人たちの孤独と祈りを肯定する歌詞は、多くの表現者の心に深く刻まれています。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#D3C5C5] text-sm font-medium text-[#533D7B]" style="font-family: var(--font-en);">
+              Album: Fine (2001)
+            </div>
+          </article>
+
+          <!-- Card.03 -->
+          <article class="bg-white border-2 border-[#4E454A] rounded-3xl p-7 sm:p-8 zine-card-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3.5 py-1 rounded-full bg-[#FFDC00] text-[#4E454A] border border-[#4E454A] font-bold text-sm" style="font-family: var(--font-en);">
+                  Card.03
+                </span>
+                <span class="text-sm font-bold text-[#AD66A8]">Musician / Actor</span>
+              </div>
+              <h4 class="typo-card-title font-bold text-[#4E454A] mb-2">
+                『車と女』<br>
+                <span class="text-[#E35E44]">× 星野源</span>
+              </h4>
+              <p class="typo-body text-[#4E454A] mt-4">
+                音楽家・星野源もキリンジの高度なコード進行とブラックミュージックの消化力に多大な影響を受けた一人。『車と女』に見られる洗練されたファンクネスとユーモラスで艶っぽい物語性は、現代のJ-POPシーンにも受け継がれています。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-[#D3C5C5] text-sm font-medium text-[#533D7B]" style="font-family: var(--font-en);">
+              Album: 3 (2000)
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =====================================================================
+         04. VISUAL（Visual / キリンジの視覚表現 — Dark Purple背景エリア）
+         ===================================================================== -->
+    <section id="visual" class="scroll-mt-24 py-20 sm:py-28 bg-[#533D7B] text-white border-y-2 border-[#4E454A]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-16">
+
+        <div>
+          <div class="flex flex-wrap items-center gap-4 mb-4">
+            <span class="px-4 py-1 rounded-full bg-[#FFDC00] text-[#4E454A] border border-[#4E454A] text-sm sm:text-base font-bold" style="font-family: var(--font-en);">
+              04 / VISUAL
+            </span>
+            <span class="w-3.5 h-3.5 rounded-full bg-[#E35E44] border border-white"></span>
+          </div>
+          <h2 class="typo-h2 text-white mb-3">
+            Visual — キリンジの視覚表現
+          </h2>
+          <p class="typo-lead text-[#FFF8DC]">
+            端正な音楽とのギャップがたまらない、ユーモアとオマージュに満ちたアートワーク＆MV。
+          </p>
+        </div>
+
+        <!-- ① おもろいジャケ写（『3』× 10cc『Deceptive Bends』・サザン表ジャケの系譜） -->
+        <div class="bg-[#FFF8DC] text-[#4E454A] border-2 border-[#4E454A] rounded-3xl p-7 sm:p-12 zine-card-shadow">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5">
+              <!-- レコードジャケット風モックフレーム -->
+              <div class="aspect-square rounded-2xl border-2 border-[#4E454A] overflow-hidden relative bg-gradient-to-tr from-[#533D7B] via-[#AD66A8] to-[#FFDC00] p-6 flex flex-col justify-between">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80"
+                     onerror="this.onerror=null; this.src='https://placehold.co/800x800/AD66A8/FFF8DC?text=ALBUM+3+HOMAGE';"
+                     alt="レコードアートワークイメージ"
+                     class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-70" />
+                <div class="relative z-10 flex justify-between items-start">
+                  <span class="px-3 py-1 rounded bg-white/90 text-[#4E454A] text-xs font-bold border border-[#4E454A]" style="font-family: var(--font-en);">
+                    3rd ALBUM ARTWORK
+                  </span>
+                  <span class="w-10 h-10 rounded-full bg-[#E35E44] text-white border-2 border-[#4E454A] flex items-center justify-center font-bold text-lg" style="font-family: var(--font-en);">
+                    3
+                  </span>
+                </div>
+                <div class="relative z-10 bg-white/95 border-2 border-[#4E454A] rounded-xl p-4">
+                  <p class="text-xs font-bold text-[#533D7B]" style="font-family: var(--font-en);">VISUAL GENEALOGY</p>
+                  <p class="text-base font-bold text-[#4E454A] mt-0.5">10cc『Deceptive Bends』裏ジャケ → サザン → キリンジ『3』</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#E35E44] text-white text-sm font-bold">
+                ① おもろいジャケ写
+              </span>
+              <h3 class="typo-h3 text-[#4E454A]">
+                名盤『3』に隠された、10cc＆サザンへの粋なオマージュ
+              </h3>
+              <p class="typo-body text-[#4E454A]">
+                『エイリアンズ』を収録した名盤『3』のジャケット写真。実は、英国のポップ職人バンド10ccの名作『Deceptive Bends（愛ゆえに）』の裏ジャケットや、サザンオールスターズの初期表ジャケットへと連なる「シュールでコミカルな構図の系譜」を受け継いでいます。洗練されたサウンドと、ちょっととぼけたビジュアルの対比こそキリンジの真骨頂です。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② おもろいMV①『グッデイ・グッバイ』 & ③ おもろいMV②『君の胸に抱かれたい』 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          
+          <!-- MV 1 -->
+          <article class="bg-white text-[#4E454A] border-2 border-[#4E454A] rounded-3xl p-7 sm:p-9 zine-card-shadow flex flex-col justify-between">
+            <div>
+              <!-- レトロTVモニター風フレーム -->
+              <div class="aspect-video rounded-2xl border-2 border-[#4E454A] bg-[#4E454A] p-3 mb-6 relative overflow-hidden">
+                <div class="w-full h-full rounded-xl overflow-hidden relative bg-[#7BADE4]">
+                  <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1000&q=80"
+                       onerror="this.onerror=null; this.src='https://placehold.co/960x540/7BADE4/FFFFFF?text=MV+01+GOOD+DAY+GOOD+BYE';"
+                       alt="グッデイ・グッバイ MVイメージ"
+                       class="w-full h-full object-cover opacity-85" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#4E454A]/70 via-transparent to-transparent flex items-end p-4">
+                    <span class="px-3 py-1 rounded-full bg-[#FFDC00] text-[#4E454A] border border-[#4E454A] text-xs font-bold" style="font-family: var(--font-en);">
+                      CH.01 / MUSIC VIDEO ARCHIVE
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#AD66A8] text-white text-sm font-bold mb-3">
+                ② おもろいMV①
+              </span>
+              <h3 class="typo-h3 text-[#4E454A] mb-3">
+                『グッデイ・グッバイ』
+              </h3>
+              <p class="typo-body text-[#4E454A]">
+                爽快なホーンセクションが鳴り響く名曲に乗せて展開される、シュールでどこか脱力感のある映像世界。真顔でコミカルな動きを見せる兄弟の佇まいが、楽曲の軽妙なユーモアを一層引き立てます。
+              </p>
+            </div>
+          </article>
+
+          <!-- MV 2 -->
+          <article class="bg-white text-[#4E454A] border-2 border-[#4E454A] rounded-3xl p-7 sm:p-9 zine-card-shadow flex flex-col justify-between">
+            <div>
+              <!-- レトロTVモニター風フレーム -->
+              <div class="aspect-video rounded-2xl border-2 border-[#4E454A] bg-[#4E454A] p-3 mb-6 relative overflow-hidden">
+                <div class="w-full h-full rounded-xl overflow-hidden relative bg-[#E35E44]">
+                  <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=1000&q=80"
+                       onerror="this.onerror=null; this.src='https://placehold.co/960x540/E35E44/FFFFFF?text=MV+02+KIMI+NO+MUNE+NI';"
+                       alt="君の胸に抱かれたい MVイメージ"
+                       class="w-full h-full object-cover opacity-85" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-[#4E454A]/70 via-transparent to-transparent flex items-end p-4">
+                    <span class="px-3 py-1 rounded-full bg-[#FFDC00] text-[#4E454A] border border-[#4E454A] text-xs font-bold" style="font-family: var(--font-en);">
+                      CH.02 / MUSIC VIDEO ARCHIVE
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <span class="inline-block px-3.5 py-1 rounded-full bg-[#E35E44] text-white text-sm font-bold mb-3">
+                ③ おもろいMV②
+              </span>
+              <h3 class="typo-h3 text-[#4E454A] mb-3">
+                『君の胸に抱かれたい』
+              </h3>
+              <p class="typo-body text-[#4E454A]">
+                甘く切ないタイトルとは裏腹に、絶妙なB級感と小ネタが散りばめられたクセになるMV。一度観たら頭から離れない独特の世界観は、キリンジの映像作品の中でも屈指の人気を誇ります。
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05. AND BEYOND & 06. NOTE（兄弟時代のその先 ＆ 制作後記）
+         ===================================================================== -->
+    <section id="beyond" class="scroll-mt-24 py-20 sm:py-28 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto space-y-20">
+      
+      <!-- 05. AND BEYOND -->
+      <div>
+        <div class="flex flex-wrap items-center gap-4 mb-4">
+          <span class="px-4 py-1 rounded-full bg-[#7BADE4] text-[#4E454A] border border-[#4E454A] text-sm sm:text-base font-bold" style="font-family: var(--font-en);">
+            05 / AND BEYOND
+          </span>
+          <span class="w-3.5 h-3.5 rounded-full bg-[#FFDC00] border border-[#4E454A]"></span>
+        </div>
+
+        <h2 class="typo-h2 text-[#4E454A] mb-6">
+          And Beyond — 兄弟時代のその先
+        </h2>
+
+        <!-- 脱退メッセージ引用ブロック -->
+        <blockquote class="bg-[#FFF8DC] border-l-8 border-[#E35E44] border-y-2 border-r-2 border-[#4E454A] rounded-r-3xl p-7 sm:p-10 mb-12">
+          <p class="typo-h3 text-[#4E454A] mb-3">
+            「一本の川も二つに分かれる時がある」
+          </p>
+          <footer class="text-base sm:text-lg text-[#533D7B] font-medium">
+            — 2013年 堀込泰行 脱退発表メッセージより
+          </footer>
+        </blockquote>
+
+        <!-- 二つの流れの対比カード -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- 弟・堀込泰行 -->
+          <div class="bg-white border-2 border-[#4E454A] rounded-3xl p-7 sm:p-10 zine-card-shadow">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#AD66A8] text-white text-sm font-bold mb-4">
+              弟・堀込泰行の歩み
+            </span>
+            <h3 class="typo-h3 text-[#4E454A] mb-4">
+              ソロプロジェクト『馬の骨』とシンガーソングライターとしての深化
+            </h3>
+            <p class="typo-body text-[#4E454A]">
+              2005年より始動していたソロユニット『馬の骨』での活動を経て、脱退後は本格的にソロアーティストとしての道を歩み始めます。フォーキーで温もりのあるアコースティックサウンドと、天性のシルキーヴォイスを軸に、のびやかでオーガニックな名作を送り出し続けています。
+            </p>
+          </div>
+
+          <!-- 兄・堀込高樹（KIRINJI） -->
+          <div class="bg-white border-2 border-[#4E454A] rounded-3xl p-7 sm:p-10 zine-card-shadow">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#E35E44] text-white text-sm font-bold mb-4">
+              兄・堀込高樹の歩み
+            </span>
+            <h3 class="typo-h3 text-[#4E454A] mb-4">
+              現行「KIRINJI」への進化 — 『時間がない』『非ゼロ和ゲーム』
+            </h3>
+            <p class="typo-body text-[#4E454A]">
+              表記を「KIRINJI」へと一新し、6人組バンド編成を経て現在は流動的なソロプロジェクトへ。R&Bやヒップホップ、現代的なビート感覚を大胆に取り入れた『時間がない』や『非ゼロ和ゲーム』など、常に時代の最前線へとアップデートを続けています。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06. NOTE（制作後記・編集ノート） -->
+      <div id="note" class="bg-[#D3C5C5]/40 border-2 border-[#4E454A] rounded-3xl p-7 sm:p-12 lg:p-14 relative">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span class="px-4 py-1 rounded-full bg-[#4E454A] text-white text-sm sm:text-base font-bold" style="font-family: var(--font-en);">
+            06 / EDITORIAL NOTE
+          </span>
+          <span class="w-3.5 h-3.5 rounded-full bg-[#FFDC00] border border-[#4E454A]"></span>
+        </div>
+
+        <h3 class="typo-h3 text-[#4E454A] mb-6">
+          制作後記 — 2016年、ラジオから流れた『エイリアンズ』の記憶
+        </h3>
+
+        <div class="space-y-6 typo-body text-[#4E454A]">
+          <p>
+            キリンジとの最初の出会いは、2016年のことでした。当時、D.A.N.の櫻木大悟さんがパーソナリティを務めていたラジオ番組「ぷらナタ」で、深夜の空気とともにふいに流れてきた『エイリアンズ』に心を奪われたのがすべての始まりです。
+          </p>
+          <p>
+            そこから遡るように兄弟時代のアルバムを一枚ずつ聴き込み、緻密なコードの迷宮とユーモラスな言葉の奥行きにすっかり魅了されました。二つの流れに分かれた今もなお、兄弟時代の17年間に刻まれた音楽は、ふとした瞬間に私たちの日常を鮮やかに照らし続けてくれます。
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =====================================================================
+         FOOTER（WMモノグラム + 確定5項目ナビ + Back to Top）
+         ===================================================================== -->
+    <footer class="bg-[#FFF8DC] border-t-2 border-[#4E454A] text-[#4E454A]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        
+        <!-- フッターWMモノグラムロゴ -->
+        <div class="flex items-center gap-5">
+          <div class="w-16 h-16 shrink-0">
+            <svg class="w-full h-full block overflow-visible" viewBox="-20 -20 540 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <use href="#wm-monogram-shape" fill="none" stroke="#4E454A" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" />
+              <use href="#wm-monogram-shape" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linejoin="round" stroke-linecap="round" />
+              <use href="#wm-monogram-shape" fill="#E35E44" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-xl font-bold text-[#4E454A]" style="font-family: var(--font-en);">M Magazine — KIRINJI ZINE</p>
+            <p class="text-sm sm:text-base text-[#4E454A]/80 mt-0.5">Special Feature : 兄弟時代のキリンジの魅力</p>
+          </div>
+        </div>
+
+        <!-- 確定5項目ナビゲーションリンク -->
+        <nav aria-label="フッターナビゲーション" class="flex flex-wrap items-center gap-x-7 gap-y-3">
+          <a href="#about" class="typo-nav !text-lg sm:!text-xl">About KIRINJI</a>
+          <a href="#history" class="typo-nav !text-lg sm:!text-xl">History</a>
+          <a href="#music" class="typo-nav !text-lg sm:!text-xl">Music</a>
+          <a href="#visual" class="typo-nav !text-lg sm:!text-xl">Visual</a>
+          <a href="#beyond" class="typo-nav !text-lg sm:!text-xl">And Beyond</a>
+          <button id="back-to-top-btn" type="button"
+                  class="ml-1 px-4 py-2 rounded-full bg-white border-2 border-[#4E454A] text-sm font-bold text-[#4E454A] hover:bg-[#E35E44] hover:text-white transition">
+            &uarr; TOP
+          </button>
+        </nav>
+
+      </div>
+      <div class="border-t border-[#4E454A]/20 py-4 text-center text-xs sm:text-sm text-[#4E454A]/75" style="font-family: var(--font-en);">
+        &copy; 2026 M Magazine Fan-Made Editorial ZINE Prototype.
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- =====================================================================
+       ZINE Design Lab（デザイン変数・タイポグラフィ・スクロール挙動確認パネル）
+       ===================================================================== -->
+  <div id="control-panel-wrapper" class="fixed bottom-4 right-4 z-[60] max-w-[360px] w-[calc(100vw-2rem)]">
+    <div id="control-panel-body" class="bg-white/95 backdrop-blur-md border-2 border-[#4E454A] shadow-2xl rounded-2xl p-4 text-xs text-[#4E454A]">
+      
+      <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-[#D3C5C5]">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-[#E35E44] border border-[#4E454A]"></span>
+          <span class="font-bold text-[#4E454A] tracking-wide" style="font-family: var(--font-en);">ZINE Design Lab</span>
+        </div>
+        <button id="toggle-panel-btn" type="button" class="text-[#4E454A] hover:bg-[#FFF8DC] px-2 py-1 rounded-md transition font-medium">
+          最小化 &minus;
+        </button>
+      </div>
+
+      <div class="space-y-3.5 max-h-[65vh] overflow-y-auto pr-1">
+
+        <!-- 1. スクロール追従アニメーション -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="font-bold text-[11px] text-[#4E454A]">1. スクロール時のヘッダー収納アニメ</label>
+            <span id="scroll-status-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-[#FFF8DC] border border-[#4E454A] font-mono">TOP (0px)</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1 bg-[#D3C5C5]/35 p-1 rounded-xl">
+            <button type="button" data-scroll-mode="shrink" class="ctrl-btn-scroll py-1.5 rounded-lg font-bold bg-white text-[#4E454A] shadow-xs transition">縮小収納</button>
+            <button type="button" data-scroll-mode="fade" class="ctrl-btn-scroll py-1.5 rounded-lg font-medium text-[#4E454A]/75 hover:text-[#4E454A] transition">フェード切替</button>
+            <button type="button" data-scroll-mode="static" class="ctrl-btn-scroll py-1.5 rounded-lg font-medium text-[#4E454A]/75 hover:text-[#4E454A] transition">追従なし</button>
+          </div>
+        </div>
+
+        <!-- 2. WMロゴスタイル切替 -->
+        <div>
+          <label class="block font-bold text-[11px] text-[#4E454A] mb-1.5">2. WMロゴ表現（#E35E44 / #FFF / #4E454A）</label>
+          <div class="grid grid-cols-3 gap-1 bg-[#D3C5C5]/35 p-1 rounded-xl">
+            <button type="button" data-logo-mode="sticker" class="ctrl-btn-mode py-1.5 rounded-lg font-bold bg-white text-[#4E454A] shadow-xs transition">3層ステッカー</button>
+            <button type="button" data-logo-mode="transparent" class="ctrl-btn-mode py-1.5 rounded-lg font-medium text-[#4E454A]/75 hover:text-[#4E454A] transition">透過単色</button>
+            <button type="button" data-logo-mode="card" class="ctrl-btn-mode py-1.5 rounded-lg font-medium text-[#4E454A]/75 hover:text-[#4E454A] transition">カード枠</button>
+          </div>
+        </div>
+
+        <!-- 3. 確定デザインカラー変数スウォッチ -->
+        <div>
+          <label class="block font-bold text-[11px] text-[#4E454A] mb-1.5">3. 確定デザイン変数パレット</label>
+          <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono">
+            <div class="flex items-center gap-1.5 p-1 rounded border border-[#D3C5C5]"><span class="w-3 h-3 rounded-full shrink-0" style="background:#E35E44"></span>#E35E44</div>
+            <div class="flex items-center gap-1.5 p-1 rounded border border-[#D3C5C5]"><span class="w-3 h-3 rounded-full shrink-0" style="background:#533D7B"></span>#533D7B</div>
+            <div class="flex items-center gap-1.5 p-1 rounded border border-[#D3C5C5]"><span class="w-3 h-3 rounded-full shrink-0" style="background:#AD66A8"></span>#AD66A8</div>
+            <div class="flex items-center gap-1.5 p-1 rounded border border-[#D3C5C5]"><span class="w-3 h-3 rounded-full shrink-0" style="background:#7BADE4"></span>#7BADE4</div>
+            <div class="flex items-center gap-1.5 p-1 rounded border border-[#D3C5C5]"><span class="w-3 h-3 rounded-full shrink-0 border border-[#4E454A]" style="background:#FFF8DC"></span>#FFF8DC</div>
+            <div class="flex items-center gap-1.5 p-1 rounded border border-[#D3C5C5]"><span class="w-3 h-3 rounded-full shrink-0 border border-[#4E454A]" style="background:#FFDC00"></span>#FFDC00</div>
+          </div>
+        </div>
+
+        <!-- 4. タイポグラフィ定義サマリー -->
+        <div class="bg-[#FFF8DC] border border-[#4E454A] rounded-xl p-2.5 text-[11px] space-y-1">
+          <p class="font-bold text-[#4E454A]">Typography Scale (Fraunces / Noto Serif & Sans):</p>
+          <p class="text-[#4E454A]/85">H1: 64px / H2: 48px / H3: 40px / Lead: 36px / Card: 32px / Body・Nav: 24px</p>
+        </div>
+
+        <!-- 5. SP幅プレビュー切替 -->
+        <div class="pt-0.5">
+          <button id="toggle-device-btn" type="button" class="w-full py-2 px-3 rounded-xl border-2 border-[#4E454A] bg-white hover:bg-[#FFF8DC] font-bold text-[#4E454A] flex items-center justify-center gap-2 transition">
+            <span id="device-label">📱 SP幅（390px）プレビュー切替</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 最小化時ボタン -->
+    <button id="restore-panel-btn" type="button" class="hidden ml-auto bg-[#4E454A] text-white border-2 border-white px-4 py-2.5 rounded-full shadow-xl text-xs font-bold flex items-center gap-2 hover:bg-[#E35E44] transition">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#FFDC00]"></span>
+      <span>ZINE Design Lab を開く</span>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       インタラクティブ制御スクリプト
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const state = {
+        scrollMode: 'shrink',   // 'shrink' | 'fade' | 'static'
+        isScrolled: false,
+        logoMode: 'sticker',    // 'sticker' | 'transparent' | 'card'
+        isSpPreview: false
+      };
+
+      const siteHeader = document.getElementById('site-header');
+      const logoWrapper = document.getElementById('logo-wrapper');
+      const logoVisual = document.getElementById('logo-visual-container');
+      const previewViewport = document.getElementById('preview-viewport');
+      const scrollStatusBadge = document.getElementById('scroll-status-badge');
+
+      // ヘッダー＆WMモノグラムのスクロール状態更新
+      function updateHeaderLayout() {
+        if (state.scrollMode === 'static') {
+          siteHeader.classList.remove('sticky', 'top-0', 'is-scrolled');
+          siteHeader.classList.add('relative');
+        } else {
+          siteHeader.classList.remove('relative');
+          siteHeader.classList.add('sticky', 'top-0');
+        }
+
+        if (state.isScrolled && state.scrollMode !== 'static') {
+          siteHeader.classList.add('is-scrolled');
+
+          // コンパクトヘッダー（64px）左端へロゴを収納
+          logoWrapper.style.width = '48px';
+          logoWrapper.style.height = '48px';
+          logoWrapper.style.top = '8px';
+          logoWrapper.style.left = state.isSpPreview ? '16px' : '48px';
+
+          // 小サイズ時は視認性優先で透過単色に切替
+          logoVisual.classList.remove('logo-mode-sticker', 'logo-mode-card');
+          logoVisual.classList.add('logo-mode-transparent');
+
+          if (state.scrollMode === 'fade') {
+            logoWrapper.classList.add('animate-logo-pop');
+          }
+        } else {
+          siteHeader.classList.remove('is-scrolled');
+          logoWrapper.classList.remove('animate-logo-pop');
+
+          const initialSize = state.isSpPreview ? '148px' : '230px';
+          logoWrapper.style.width = initialSize;
+          logoWrapper.style.height = initialSize;
+          logoWrapper.style.top = state.isSpPreview ? '8px' : '12px';
+          logoWrapper.style.left = state.isSpPreview ? '20px' : '48px';
+
+          logoVisual.classList.remove('logo-mode-sticker', 'logo-mode-transparent', 'logo-mode-card');
+          logoVisual.classList.add(`logo-mode-${state.logoMode}`);
+        }
+      }
+
+      // スクロール検知（120px超でコンパクト化）
+      let lastScrollState = false;
+      function handleScroll() {
+        const scrollY = window.scrollY || window.pageYOffset;
+        const nextScrolled = scrollY > 120;
+
+        if (scrollStatusBadge) {
+          scrollStatusBadge.textContent = nextScrolled ? `SCROLLED (${Math.round(scrollY)}px)` : `TOP (${Math.round(scrollY)}px)`;
+          scrollStatusBadge.style.backgroundColor = nextScrolled ? '#E35E44' : '#FFF8DC';
+          scrollStatusBadge.style.color = nextScrolled ? '#FFFFFF' : '#4E454A';
+        }
+
+        if (nextScrolled !== lastScrollState) {
+          lastScrollState = nextScrolled;
+          state.isScrolled = nextScrolled;
+          updateHeaderLayout();
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+
+      // スクロールモード切替
+      document.querySelectorAll('.ctrl-btn-scroll').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scrollMode = btn.dataset.scrollMode;
+          document.querySelectorAll('.ctrl-btn-scroll').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('font-bold', active);
+            b.classList.toggle('shadow-xs', active);
+            b.classList.toggle('text-[#4E454A]/75', !active);
+          });
+          updateHeaderLayout();
+        });
+      });
+
+      // WMロゴスタイル切替
+      document.querySelectorAll('.ctrl-btn-mode').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.logoMode = btn.dataset.logoMode;
+          document.querySelectorAll('.ctrl-btn-mode').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-white', active);
+            b.classList.toggle('font-bold', active);
+            b.classList.toggle('shadow-xs', active);
+            b.classList.toggle('text-[#4E454A]/75', !active);
+          });
+          updateHeaderLayout();
+        });
+      });
+
+      // SP幅（390px）プレビュー切替
+      const toggleDeviceBtn = document.getElementById('toggle-device-btn');
+      const deviceLabel = document.getElementById('device-label');
+      const desktopNav = document.getElementById('desktop-nav');
+      const spMenuBtn = document.getElementById('sp-menu-btn');
+      const spDrawer = document.getElementById('sp-drawer');
+
+      toggleDeviceBtn.addEventListener('click', () => {
+        state.isSpPreview = !state.isSpPreview;
+        if (state.isSpPreview) {
+          previewViewport.style.maxWidth = '390px';
+          previewViewport.style.marginTop = '24px';
+          previewViewport.style.marginBottom = '24px';
+          previewViewport.style.borderRadius = '32px';
+          previewViewport.style.boxShadow = '0 25px 60px -15px rgba(78, 69, 74, 0.35)';
+          previewViewport.style.border = '2px solid #4E454A';
+          desktopNav.classList.remove('lg:flex');
+          desktopNav.classList.add('hidden');
+          spMenuBtn.classList.remove('lg:hidden');
+          spDrawer.classList.remove('lg:hidden');
+          deviceLabel.textContent = '💻 PCフル幅に戻す';
+        } else {
+          previewViewport.style.maxWidth = '100%';
+          previewViewport.style.marginTop = '0';
+          previewViewport.style.marginBottom = '0';
+          previewViewport.style.borderRadius = '0';
+          previewViewport.style.boxShadow = 'none';
+          previewViewport.style.border = 'none';
+          desktopNav.classList.add('lg:flex');
+          spMenuBtn.classList.add('lg:hidden');
+          spDrawer.classList.add('lg:hidden', 'hidden');
+          deviceLabel.textContent = '📱 SP幅（390px）プレビュー切替';
+        }
+        updateHeaderLayout();
+      });
+
+      // SPドロワー開閉
+      const iconHamburger = document.getElementById('icon-hamburger');
+      const iconClose = document.getElementById('icon-close');
+      spMenuBtn.addEventListener('click', () => {
+        const isHidden = spDrawer.classList.toggle('hidden');
+        spMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        iconHamburger.classList.toggle('hidden', !isHidden);
+        iconClose.classList.toggle('hidden', isHidden);
+      });
+      document.querySelectorAll('.sp-nav-item').forEach(link => {
+        link.addEventListener('click', () => {
+          spDrawer.classList.add('hidden');
+          iconHamburger.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        });
+      });
+
+      // Back to Top
+      document.getElementById('back-to-top-btn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // パネル折りたたみ
+      const panelBody = document.getElementById('control-panel-body');
+      const togglePanelBtn = document.getElementById('toggle-panel-btn');
+      const restorePanelBtn = document.getElementById('restore-panel-btn');
+
+      togglePanelBtn.addEventListener('click', () => {
+        panelBody.classList.add('hidden');
+        restorePanelBtn.classList.remove('hidden');
+      });
+      restorePanelBtn.addEventListener('click', () => {
+        restorePanelBtn.classList.add('hidden');
+        panelBody.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
