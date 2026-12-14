@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>And Beyond — 兄弟時代のその先 | M Magazine Prototype</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@300;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            baseWhite: 'var(--color-white)',
+            cream: 'var(--color-cream)',
+            mountGray: 'var(--color-palette-mount)',
+            charcoal: 'var(--color-charcoal)',
+            darkPurple: 'var(--color-dark-purple)',
+            purple: 'var(--color-purple)',
+            skyBlue: 'var(--color-blue)',
+            terracotta: 'var(--color-red)',
+            sunYellow: 'var(--color-yellow)',
+          },
+          fontFamily: {
+            fraunces: ['"Fraunces"', 'serif'],
+            serifJp: ['"Noto Serif JP"', 'serif'],
+            sansJp: ['"Noto Sans JP"', 'sans-serif'],
+            mono: ['"Courier Prime"', 'monospace'],
+            jetMono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --color-charcoal: #4E454A;
+      --color-red: #E35E44;
+      --color-dark-purple: #533D7B;
+      --color-purple: #AD66A8;
+      --color-blue: #7BADE4;
+      --color-white: #FFFFFF;
+      --color-cream: #FFF8DC;
+      --color-yellow: #FFDC00;
+      --color-palette-mount: #D3C5C5;
+    }
+
+    body {
+      background-color: var(--color-cream);
+      color: var(--color-charcoal);
+      font-feature-settings: "palt";
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* 既存の紙繊維ノイズを継承 */
+    .paper-noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ポラロイド風の静かな印画紙フレーム */
+    .polaroid-card {
+      background-color: var(--color-white);
+      padding: 12px 12px 34px 12px;
+      border: 1px solid rgba(78, 69, 74, 0.14);
+      box-shadow: 0 14px 32px -12px rgba(78, 69, 74, 0.16);
+    }
+
+    /* 乾いたフィルム調の控えめなトーン */
+    .photo-dry-tone {
+      filter: contrast(0.98) saturate(0.86);
+    }
+
+    /* 分岐を示す繊細なヘアライン */
+    .river-divider {
+      background: linear-gradient(
+        to bottom,
+        rgba(123, 173, 228, 0.85) 0%,
+        rgba(78, 69, 74, 0.22) 100%
+      );
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-skyBlue selection:text-baseWhite">
+  <div class="paper-noise" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       05 / AND BEYOND : 兄弟時代のその先（単独プロトタイプ）
+       ========================================================= -->
+  <section id="and-beyond" class="relative bg-cream text-charcoal border-t border-charcoal/20">
+    <!-- Historyの空色（#7BADE4）から静かに着地する極細のトランジション帯 -->
+    <div class="h-2 w-full bg-gradient-to-b from-skyBlue/70 to-transparent" aria-hidden="true"></div>
+
+    <div class="max-w-5xl mx-auto px-6 sm:px-12 pt-20 sm:pt-28 pb-28 sm:pb-36">
+
+      <!-- セクションインデックス & タイトル -->
+      <header class="mb-16 sm:mb-24">
+        <div class="flex items-center justify-between border-b border-charcoal/20 pb-3.5 mb-10 font-mono text-xs tracking-widest text-charcoal/70">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-skyBlue"></span>
+            <span>05 / AND BEYOND</span>
+          </div>
+          <span>EPILOGUE &amp; CONTINUATION</span>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <h2 class="font-fraunces font-bold text-5xl sm:text-6xl lg:text-[64px] leading-[1.04] tracking-tight text-charcoal">
+              And Beyond
+            </h2>
+            <p class="font-serifJp font-semibold text-lg sm:text-xl text-charcoal/80 tracking-[0.18em] mt-3">
+              兄弟時代のその先
+            </p>
+          </div>
+          <p class="font-mono text-xs text-charcoal/65 tracking-wider md:text-right leading-relaxed">
+            APRIL 2013 — PRESENT<br />
+            TWO STREAMS FLOWING APART
+          </p>
+        </div>
+      </header>
+
+      <!-- 【序章】分岐と旅立ち：一本の川が二つに分かれる情景 -->
+      <div class="mb-24 sm:mb-32">
+        <!-- 広がりのある風景写真（カンプ1枚目の空気感を継承） -->
+        <figure class="mb-12 sm:mb-16">
+          <div class="overflow-hidden border border-charcoal/20 bg-baseWhite aspect-[16/9] sm:aspect-[21/9]">
+            <img
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=85"
+              alt="大地のなかを分かれながら流れていく川"
+              class="w-full h-full object-cover object-center photo-dry-tone"
+            />
+          </div>
+          <figcaption class="mt-3 flex items-center justify-between font-mono text-[11px] text-charcoal/60 tracking-wider">
+            <span>FIG. 05-A — TWO STREAMS INTO THE SEA</span>
+            <span>2013.04 TOUR FINAL</span>
+          </figcaption>
+        </figure>
+
+        <!-- 導入テキスト（中央に余白を持たせた静かな配置） -->
+        <div class="max-w-2xl mx-auto md:ml-16 space-y-7">
+          <p class="font-serifJp text-base sm:text-lg leading-[2.15] text-charcoal">
+            2013年4月全国ツアーの最終公演をもって、弟・泰行が脱退。<br />
+            脱退時にファンへのメッセージで<br />
+            「一本の川も二つに分かれる時がある」と語られたように、<br />
+            それぞれが表現の海へと向かう二本の流れとなった。
+          </p>
+          <p class="font-serifJp text-base sm:text-lg leading-[2.15] text-charcoal/85 border-l-2 border-skyBlue pl-5 py-0.5">
+            二つに分かれた川の水が、どこまでも遠くへ流れていきますように。
+          </p>
+        </div>
+      </div>
+
+      <!-- 一本の川が二つに分かれる視覚的アンカー -->
+      <div class="flex flex-col items-center my-12 sm:my-16" aria-hidden="true">
+        <div class="w-px h-12 river-divider"></div>
+        <div class="w-2.5 h-2.5 rounded-full border border-skyBlue bg-cream my-1.5"></div>
+        <div class="w-full max-w-xl grid grid-cols-2">
+          <div class="h-8 border-t border-r border-charcoal/20 rounded-tr-sm"></div>
+          <div class="h-8 border-t border-l border-charcoal/20 rounded-tl-sm"></div>
+        </div>
+      </div>
+
+      <!-- 【中盤】二つの流れ：静謐と余白（泰行）／ 流動性と更新（高樹） -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 items-start mb-28 sm:mb-36">
+
+        <!-- 左の流れ：堀込泰行 / 『馬の骨』 -->
+        <article class="md:col-span-6 md:pr-6 space-y-8">
+          <div class="flex items-center justify-between border-b border-charcoal/20 pb-2.5 font-mono text-xs text-charcoal/70">
+            <span>STREAM I — YASUYUKI HORIGOME</span>
+            <span class="text-terracotta">SOLO / ACOUSTIC</span>
+          </div>
+
+          <!-- ポラロイド風ビジュアル（カンプ2枚目のモチーフ） -->
+          <div class="max-w-[300px] mx-auto sm:mx-0">
+            <div class="polaroid-card -rotate-1">
+              <div class="aspect-square overflow-hidden bg-mountGray/25">
+                <img
+                  src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85"
+                  alt="静かなテーブルの上に置かれた白い骨のオブジェ"
+                  class="w-full h-full object-cover photo-dry-tone"
+                />
+              </div>
+              <div class="mt-3 flex items-center justify-between font-mono text-[11px] text-charcoal/65 px-1">
+                <span>“UMA NO HONE”</span>
+                <span>ARCHIVAL NOTE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6 font-sansJp text-[15px] sm:text-base leading-[2.15] text-charcoal">
+            <p>
+              脱退後、弟・泰行がソロ名義に掲げたのは『馬の骨』。<br />
+              『麒麟児』と対になるような、皮肉の効いた鮮やかな命名センスに、<br />
+              ただただ感動する。
+            </p>
+            <p class="text-charcoal/90">
+              気負いのないアコースティックな唯一無二のボーカルで、<br />
+              今も聴き手の日常にそっと寄り添い続けている。
+            </p>
+          </div>
+        </article>
+
+        <!-- 右の流れ：堀込高樹 / 現在のKIRINJI -->
+        <article class="md:col-span-6 md:pl-6 md:mt-14 space-y-8">
+          <div class="flex items-center justify-between border-b border-charcoal/20 pb-2.5 font-mono text-xs text-charcoal/70">
+            <span>STREAM II — TAKAKI HORIGOME</span>
+            <span class="text-darkPurple">FLUID COLLECTIVE</span>
+          </div>
+
+          <!-- 流動性と更新を示す余白のあるテキストボックス -->
+          <div class="bg-baseWhite/80 border border-charcoal/15 p-7 sm:p-9 space-y-6">
+            <p class="font-mono text-[11px] tracking-widest text-darkPurple/80 uppercase">
+              2013 → NOW / CONSTANT UPDATE
+            </p>
+            <p class="font-sansJp text-[15px] sm:text-base leading-[2.15] text-charcoal">
+              一方、兄・高樹は編成を固定しない流動的な体制へと舵を切り、<br />
+              現在のKIRINJIを更新し続けている。
+            </p>
+            <div class="pt-2 border-t border-charcoal/10 flex items-center justify-between font-mono text-[11px] text-charcoal/55">
+              <span>BAND → FLUID ENSEMBLE</span>
+              <span>KIRINJI</span>
+            </div>
+          </div>
+
+          <!-- 後半（2曲のエピソード）への導入 -->
+          <div class="pt-4">
+            <p class="font-serifJp font-semibold text-base sm:text-lg text-charcoal tracking-wide">
+              そんな今のKIRINJIから、思い入れのある2曲を挙げたい。
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 【終章】日常と非日常の交錯：2曲のエピソード（カンプ下部の2枚並び＋コラム構成） -->
+      <div class="border-t border-charcoal/25 pt-16 sm:pt-20">
+        <div class="flex items-center justify-between font-mono text-xs text-charcoal/65 mb-12">
+          <span>PERSONAL LINER NOTES — TWO TRACKS</span>
+          <span>EVERYDAY &amp; DETOUR</span>
+        </div>
+
+        <!-- 2枚のポラロイド風スナップ（カンプ3・4枚目の対比：朝の地下通路 × 映画のスクリーン） -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12 max-w-3xl mx-auto mb-16 sm:mb-20">
+          <!-- 左：出勤前の朝の風景 -->
+          <figure class="polaroid-card -rotate-1">
+            <div class="aspect-[4/3] overflow-hidden bg-mountGray/25">
+              <img
+                src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=85"
+                alt="朝の光が差し込む通路を歩く人々"
+                class="w-full h-full object-cover photo-dry-tone"
+              />
+            </div>
+            <figcaption class="mt-3 flex items-center justify-between font-mono text-[11px] text-charcoal/70 px-1">
+              <span>01 / BEFORE WORK</span>
+              <span>『時間がない』</span>
+            </figcaption>
+          </figure>
+
+          <!-- 右：映画『メッセージ』を思わせる非日常の風景 -->
+          <figure class="polaroid-card rotate-1 sm:translate-y-5">
+            <div class="aspect-[4/3] overflow-hidden bg-charcoal">
+              <img
+                src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85"
+                alt="霧と光のなかに佇む人々のシルエット"
+                class="w-full h-full object-cover grayscale contrast-125"
+              />
+            </div>
+            <figcaption class="mt-3 flex items-center justify-between font-mono text-[11px] text-charcoal/70 px-1">
+              <span>02 / SEARCH DETOUR</span>
+              <span>『非ゼロ和ゲーム』</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- 2曲のテキスト（乾いた知性と軽やかなユーモアが漂う2カラム） -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 pt-4">
+          <!-- 1曲目 -->
+          <div class="space-y-4">
+            <div class="flex items-baseline gap-3 border-b border-charcoal/15 pb-2">
+              <span class="font-fraunces font-bold text-xl text-terracotta">01.</span>
+              <span class="font-mono text-xs tracking-wider text-charcoal/65">TRACK 01 / COMMUTE</span>
+            </div>
+            <p class="font-sansJp text-[15px] sm:text-base leading-[2.15] text-charcoal">
+              1曲目は、仕事に忙殺されていた頃、<br />
+              出勤前によく聴いていた『時間がない』。<br />
+              現状を前向きに運んでくれるような音楽の軽やかさに救われた。<br />
+              サラリーマンが愉快に踊るMVもまた魅力的。
+            </p>
+          </div>
+
+          <!-- 2曲目 -->
+          <div class="space-y-4">
+            <div class="flex items-baseline gap-3 border-b border-charcoal/15 pb-2">
+              <span class="font-fraunces font-bold text-xl text-darkPurple">02.</span>
+              <span class="font-mono text-xs tracking-wider text-charcoal/65">TRACK 02 / SERENDIPITY</span>
+            </div>
+            <p class="font-sansJp text-[15px] sm:text-base leading-[2.15] text-charcoal">
+              2曲目は、洋画『メッセージ』の象徴的な台詞が気になって調べると、<br />
+              思いがけずKIRINJIの楽曲に行き着いた『非ゼロ和ゲーム』。<br />
+              好きなものが思いがけず繋がる楽しさと、<br />
+              日々を生き抜くユーモアがここにある。
+              <span class="inline-block font-bold text-charcoal tracking-wide ml-1">ぐぐれよ。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 静かなページフッター（余白の締めくくり） -->
+      <footer class="mt-24 pt-6 border-t border-charcoal/20 flex items-center justify-between font-mono text-[11px] text-charcoal/60">
+        <span>M Magazine — Special Feature : KIRINJI</span>
+        <span>AND BEYOND // END OF FEATURE</span>
+      </footer>
+
+    </div>
+  </section>
+</body>
+</html>
