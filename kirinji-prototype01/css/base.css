@@ -1,0 +1,74 @@
+/* =========================================
+   0. リセット & ベース設定
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   1. 確定デザイン変数パレット & Typography Scale
+   ========================================= */
+:root {
+  /* Color Palette */
+  --color-coral: #E35E44;
+  --color-purple-deep: #533D7B;
+  --color-mauve: #AD66A8;
+  --color-blue: #7BADE4;
+  --color-cream: #FFF8DC;
+  --color-yellow: #FFDC00;
+
+  /* Logo & UI Colors */
+  --color-white: #FFFFFF;
+  --color-ink: #4E454A;
+
+  /* Typography */
+  --font-display: "Fraunces", serif;
+  --font-serif: "Noto Serif JP", serif;
+  --font-sans: "Noto Sans JP", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", Consolas, monospace;
+
+  /* Typography Scale */
+  --text-h1: 64px;
+  --text-h2: 48px;
+  --text-h3: 40px;
+  --text-lead: 36px;
+  --text-card: 32px;
+  --text-body: 24px;
+  --text-nav: 24px;
+
+  /* Header Settings */
+  --header-height-scrolled: 76px;
+  --header-transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* スクロール確認用ダミーセクション（本実装時は別ファイルまたは削除） */
+.demo-section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 96px 28px;
+  border-bottom: 1px dashed rgba(78, 69, 74, 0.25);
+}
+
+.demo-section h2 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(28px, 3vw, var(--text-h2));
+  color: var(--color-purple-deep);
+  margin: 0 0 16px;
+}

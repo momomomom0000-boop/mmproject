@@ -1,0 +1,85 @@
+/* =====================================================================
+   December Special | Now Playing
+====================================================================== */
+.np-section {
+  background-color: #ffffff;
+  padding: 64px 24px 80px;
+  box-sizing: border-box;
+}
+
+.np-section *,
+.np-section *::before,
+.np-section *::after {
+  box-sizing: border-box;
+}
+
+.np-card {
+  max-width: 560px;
+  margin: 0 auto;
+  background-color: #533d7b;
+  border-radius: 28px;
+  padding: 28px 28px 26px;
+  box-shadow: 0 18px 36px -14px rgba(51, 38, 74, 0.42);
+}
+
+.np-eyebrow {
+  margin: 0 0 18px;
+  font-family: "Fraunces", "Shippori Mincho", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.np-dec {
+  color: #e35e44;
+}
+
+.np-sep {
+  margin: 0 4px;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+/* Spotify埋め込み枠（コンパクトプレーヤー高さ） */
+.np-embed--spotify iframe {
+  display: block;
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+}
+
+/* YouTube埋め込み枠（16:9） */
+.np-embed--youtube {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #1c1624;
+}
+
+.np-embed--youtube iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .np-section {
+    padding: 48px 16px 64px;
+  }
+
+  .np-card {
+    padding: 22px 18px 20px;
+    border-radius: 22px;
+  }
+
+  .np-eyebrow {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+}

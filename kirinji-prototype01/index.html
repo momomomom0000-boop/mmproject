@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M-ZINE ARCHIVE — 1998-08</title>
+
+  <!-- Google Fonts（JetBrains Mono を追加） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700..900&family=IBM+Plex+Mono:wght@400;600;700&family=JetBrains+Mono:wght@300;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Shippori+Mincho:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets（base.css を最初に読み込む） -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/fv.css" />
+  <link rel="stylesheet" href="css/marquee.css" />
+  <link rel="stylesheet" href="css/about.css" />
+  <link rel="stylesheet" href="css/history.css" />
+  <link rel="stylesheet" href="css/music.css" />
+  <link rel="stylesheet" href="css/creators.css" />
+  <link rel="stylesheet" href="css/visual.css" />
+    <link rel="stylesheet" href="css/and-beyond.css" />
+    <link rel="stylesheet" href="css/afterword.css" />
+    <link rel="stylesheet" href="css/now-playing.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+</head>
+<body>
+  <!-- ヘッダーコンポーネント -->
+  <header class="m-header" id="js-header">
+    <!-- TOP（初期表示）レイヤー -->
+    <div class="m-header__layer m-header__layer--top">
+      <a href="#" class="m-logo m-logo--large" aria-label="Home">
+        <svg class="m-logo__svg" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WM">
+          <defs>
+            <g id="wm-glyph">
+              <text x="12" y="64" class="m-logo__text">W</text>
+              <text x="64" y="96" class="m-logo__text">M</text>
+            </g>
+          </defs>
+          <use href="#wm-glyph" class="m-logo__layer-stroke-dark" />
+          <use href="#wm-glyph" class="m-logo__layer-stroke-white" />
+          <use href="#wm-glyph" class="m-logo__layer-fill" />
+        </svg>
+      </a>
+
+      <button class="m-hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- スクロール後（コンパクト）レイヤー -->
+    <div class="m-header__layer m-header__layer--scrolled">
+      <a href="#" class="m-logo m-logo--small" aria-label="Home">
+        <svg class="m-logo__svg" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <use href="#wm-glyph" class="m-logo__layer-stroke-dark" />
+          <use href="#wm-glyph" class="m-logo__layer-stroke-white" />
+          <use href="#wm-glyph" class="m-logo__layer-fill" />
+        </svg>
+      </a>
+
+<nav class="m-header__nav" aria-label="グローバルナビゲーション">
+        <a href="#about">About</a>
+        <a href="#history">History</a>
+        <a href="#music">Music</a>
+        <a href="#visual">Visual</a>
+        <a href="#and-beyond">And Beyond</a>
+        <a href="#afterword">Creator's Note</a>
+      </nav>
+
+      <button class="m-hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="js-drawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- モバイル用ドロワーメニュー -->
+  <div class="m-drawer" id="js-drawer" aria-hidden="true">
+    <button class="m-drawer__close" type="button" aria-label="メニューを閉じる">×</button>
+<nav class="m-drawer__nav">
+      <a href="#about">About</a>
+      <a href="#history">History</a>
+      <a href="#music">Music</a>
+      <a href="#visual">Visual</a>
+      <a href="#and-beyond">And Beyond</a>
+      <a href="#afterword">Creator's Note</a>
+    </nav>
+  </div>
+
+  <!-- FV ＋ 下部マーキー帯（1画面に収まる構成） -->
+  <div class="hero-stage">
+    <main class="fv">
+      <div class="fv__inner">
+        <div class="fv__copy">
+          <span class="fv__eyebrow">✦ SPECIAL ISSUE / MMAG-1998-08</span>
+          <h1 class="fv__title">
+            Sound &amp;
+            <span class="fv__title-accent">Culture Archive</span>
+          </h1>
+          <p class="fv__lead">
+            90年代のCDジャケットや紙のZINEをめくるような手触りで、記憶に残る楽曲とビジュアルをアーカイブする架空のWebマガジン。
+          </p>
+          <div class="fv__actions">
+            <a href="#about" class="fv__btn fv__btn--primary">READ ISSUE 08 →</a>
+            <a href="#music" class="fv__btn fv__btn--ghost">TRACK LIST</a>
+          </div>
+        </div>
+
+        <div class="fv__visual">
+          <div class="fv__sleeve">
+            <div class="fv__sticker">
+              FREE<br />ZINE<br />¥0
+            </div>
+            <div class="fv__sleeve-top">
+              <span>M-ZINE ARCHIVE</span>
+              <span>STEREO / 45 RPM</span>
+            </div>
+            <div class="fv__sleeve-center">
+              <span class="fv__sleeve-issue">ISSUE NO.08</span>
+              <p class="fv__sleeve-title">Midnight<br />Paper</p>
+            </div>
+            <div class="fv__sleeve-bottom">
+              <span>MMAG-1998-08</span>
+              <span>TOKYO, JP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 帯マーキー -->
+    <div class="obi-marquee" role="region" aria-label="免責・企画インフォメーション帯">
+      <div class="obi-side obi-side--left">
+        <div class="obi-logo-box">
+          <span class="obi-logo-top">M-ZINE</span>
+          <span class="obi-logo-bottom">ARCHIVE</span>
+        </div>
+        <div class="obi-spec-meta">
+          <strong class="obi-stereo">STEREO</strong>
+          <span class="obi-rpm">45 RPM</span>
+        </div>
+      </div>
+
+      <div class="obi-viewport">
+        <div class="obi-track">
+          <div class="obi-marquee-group">
+            <span class="obi-item"><span class="obi-star">✦</span> 本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。</span>
+            <span class="obi-dash">―――</span>
+            <span class="obi-item"><span class="obi-star">✦</span> ビジュアルにはフリー素材を使用しています。</span>
+            <span class="obi-dash">―――</span>
+            <span class="obi-item"><span class="obi-star">✦</span> なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。</span>
+            <span class="obi-dash">―――</span>
+          </div>
+          <div class="obi-marquee-group" aria-hidden="true">
+            <span class="obi-item"><span class="obi-star">✦</span> 本プロジェクトは、架空のWeb媒体およびファンメイド企画を想定した共同制作です。</span>
+            <span class="obi-dash">―――</span>
+            <span class="obi-item"><span class="obi-star">✦</span> ビジュアルにはフリー素材を使用しています。</span>
+            <span class="obi-dash">―――</span>
+            <span class="obi-item"><span class="obi-star">✦</span> なお、記事内の楽曲レビューや解釈は、すべて個人的な主観に基づくものです。</span>
+            <span class="obi-dash">―――</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="obi-side obi-side--right">
+        <div class="obi-catalog">
+          <strong class="obi-cat-no">MMAG-1998-08</strong>
+          <span class="obi-price">税込定価 ¥0 (FREE ZINE)</span>
+        </div>
+        <div class="obi-barcode-wrap">
+          <div class="obi-barcode" aria-hidden="true"></div>
+          <span class="obi-jan">4988000199808</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 / ABOUT セクション -->
+  <section id="about" class="about-kirinji-section">
+    <div class="about-kirinji-spread">
+      <!-- ヘッダーバー -->
+      <header class="about-kirinji-header">
+        <div class="about-kirinji-header-left">
+          <span class="about-kirinji-dot"></span>
+          <span>01 / ABOUT</span>
+        </div>
+        <div class="about-kirinji-header-center">
+          Special Feature : 兄弟時代のキリンジの魅力
+        </div>
+        <div class="about-kirinji-header-right">
+          OPENING SPREAD
+        </div>
+      </header>
+
+      <!-- メインコンテンツ（左右2カラム） -->
+      <div class="about-kirinji-body">
+        <!-- 左カラム：タイトル・写真・縦書き文字 -->
+        <div class="about-kirinji-col-left">
+          <h2 class="about-kirinji-title">About KIRINJI</h2>
+
+          <div class="about-kirinji-visual-row">
+            <div class="about-kirinji-image-wrap">
+              <!-- ここに実際の画像パスを指定してください -->
+              <img src="your-image-path.jpg" alt="兄弟時代のキリンジ" class="about-kirinji-img" />
+            </div>
+            <p class="about-kirinji-vertical-text">兄弟時代のキリンジ</p>
+          </div>
+
+          <div class="about-kirinji-caption">
+            <span>FIG. 01 — 1996–2013</span>
+            <span>M Magazine ARCHIVE</span>
+          </div>
+
+          <div class="about-kirinji-footer">
+            <span>KIRINJI ZINE</span>
+            <span>P. 01</span>
+          </div>
+        </div>
+
+        <!-- 右カラム：解説テキスト -->
+        <div class="about-kirinji-col-right">
+          <div class="about-kirinji-text-block">
+            <p>
+              1996年に実の兄弟である、<br />
+              兄・堀込高樹と弟・堀込泰行の2人で結成。
+            </p>
+          </div>
+
+          <div class="about-kirinji-text-block">
+            <p class="about-kirinji-list-heading">代表曲として、</p>
+            <ul class="about-kirinji-song-list">
+              <li><span class="bullet yellow">・</span>エイリアンズ（アルバム『3』収録）</li>
+              <li><span class="bullet blue">・</span>Drifter（8thシングル / アルバム『Fine』収録）</li>
+              <li><span class="bullet pink">・</span>愛のCoda（アルバム『For Beautiful Human Life』収録）</li>
+            </ul>
+            <p>などが挙げられる。</p>
+          </div>
+
+          <div class="about-kirinji-text-block no-border">
+            <p>
+              2013年 春、<br />
+              弟の泰行がグループを脱退してソロアーティストとなり、<br />
+              兄の高樹が5人のメンバーを加えてバンドとして活動を継続。
+            </p>
+          </div>
+
+          <div class="about-kirinji-footer">
+            <a href="#history" class="about-kirinji-next-link">
+              <span>NEXT : 02 HISTORY</span>
+              <span>↓</span>
+            </a>
+            <span>P. 02</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / HISTORY（兄弟時代の軌跡：ドラムロール版） -->
+  <div id="history" class="mm-history-wrapper">
+    <div class="mm-history-inner">
+
+      <!-- 見出し＆年代ジャンプタブ -->
+      <div class="mm-history-header">
+        <div>
+          <span class="mm-history-eyebrow">02 / HISTORY</span>
+          <h2 class="mm-history-heading">
+            <span class="mm-history-serif">History</span>
+            <span class="mm-history-jp">兄弟時代の軌跡</span>
+          </h2>
+        </div>
+
+        <div id="step-switcher" class="mm-history-tabs">
+          <button type="button" data-step-index="0" class="mm-history-pill is-active">1 / 1996–1998</button>
+          <button type="button" data-step-index="1" class="mm-history-pill">2 / 1999–2003</button>
+          <button type="button" data-step-index="2" class="mm-history-pill">3 / 2004–2012</button>
+          <button type="button" data-step-index="3" class="mm-history-pill">4 / 2013</button>
+        </div>
+      </div>
+
+      <!-- 上部固定のドラムロール年号カウンター -->
+      <div id="year-display" class="mm-year-number" aria-live="polite">
+        <span class="mm-digit-slot"><span class="mm-digit">1</span></span>
+        <span class="mm-digit-slot"><span class="mm-digit">9</span></span>
+        <span class="mm-digit-slot"><span class="mm-digit">9</span></span>
+        <span class="mm-digit-slot"><span class="mm-digit">6</span></span>
+      </div>
+
+      <!-- 1: 1996-1998 -->
+      <section class="mm-year-section is-active" data-year="1996">
+        <div class="mm-year-grid">
+          <div class="mm-media-stack">
+            <img
+              class="mm-media-item mm-media-photo"
+              src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80"
+              alt="1996年 結成期のイメージ"
+            />
+            <div class="mm-media-item mm-media-note mm-note-cream">
+              <p class="mm-note-label is-coral">1997.05 / INDIES</p>
+              <p class="mm-note-text">『キリンジ』インディーズデビュー。兄弟2人による緻密な宅録とバンドサウンドの幕開け。</p>
+            </div>
+          </div>
+
+          <div class="mm-year-copy">
+            <div class="mm-year-title">
+              <span class="mm-year-num">1</span>
+              <span class="mm-year-range">1996-1998 / 結成・デビュー</span>
+            </div>
+            <p class="mm-year-desc">
+              兄弟2人でキリンジを結成。1年でインディーズからメジャーデビューを果たし、1998年には1stアルバム『ペイパードライヴァーズミュージック』をリリース。11月には初のツアーを行う。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2: 1999-2003 -->
+      <section class="mm-year-section" data-year="1999">
+        <div class="mm-year-grid">
+          <div class="mm-media-stack">
+            <img
+              class="mm-media-item mm-media-photo"
+              src="https://images.unsplash.com/photo-1461784121038-f088ca1e7714?auto=format&fit=crop&w=600&q=80"
+              alt="初期〜中期のイメージ"
+            />
+            <div class="mm-media-item mm-media-note mm-note-purple">
+              <p class="mm-note-label is-yellow">2000.11 / ALBUM "3"</p>
+              <p class="mm-note-text">「エイリアンズ」「グッデイ・グッバイ」収録。名盤の誕生と初の武道館公演へ。</p>
+            </div>
+          </div>
+
+          <div class="mm-year-copy">
+            <div class="mm-year-title">
+              <span class="mm-year-num">2</span>
+              <span class="mm-year-range">1999-2003 / 初期〜中期</span>
+            </div>
+            <p class="mm-year-desc">
+              『47'45"』『3』『Fine』『For Beautiful Human Life』など、初期〜中期の傑作群を次々と発表。2003年には初の日本武道館公演を成功におさめる。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3: 2004-2012 -->
+      <section class="mm-year-section" data-year="2004">
+        <div class="mm-year-grid">
+          <div class="mm-media-stack">
+            <img
+              class="mm-media-item mm-media-photo"
+              src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
+              alt="音楽性の広がりのイメージ"
+            />
+            <div class="mm-media-item mm-media-note mm-note-cream">
+              <p class="mm-note-label is-purple">10th ANNIVERSARY</p>
+              <p class="mm-note-text">それぞれのソロ活動と並行し、より深く多彩なアレンジへと進化した円熟期。</p>
+            </div>
+          </div>
+
+          <div class="mm-year-copy">
+            <div class="mm-year-title">
+              <span class="mm-year-num">3</span>
+              <span class="mm-year-range">2004-2012 / 音楽性の広がり</span>
+            </div>
+            <p class="mm-year-desc">
+              それぞれのソロ活動と並行し、音楽的アプローチがさらに多様化。デビュー10周年を経験しながら、後期の名盤『7 -seven-』や『BUOYANCY』を生み出す。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4: 2013 -->
+      <section class="mm-year-section" data-year="2013">
+        <div class="mm-year-grid">
+          <div class="mm-media-stack">
+            <img
+              class="mm-media-item mm-media-photo"
+              src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=600&q=80"
+              alt="兄弟時代の終わりのイメージ"
+            />
+            <div class="mm-media-item mm-media-note mm-note-charcoal">
+              <p class="mm-note-label is-coral">2013.04.12 / NHK HALL</p>
+              <p class="mm-note-text">全国ツアー最終公演をもって弟・堀込泰行が脱退。17年間の兄弟時代が幕を下ろす。</p>
+            </div>
+          </div>
+
+          <div class="mm-year-copy">
+            <div class="mm-year-title">
+              <span class="mm-year-num">4</span>
+              <span class="mm-year-range">2013 / 兄弟時代の終わり</span>
+            </div>
+            <p class="mm-year-desc">
+              4月の全国ツアー最終公演をもって弟の泰行が脱退。7月には新メンバーを迎え、バンド「KIRINJI」として再始動することが発表された。
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Music（キリンジの音楽性）セクション -->
+  <section id="music" class="music-pattern-c">
+    <div class="music-c-inner">
+      <div class="music-c-header">
+        <h2>Music <span>キリンジの音楽性</span></h2>
+      </div>
+
+      <div class="music-c-steps">
+        <!-- 01 / SOUND -->
+        <div class="music-c-row is-left">
+          <article class="music-c-card">
+            <p class="music-c-label">01 / SOUND</p>
+            <h3>「コードワークの美しさと圧倒的な音楽性」</h3>
+            <p class="music-c-text">
+              楽曲に高度なコード進行や転調を多用しながらも、耳馴染みの良いポップスに昇華させている点や、切なく美しい旋律から空気感まで伝わってくるような情景描写に定評があり、音楽プロデューサーやアーティストからの評価も極めて高い存在。
+            </p>
+          </article>
+          <div class="music-c-vertical-wrap">
+            <span class="music-c-vertical-caption">HARMONY &amp; MELODY</span>
+          </div>
+        </div>
+
+        <!-- 視線誘導用の斜め破線 -->
+        <div class="music-c-connector" aria-hidden="true">
+          <svg viewBox="0 0 200 60" fill="none">
+            <path d="M10 10 Q 95 48 190 50" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-dasharray="4 6" />
+          </svg>
+        </div>
+
+        <!-- 02 / WORDS -->
+        <div class="music-c-row is-right">
+          <article class="music-c-card">
+            <p class="music-c-label">02 / WORDS</p>
+            <h3>「文学的で独特な世界観の歌詞」</h3>
+            <p class="music-c-text">
+              歌詞からは日常や都市の風景を描いた映像的な美しさが感じられ、どこか毒っぽさやシニカルさも含んだ、少し屈折した視点もあり一筋縄ではいかない魅力を持つ。文学的な比喩表現によって、何年経っても色褪せない普遍性を生み出している。
+            </p>
+          </article>
+          <div class="music-c-vertical-wrap">
+            <span class="music-c-vertical-caption">LYRICAL WORLD</span>
+          </div>
+        </div>
+      </div><!-- /.music-c-steps -->
+
+      <!-- 03 / MOOD SELECTION（「こんなときにはこの曲！」） -->
+      <div class="music-mood-wrap">
+        <div class="music-mood-head">
+          <h3 class="music-mood-title">「こんなときにはこの曲！」</h3>
+          <p class="music-mood-sub">
+            カーソルでかき混ぜたり、気になる気分に触れてみてください（クリックでライナーノーツを表示）
+          </p>
+        </div>
+
+        <div id="blob-stage" class="music-mood-stage">
+          <div class="music-mood-corner music-mood-corner--tl">
+            MOOD CAPSULE TRAY // 05 SELECTIONS &amp; CHARMS
+          </div>
+          <div class="music-mood-corner music-mood-corner--br">
+            STIR WITH CURSOR OR TOUCH
+          </div>
+          <div id="cursor-aura" class="music-cursor-aura"></div>
+        </div>
+      </div>
+    </div><!-- /.music-c-inner -->
+
+    <!-- キリンジに魅了された表現者たち（上部段階タブ＋2段組） -->
+    <section id="creators" class="creators-section">
+      <header class="creators-header">
+        <h2>「キリンジに魅了された表現者たち」</h2>
+        <p>緻密な音楽性や文学的な歌詞の世界観は、ジャンルを超えて多くの表現者を惹きつけてきた。</p>
+      </header>
+
+      <div class="creators-stacked-cards">
+        <!-- Card 01（左タブ） -->
+        <article class="creators-card tab-left">
+          <div class="creators-card-tab-row">
+            <span class="creators-card-tab">Card.01</span>
+          </div>
+          <div class="creators-card-body">
+            <div class="creators-card-media">
+              <!-- ▼ 画像パスを差し替えてください -->
+              <img src="https://placehold.co/1200x525/2f284d/ffffff?text=Card.01+Image" alt="朝焼けの草原で跳ねる女性" />
+            </div>
+            <div class="creators-card-grid">
+              <div class="creators-card-heading">
+                <span class="creators-card-index">INDEX 01</span>
+                <h3 class="creators-card-title">『雨は毛布のように』 × aiko</h3>
+              </div>
+              <div class="creators-card-text">
+                <p>雨の朝に気持ちをそっと底上げしてくれる一曲。</p>
+                <p>コーラスにaikoが参加していることでも知られ、瑞々しい歌声の重なりが楽曲の輪郭をいっそう鮮やかにしている。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 02（中央タブ） -->
+        <article class="creators-card tab-center">
+          <div class="creators-card-tab-row">
+            <span class="creators-card-tab">Card.02</span>
+          </div>
+          <div class="creators-card-body">
+            <div class="creators-card-media">
+              <!-- ▼ 画像パスを差し替えてください -->
+              <img src="https://placehold.co/1200x525/6d3b75/ffffff?text=Card.02+Image" alt="静物の洋梨" />
+            </div>
+            <div class="creators-card-grid">
+              <div class="creators-card-heading">
+                <span class="creators-card-index">INDEX 02</span>
+                <h3 class="creators-card-title">『Drifter』 × ジェーン・スー</h3>
+              </div>
+              <div class="creators-card-text">
+                <p>大切な人との別れや心の揺れに寄り添う『Drifter』。</p>
+                <p>言葉の紡ぎ手であるジェーン・スーも同曲への想いを綴っており、人の記憶や感情に深く刺さる普遍性が光る。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 03（右タブ） -->
+        <article class="creators-card tab-right">
+          <div class="creators-card-tab-row">
+            <span class="creators-card-tab">Card.03</span>
+          </div>
+          <div class="creators-card-body">
+            <div class="creators-card-media">
+              <!-- ▼ 画像パスを差し替えてください -->
+              <img src="https://placehold.co/1200x525/2c5d85/ffffff?text=Card.03+Image" alt="夕暮れの海辺とクラシックカーのカップル" />
+            </div>
+            <div class="creators-card-grid">
+              <div class="creators-card-heading">
+                <span class="creators-card-index">INDEX 03</span>
+                <h3 class="creators-card-title">『車と女』 × 星野 源</h3>
+              </div>
+              <div class="creators-card-text">
+                <p>キリンジへのリスペクトや楽曲愛を公言してきた星野源。</p>
+                <p>代表曲『恋』のイントロを聴いて、『車と女』のメロディーを思い浮かべるファンも多く、時代を超えて響き合うポップスの系譜を感じさせる。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </section>
+
+<!-- Visual（キリンジの視覚表現）セクション -->
+<!-- Visual（キリンジの視覚表現）セクション -->
+<section id="visual" class="kz-visual-section" aria-label="Visual キリンジの視覚表現">
+  <div class="kz-zine-canvas">
+
+    <!-- 1. ヘッダー -->
+    <header class="kz-v-header">
+      <div class="kz-v-title-group">
+        <h2 class="kz-v-title kz-font-serif">Visual</h2>
+        <span class="kz-v-subtitle">キリンジの視覚表現</span>
+      </div>
+      <div class="kz-v-vol kz-font-mono">
+        <span class="kz-v-vol-pill">VOL.01</span>
+        <span>ARCHIVE &amp; ESSAY</span>
+      </div>
+    </header>
+
+    <!-- 2. セクション①：“おもろいジャケ写”（3rdアルバム『3』） -->
+    <div class="kz-v-block kz-reveal is-visible">
+      <div class="kz-v-hero-grid">
+
+        <!-- 左側：ジャケ写＋レコード飛び出し＋縦書き四角ラベル -->
+        <div class="kz-v-hero-left">
+          <div id="albumJacketStage" class="kz-jacket-stage" role="button" tabindex="0" aria-pressed="false" title="クリックで裏面のデザインメモを表示">
+
+            <!-- 横から覗くアナログレコード盤 -->
+            <div class="kz-vinyl" aria-hidden="true">
+              <div class="kz-vinyl-groove-outer">
+                <div class="kz-vinyl-groove-inner">
+                  <div class="kz-vinyl-label">
+                    <span class="kz-font-mono kz-vl-top">KIRINJI</span>
+                    <span class="kz-font-serif kz-vl-mid">“3”</span>
+                    <span class="kz-font-mono kz-vl-bot">2000 / LP</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3Dフリップするジャケット本体 -->
+            <div class="kz-jacket-flipper">
+              <!-- 表面 -->
+              <div class="kz-jacket-face kz-jacket-front">
+                <div class="kz-jf-top">
+                  <span class="kz-font-mono kz-jf-album">3rd ALBUM (2000)</span>
+                  <span class="kz-font-mono kz-jf-flip">↻ FLIP</span>
+                </div>
+                <svg viewBox="0 0 300 200" class="kz-jf-svg" preserveAspectRatio="none" aria-hidden="true">
+                  <polygon points="40,145 92,84 144,145" fill="#9c7349" />
+                  <polygon points="92,84 144,145 108,145" fill="#6d4d2d" />
+                  <polygon points="104,150 186,52 268,150" fill="#b98a58" />
+                  <polygon points="186,52 268,150 203,150" fill="#7c5633" />
+                  <polygon points="186,52 167,75 196,75" fill="#f1e8da" opacity="0.88" />
+                  <rect x="0" y="142" width="300" height="58" fill="#e59b3c" />
+                  <path d="M0,152 Q85,145 165,155 T300,148 L300,200 L0,200 Z" fill="#d48424" opacity="0.65" />
+                </svg>
+              </div>
+
+              <!-- 裏面 -->
+              <div class="kz-jacket-face kz-jacket-back">
+                <div>
+                  <div class="kz-jb-head">
+                    <span class="kz-font-mono kz-jb-badge">COVER TRIVIA</span>
+                    <span class="kz-font-mono kz-jb-return">↻ RETURN</span>
+                  </div>
+                  <p class="kz-font-serif kz-jb-title">なぜ砂漠にピラミッド？</p>
+                  <p class="kz-jb-text">
+                    英アート集団ヒプノシス（Hipgnosis）が手掛けた10cc『Deceptive Bends』(1977)の裏ジャケ構図を引用。静けさの中にユーモアを忍ばせるキリンジらしい仕掛け。
+                  </p>
+                </div>
+                <div class="kz-font-mono kz-jb-foot">
+                  <span>ART DIRECTION STUDY</span>
+                  <span>2000.11.08</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1文字ずつ囲んだ縦書き見出し -->
+          <div class="kz-v-char-strip" aria-label="“おもろいジャケ写”">
+            <span class="kz-char-box is-quote">“</span>
+            <span class="kz-char-box">お</span>
+            <span class="kz-char-box">も</span>
+            <span class="kz-char-box">ろ</span>
+            <span class="kz-char-box">い</span>
+            <span class="kz-char-box is-lime">ジ</span>
+            <span class="kz-char-box is-lime">ャ</span>
+            <span class="kz-char-box is-lime">ケ</span>
+            <span class="kz-char-box is-lime">写</span>
+            <span class="kz-char-box is-quote">”</span>
+          </div>
+        </div>
+
+
+        <!-- 右側：キャッチ＆解説 -->
+        <div class="kz-v-hero-right">
+          <div class="kz-v-meta-row">
+            <span class="kz-v-meta-badge kz-font-mono">JACKET ARCHIVE</span>
+            <span class="kz-v-meta-sub kz-font-mono">KIRINJI / 3</span>
+          </div>
+          <h3 class="kz-v-hero-heading kz-font-serif">
+            音楽史に輝く、<br />
+            まさしく金字塔…！
+          </h3>
+          <div class="kz-v-hero-copy">
+            <p>代表曲「エイリアンズ」を収録した3rdアルバム『3』（2000年）は、音楽史に輝く、まさしく金字塔…！</p>
+            <p>そのジャケットの元ネタは、イギリスのバンド<strong class="kz-txt-lime">10ccの『Deceptive Bends』</strong>の裏ジャケット。</p>
+            <p>ちなみに表ジャケットは、<strong class="kz-txt-under">サザンオールスターズがベストアルバムでオマージュ</strong>している。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下部図解：元ネタ＆オマージュ比較スケール -->
+      <div class="kz-v-timeline">
+        <div class="kz-v-tl-head kz-font-mono">
+          <span class="kz-v-tl-label"><i class="kz-sq-lime"></i>HOMAGE TIMELINE &amp; SCALE / ジャケットの系譜</span>
+          <span class="kz-v-tl-range">[1977 → 1998 → 2000]</span>
+        </div>
+
+        <div class="kz-v-ruler">
+          <span class="kz-font-mono kz-rt-left">[1977]</span>
+          <span class="kz-font-mono kz-rt-center">[1998]</span>
+          <span class="kz-font-mono kz-rt-right">[2000]</span>
+        </div>
+
+        <div class="kz-v-tl-grid">
+          <div class="kz-tl-card">
+            <div class="kz-tl-thumb kz-thumb-10cc">
+              <strong class="kz-font-mono">10cc</strong>
+              <span>1977</span>
+            </div>
+            <div class="kz-tl-body">
+              <span class="kz-tl-tag kz-font-mono is-white">元ネタ（裏ジャケ）</span>
+              <p class="kz-tl-name">10cc『Deceptive Bends』</p>
+              <p class="kz-tl-desc">砂漠のピラミッド構図の源流</p>
+            </div>
+          </div>
+
+          <div class="kz-tl-card">
+            <div class="kz-tl-thumb kz-thumb-sas">
+              <strong class="kz-font-serif">SAS</strong>
+              <span>1998</span>
+            </div>
+            <div class="kz-tl-body">
+              <span class="kz-tl-tag kz-font-mono is-translucent">表ジャケをオマージュ</span>
+              <p class="kz-tl-name">サザン『海のYeah!!』</p>
+              <p class="kz-tl-desc">同じ10cc盤の“表”を引用</p>
+            </div>
+          </div>
+
+          <div class="kz-tl-card is-highlight">
+            <div class="kz-tl-thumb kz-thumb-k3">
+              <strong class="kz-font-serif">“3”</strong>
+              <span class="kz-font-mono">2000</span>
+            </div>
+            <div class="kz-tl-body">
+              <span class="kz-tl-tag kz-font-mono is-purple">裏ジャケをオマージュ</span>
+              <p class="kz-tl-name">キリンジ『3』</p>
+              <p class="kz-tl-desc">「エイリアンズ」収録の名盤</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 区切りティッカー① -->
+    <div class="kz-ticker-wrap" aria-hidden="true">
+      <div class="kz-ticker-track kz-font-mono">
+        <span>★ KIRINJI VISUAL SELECTION ★ MUSIC VIDEO ARCHIVE 01 : GOOD DAY GOOD BYE (1999) ★ SURREALISM &amp; POP HUMOR ★</span>
+        <span>★ KIRINJI VISUAL SELECTION ★ MUSIC VIDEO ARCHIVE 01 : GOOD DAY GOOD BYE (1999) ★ SURREALISM &amp; POP HUMOR ★</span>
+      </div>
+    </div>
+
+    <!-- 3. セクション②：おもろいMV①『グッデイ・グッバイ』 -->
+    <div class="kz-v-block kz-mv-block kz-reveal">
+      <div class="kz-tv-wrap">
+        <!-- 左上ステッカー -->
+        <div class="kz-sticker-round kz-badge-float">
+          <span class="kz-font-hand-en kz-st-en">Check It!</span>
+          <span class="kz-font-serif kz-st-jp">シュールな<br />小宇宙</span>
+        </div>
+
+        <!-- 右下付箋メモ -->
+        <div class="kz-sticky-note is-white">
+          <div class="kz-sticky-tape"></div>
+          <p class="kz-font-hand-jp">✎ 店員たちの謎ステップとサンドイッチに注目！</p>
+        </div>
+
+        <!-- クリーム色のレトロTV筐体 -->
+        <div class="kz-tv-body is-cream">
+          <div class="kz-tv-layout">
+            <div class="kz-mv-player">
+              <iframe
+                src="https://www.youtube.com/embed/LPoYL0CG8Ig?si=b0luQiFkGRaP88pk"
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="kz-tv-panel is-cream-panel">
+              <div class="kz-tv-ch is-dark kz-font-mono">CH-01</div>
+              <div class="kz-tv-dials">
+                <div class="kz-dial"><span class="kz-dial-line is-r45"></span></div>
+                <div class="kz-dial"><span class="kz-dial-line is-rm12"></span></div>
+              </div>
+              <div class="kz-tv-vents" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kz-mv-caption">
+        <div class="kz-mv-heading-row">
+          <span class="kz-yt-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+          <h3 class="kz-font-serif kz-mv-heading">おもろいMV①『グッデイ・グッバイ』</h3>
+        </div>
+        <p class="kz-font-serif kz-mv-text">
+          奇妙な喫茶店に、謎のステップを踏む店員たち、<br class="kz-br-sm" />
+          淡々とちょいノリな兄弟、そして美味しそうなサンドイッチ。<br />
+          脈絡ありそうでなさそうな断片が心地よい違和感を生む、<br class="kz-br-sm" />
+          キリンジらしいシュールな小宇宙。
+        </p>
+      </div>
+    </div>
+
+    <!-- 区切りティッカー② -->
+    <div class="kz-v-divider-wrap">
+      <div class="kz-v-divider kz-font-mono">
+        <span>ARCHIVE 01 ▲ GOOD DAY GOOD BYE</span>
+        <span>● ● ●</span>
+        <span>ARCHIVE 02 ▼ KIMI NO MUNE NI DAKARETAI</span>
+      </div>
+    </div>
+
+    <!-- 4. セクション③：おもろいMV②『君の胸に抱かれたい』 -->
+    <div class="kz-v-block kz-mv-block kz-reveal">
+      <div class="kz-tv-wrap">
+        <!-- 右上ステッカー -->
+        <div class="kz-sticker-pill kz-font-mono">★ CULT CLASSIC MV!</div>
+
+        <!-- 左下メモカード -->
+        <div class="kz-sticky-note is-lime">
+          <p class="kz-font-hand-jp">✎ 何の説明もなく淡々と連鎖するカオスな光景…！</p>
+        </div>
+
+        <!-- ダークスタジオモニター筐体 -->
+        <div class="kz-tv-body is-dark">
+          <div class="kz-tv-layout is-reverse">
+            <div class="kz-mv-player is-dark-screen">
+              <iframe
+                src="https://www.youtube.com/embed/NDGWq8jKZsI?si=K_cFi2DjdmtgoK8s"
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <div class="kz-tv-panel is-dark-panel">
+              <div class="kz-tv-ch is-coral kz-font-mono">CH-02</div>
+              <div class="kz-tv-dials is-with-led">
+                <span class="kz-led" title="POWER ON"></span>
+                <div class="kz-dial is-dark-dial"><span class="kz-dial-line is-lime-line"></span></div>
+              </div>
+              <div class="kz-font-mono kz-tv-stereo">STEREO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kz-mv-caption">
+        <div class="kz-mv-heading-row">
+          <span class="kz-yt-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+          <h3 class="kz-font-serif kz-mv-heading">おもろいMV②『君の胸に抱かれたい』</h3>
+        </div>
+        <div class="kz-mv-text-stack kz-font-serif">
+          <p>
+            一度見たら忘れられない怪作。<br />
+            脈絡のないシュールな光景が、何の説明もなく淡々と連鎖する。
+          </p>
+          <p>
+            映像だけでなく歌詞にも、捻れたユーモアが宿っている。<br />
+            惚れ込んだ側の情けなさと愛おしさが滲む言葉選びが、<br class="kz-br-sm" />
+            映像のカオスな世界観と絶妙に絡み合う。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 結びのプルクォート -->
+    <div class="kz-v-block kz-quote-block kz-reveal">
+      <div class="kz-quote-card">
+        <div class="kz-quote-mark kz-font-serif" aria-hidden="true">“</div>
+        <p class="kz-quote-text kz-font-serif">
+          どこかおかしい。<br />
+          けれど、その「おかしさ」こそが<span class="kz-quote-accent">キリンジの真骨頂</span>だ。
+        </p>
+        <div class="kz-quote-end kz-font-mono">— END OF VISUAL SECTION —</div>
+      </div>
+    </div>
+
+    <!-- 6. フッター（ZINEページネーション） -->
+    <footer class="kz-v-footer kz-font-mono">
+      <span>KIRINJI ZINE — VISUAL SELECTION</span>
+      <div class="kz-v-pagination">
+        <span class="is-dim">← PREV</span>
+        <span class="is-curr">VISUAL / 01</span>
+        <span class="is-dim">NEXT →</span>
+      </div>
+    </footer>
+
+  </div>
+</section>
+    
+    <!-- 05 / AND BEYOND : 兄弟時代のその先 -->
+<section id="and-beyond" class="ab-section" aria-label="05 / And Beyond 兄弟時代のその先">
+  <!-- Historyの空色から静かに着地する極細のトランジション帯 -->
+  <div class="ab-transition-band" aria-hidden="true"></div>
+
+  <div class="ab-container">
+
+    <!-- セクションインデックス & タイトル -->
+    <header class="ab-header">
+      <div class="ab-index-bar ab-font-mono">
+        <div class="ab-index-left">
+          <span class="ab-index-dot"></span>
+          <span>05 / AND BEYOND</span>
+        </div>
+        <span>EPILOGUE &amp; CONTINUATION</span>
+      </div>
+
+      <div class="ab-title-row">
+        <div>
+          <h2 class="ab-title ab-font-fraunces">And Beyond</h2>
+          <p class="ab-subtitle ab-font-serif">兄弟時代のその先</p>
+        </div>
+        <p class="ab-period ab-font-mono">
+          APRIL 2013 — PRESENT<br />
+          TWO STREAMS FLOWING APART
+        </p>
+      </div>
+    </header>
+
+    <!-- 【序章】分岐と旅立ち：一本の川が二つに分かれる情景 -->
+    <div class="ab-intro">
+      <figure class="ab-hero-figure">
+        <div class="ab-hero-frame">
+          <img
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=85"
+            alt="大地のなかを分かれながら流れていく川"
+            class="ab-photo-dry"
+          />
+        </div>
+        <figcaption class="ab-hero-caption ab-font-mono">
+          <span>FIG. 05-A — TWO STREAMS INTO THE SEA</span>
+          <span>2013.04 TOUR FINAL</span>
+        </figcaption>
+      </figure>
+
+      <div class="ab-intro-copy ab-font-serif">
+        <p class="ab-intro-main">
+          2013年4月全国ツアーの最終公演をもって、弟・泰行が脱退。<br />
+          脱退時にファンへのメッセージで<br />
+          「一本の川も二つに分かれる時がある」と語られたように、<br />
+          それぞれが表現の海へと向かう二本の流れとなった。
+        </p>
+        <p class="ab-intro-quote">
+          二つに分かれた川の水が、どこまでも遠くへ流れていきますように。
+        </p>
+      </div>
+    </div>
+
+    <!-- 一本の川が二つに分かれる視覚的アンカー -->
+    <div class="ab-river-anchor" aria-hidden="true">
+      <div class="ab-river-stem"></div>
+      <div class="ab-river-node"></div>
+      <div class="ab-river-branches">
+        <div class="ab-river-branch is-left"></div>
+        <div class="ab-river-branch is-right"></div>
+      </div>
+    </div>
+
+    <!-- 【中盤】二つの流れ：静謐と余白（泰行）／ 流動性と更新（高樹） -->
+    <div class="ab-streams-grid">
+
+      <!-- 左の流れ：堀込泰行 / 『馬の骨』 -->
+      <article class="ab-stream-card is-left">
+        <div class="ab-stream-meta ab-font-mono">
+          <span>STREAM I — YASUYUKI HORIGOME</span>
+          <span class="ab-tag-terracotta">SOLO / ACOUSTIC</span>
+        </div>
+
+        <div class="ab-polaroid-wrap">
+          <div class="ab-polaroid ab-rot-neg">
+            <div class="ab-polaroid-img is-square">
+              <img
+                src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85"
+                alt="静かなテーブルの上に置かれた白い骨のオブジェ"
+                class="ab-photo-dry"
+              />
+            </div>
+            <div class="ab-polaroid-cap ab-font-mono">
+              <span>“UMA NO HONE”</span>
+              <span>ARCHIVAL NOTE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ab-stream-text ab-font-sans">
+          <p>
+            脱退後、弟・泰行がソロ名義に掲げたのは『馬の骨』。<br />
+            『麒麟児』と対になるような、皮肉の効いた鮮やかな命名センスに、<br />
+            ただただ感動する。
+          </p>
+          <p class="is-soft">
+            気負いのないアコースティックな唯一無二のボーカルで、<br />
+            今も聴き手の日常にそっと寄り添い続けている。
+          </p>
+        </div>
+      </article>
+
+      <!-- 右の流れ：堀込高樹 / 現在のKIRINJI -->
+      <article class="ab-stream-card is-right">
+        <div class="ab-stream-meta ab-font-mono">
+          <span>STREAM II — TAKAKI HORIGOME</span>
+          <span class="ab-tag-purple">FLUID COLLECTIVE</span>
+        </div>
+
+        <div class="ab-update-box">
+          <p class="ab-update-eyebrow ab-font-mono">2013 → NOW / CONSTANT UPDATE</p>
+          <p class="ab-update-text ab-font-sans">
+            一方、兄・高樹は編成を固定しない流動的な体制へと舵を切り、<br />
+            現在のKIRINJIを更新し続けている。
+          </p>
+          <div class="ab-update-foot ab-font-mono">
+            <span>BAND → FLUID ENSEMBLE</span>
+            <span>KIRINJI</span>
+          </div>
+        </div>
+
+        <div class="ab-bridge-copy">
+          <p class="ab-font-serif">
+            そんな今のKIRINJIから、思い入れのある2曲を挙げたい。
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- 【終章】日常と非日常の交錯：2曲のエピソード -->
+    <div class="ab-epilogue">
+      <div class="ab-epilogue-head ab-font-mono">
+        <span>PERSONAL LINER NOTES — TWO TRACKS</span>
+        <span>EVERYDAY &amp; DETOUR</span>
+      </div>
+
+      <!-- 2枚のポラロイド風スナップ -->
+      <div class="ab-snap-grid">
+        <figure class="ab-polaroid ab-rot-neg">
+          <div class="ab-polaroid-img is-landscape">
+            <img
+              src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=85"
+              alt="朝の光が差し込む通路を歩く人々"
+              class="ab-photo-dry"
+            />
+          </div>
+          <figcaption class="ab-polaroid-cap ab-font-mono">
+            <span>01 / BEFORE WORK</span>
+            <span>『時間がない』</span>
+          </figcaption>
+        </figure>
+
+        <figure class="ab-polaroid ab-rot-pos">
+          <div class="ab-polaroid-img is-landscape is-dark-bg">
+            <img
+              src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85"
+              alt="霧と光のなかに佇む人々のシルエット"
+              class="ab-photo-mono"
+            />
+          </div>
+          <figcaption class="ab-polaroid-cap ab-font-mono">
+            <span>02 / SEARCH DETOUR</span>
+            <span>『非ゼロ和ゲーム』</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 2曲のテキスト -->
+      <div class="ab-tracks-grid">
+        <div class="ab-track-item">
+          <div class="ab-track-head">
+            <span class="ab-track-num is-terracotta ab-font-fraunces">01.</span>
+            <span class="ab-track-label ab-font-mono">TRACK 01 / COMMUTE</span>
+          </div>
+          <p class="ab-track-text ab-font-sans">
+            1曲目は、仕事に忙殺されていた頃、<br />
+            出勤前によく聴いていた『時間がない』。<br />
+            現状を前向きに運んでくれるような音楽の軽やかさに救われた。<br />
+            サラリーマンが愉快に踊るMVもまた魅力的。
+          </p>
+        </div>
+
+        <div class="ab-track-item">
+          <div class="ab-track-head">
+            <span class="ab-track-num is-purple ab-font-fraunces">02.</span>
+            <span class="ab-track-label ab-font-mono">TRACK 02 / SERENDIPITY</span>
+          </div>
+          <p class="ab-track-text ab-font-sans">
+            2曲目は、洋画『メッセージ』の象徴的な台詞が気になって調べると、<br />
+            思いがけずKIRINJIの楽曲に行き着いた『非ゼロ和ゲーム』。<br />
+            好きなものが思いがけず繋がる楽しさと、<br />
+            日々を生き抜くユーモアがここにある。
+<span class="ab-track-punch">"「ぐぐれよ。」"</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 静かなページフッター -->
+    <footer class="ab-footer ab-font-mono">
+      <span>M Magazine — Special Feature : KIRINJI</span>
+      <span>AND BEYOND // END OF FEATURE</span>
+    </footer>
+
+  </div>
+</section>
+    <!-- 06 / AFTERWORD : 制作後記 -->
+<section id="afterword" class="aw-section" aria-label="制作後記 特集「兄弟時代のキリンジの魅力」のこぼれ話">
+  <div class="aw-card">
+    <!-- 背景：微細なフィルムノイズ＆重なる山並みSVG -->
+    <div class="aw-grain" aria-hidden="true"></div>
+    <svg
+      class="aw-mountains"
+      viewBox="0 0 1200 260"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <!-- 奥の山並み -->
+      <path
+        d="M0,185 L95,148 L175,166 L265,128 L355,158 L455,112 L545,142 L645,104 L745,146 L840,122 L945,156 L1045,118 L1135,144 L1200,132 L1200,260 L0,260 Z"
+        fill="rgba(122, 92, 148, 0.34)"
+      />
+      <!-- 中間の山並み -->
+      <path
+        d="M0,204 L110,162 L215,184 L310,144 L420,174 L515,134 L620,168 L725,136 L825,172 L930,138 L1035,164 L1130,140 L1200,162 L1200,260 L0,260 Z"
+        fill="rgba(92, 66, 120, 0.48)"
+      />
+      <!-- 手前の山並み（濃い影） -->
+      <path
+        d="M0,222 L80,182 L160,152 L245,196 L335,204 L425,168 L505,198 L605,184 L700,206 L795,174 L885,156 L965,188 L1065,162 L1145,194 L1200,180 L1200,260 L0,260 Z"
+        fill="rgba(58, 42, 84, 0.78)"
+      />
+      <!-- 最前面の稜線 -->
+      <path
+        d="M0,234 L125,198 L250,222 L380,188 L520,226 L660,196 L790,218 L920,182 L1050,212 L1160,194 L1200,208 L1200,260 L0,260 Z"
+        fill="#33264A"
+      />
+    </svg>
+
+    <div class="aw-inner">
+      <!-- 見出し -->
+      <header class="aw-header">
+        <span class="aw-title-label">制作後記</span>
+        <span class="aw-book-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M20 7.5C16.5 4.8 11.2 4.3 5 6v19c6.2-1.7 11.5-1.2 15 1.5" />
+            <path d="M20 7.5C23.5 4.8 28.8 4.3 35 6v19c-6.2-1.7-11.5-1.2-15 1.5" />
+            <line x1="20" y1="7.5" x2="20" y2="26.5" />
+          </svg>
+        </span>
+        <h2 class="aw-title-main">特集「兄弟時代のキリンジの魅力」のこぼれ話</h2>
+      </header>
+
+      <!-- 本文 -->
+      <div class="aw-body">
+        <p>
+          キリンジを知ったきっかけは、2016年。D.A.N.が出演した「ぷらナタ」のYouTubeだった。
+        </p>
+
+        <p>
+          「私を構成する9枚のアルバム」という企画で紹介されていたのが、キリンジの『3』。<br class="aw-br-pc" />
+          Vo. 櫻木さんは『エイリアンズ』を、「こんな曲ができたらやめてもいいかな」<br class="aw-br-pc" />
+          と言うほどの大名曲と絶賛していた。気になって聴いてみると、ドはまり。
+        </p>
+
+        <p>
+          好きなものは、思いがけず繋がっている。
+        </p>
+
+        <p>
+          この特集が、あなたの「好き」とキリンジが繋がるきっかけになったら。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- DECEMBER SPECIAL : NOW PLAYING -->
+<section id="now-playing" class="np-section" aria-label="December Special Now Playing">
+  <div class="np-card">
+    <p class="np-eyebrow">
+      <span class="np-dec">December</span> Special <span class="np-sep">|</span> Now Playing
+    </p>
+
+    <div class="np-embed np-embed--spotify">
+      <iframe
+        src="https://open.spotify.com/embed/track/0idCR8BqzbOAIrJliiH8Ha?utm_source=generator&theme=0"
+        title="千年紀末に降る雪は - キリンジ (Spotify)"
+        loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>
+    <!-- FOOTER -->
+<footer class="m-footer" aria-label="サイトフッター">
+  <div class="m-footer__inner">
+    <!-- 上部メッセージ -->
+    <div class="m-footer__message">
+      <p class="m-footer__heading">Thanks for reading.</p>
+      <p class="m-footer__sub">A little journey into the music of KIRINJI.</p>
+    </div>
+
+    <hr class="m-footer__rule" />
+
+    <!-- 中段：左ロゴ / 右ナビ・SNS・クレジット -->
+    <div class="m-footer__main">
+      <!-- 左カラム：WMロゴ（画像がある場合は src を差し替え） -->
+      <div class="m-footer__brand">
+        <a href="#" class="m-footer__logo-link" aria-label="トップへ戻る">
+          <!-- ▼ 実際のWMロゴ画像を使う場合は下の <img> のコメントを外し、SVGを削除してください -->
+          <!-- <img src="images/wm-logo-white.png" alt="WM" class="m-footer__logo-img" /> -->
+          <svg class="m-footer__logo-svg" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WM">
+            <text x="12" y="64" class="m-footer__logo-text">W</text>
+            <text x="64" y="96" class="m-footer__logo-text">M</text>
+          </svg>
+        </a>
+      </div>
+
+      <!-- 右カラム：リンク・SNS・クレジット -->
+      <div class="m-footer__info">
+        <nav class="m-footer__nav" aria-label="フッターナビゲーション">
+          <a href="#about">About KIRINJI</a>
+          <a href="#history">History</a>
+          <a href="#music">Music</a>
+          <a href="#visual">Visual</a>
+          <a href="#and-beyond">And Beyond</a>
+          <a href="#afterword">Creator's Note</a>
+        </nav>
+
+        <!-- SNSアイコン（各 href を実際のURLに差し替えてください） -->
+        <div class="m-footer__socials" aria-label="SNSリンク">
+          <!-- X -->
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4l16 16M20 4L4 20" />
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <!-- Threads -->
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12c0-4.4-3-8-7-8s-7 3.6-7 8 3 8 7 8c2.6 0 4.8-1.1 6-3" />
+              <path d="M15 11.8c0-1.9-1.2-3.3-3-3.3-1.4 0-2.5.8-2.8 2" />
+              <path d="M9.5 14.2c0 1.4 1.1 2.3 2.7 2.3 1.8 0 2.8-1.2 2.8-3v-1.7c-1.1-.6-2.8-.6-4.1.1-1 .5-1.4 1.3-1.4 2.3Z" />
+            </svg>
+          </a>
+          <!-- Spotify -->
+          <a href="https://open.spotify.com/intl-ja/track/0idCR8BqzbOAIrJliiH8Ha" target="_blank" rel="noopener noreferrer" aria-label="Spotify">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M7.5 9.8c3-.9 6.5-.7 9.2.6" />
+              <path d="M8.2 12.8c2.5-.7 5.3-.5 7.5.5" />
+              <path d="M9 15.6c2-.5 4.2-.3 5.9.5" />
+            </svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="5.5" width="19" height="13" rx="4" />
+              <polygon points="10,9.2 15.2,12 10,14.8" />
+            </svg>
+          </a>
+        </div>
+
+        <hr class="m-footer__subrule" />
+
+        <div class="m-footer__credits">
+          <p>Planning, Edit &amp; Development : Mai.</p>
+          <p>Research, Text &amp; Art Direction : Meg.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- コピーライト -->
+    <p class="m-footer__copyright">© 2026 MM magazine</p>
+  </div>
+</footer>
+
+  <!-- Music ライナーノーツ用モーダル -->
+  <div id="detail-modal" class="music-modal hidden-modal" aria-hidden="true">
+    <div id="detail-card" class="music-modal-card" style="background-color: #80463B; border-color: #FFF8F2;">
+      <div class="music-modal-top">
+        <span id="modal-tag" class="music-modal-tag">KIRINJI MUSIC SELECTION</span>
+        <button id="modal-close" type="button" aria-label="閉じる" class="music-modal-close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modal-mood" class="music-modal-mood">“台風”が過ぎたあと、晴天の中、荒れた街を歩く時</p>
+      <h2 id="modal-title" class="music-modal-title">『台風一過』</h2>
+      <div id="modal-meta" class="music-modal-meta">
+        <span>収録：Album『Fine』(1999) / 作詞・作曲：堀込高樹</span>
+      </div>
+      <p id="modal-notes" class="music-modal-notes"></p>
+
+      <div class="music-player">
+        <button id="modal-play-btn" type="button" class="music-player-btn" aria-label="試聴プレビューを再生">
+          <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+        </button>
+        <div class="music-player-body">
+          <div class="music-player-info">
+            <span id="player-status">試聴プレビュー（ZINEサンプル）</span>
+            <span id="player-time" class="music-player-time">0:00 / 0:30</span>
+          </div>
+          <div class="music-player-bar-bg">
+            <div id="player-progress" class="music-player-bar-fill"></div>
+          </div>
+        </div>
+        <div id="eq-indicator" class="music-eq">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/header.js" defer></script>
+  <script src="js/history.js" defer></script>
+  <script src="js/music.js" defer></script>
+  <script src="js/visual.js" defer></script>
+</body>
+</html>

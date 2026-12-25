@@ -1,0 +1,139 @@
+/* セクション全体（親要素の背景がテラコッタ赤の場合） */
+.music-mood-section {
+  --mood-bg: #d95a43; /* 画像の背景色に近いトーン */
+  --mood-text: #fdf7f2;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  background-color: var(--mood-bg);
+  color: var(--mood-text);
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+.music-mood-title {
+  text-align: center;
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin: 0 0 40px;
+}
+
+/* デスクトップ用：画像と同じ自由配置のボード */
+.mood-board {
+  position: relative;
+  min-height: 620px;
+  margin: 0 auto;
+}
+
+/* ブロブ共通スタイル */
+.mood-blob {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 34px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 24px rgba(45, 18, 12, 0.14);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease;
+  cursor: pointer;
+}
+
+.mood-blob:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 16px 32px rgba(45, 18, 12, 0.22);
+  z-index: 5;
+}
+
+.mood-blob__inner {
+  text-align: center;
+}
+
+.mood-blob__song {
+  margin: 0 0 10px;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.mood-blob__desc {
+  margin: 0;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  opacity: 0.95;
+}
+
+/* 個別の配置・色・有機的な形（border-radius 8値指定） */
+.mood-blob--taifu {
+  top: 20px;
+  left: 2%;
+  width: 39%;
+  min-height: 195px;
+  background-color: #ebb29c;
+  color: #3d211b;
+  border-color: rgba(255, 255, 255, 0.55);
+  border-radius: 58% 42% 61% 39% / 48% 55% 45% 52%;
+}
+
+.mood-blob--yatsu {
+  top: 10px;
+  right: 2%;
+  width: 44%;
+  min-height: 210px;
+  background-color: #6b372c;
+  color: #f9efe9;
+  border-radius: 42% 58% 48% 52% / 56% 42% 58% 44%;
+}
+
+.mood-blob--jonathan {
+  top: 205px;
+  left: 28%;
+  width: 40%;
+  min-height: 190px;
+  background-color: #6d3a5c;
+  color: #f9eff5;
+  border-radius: 63% 37% 54% 46% / 44% 58% 42% 56%;
+  z-index: 2;
+}
+
+.mood-blob--shootin {
+  top: 365px;
+  left: 3%;
+  width: 47%;
+  min-height: 215px;
+  background-color: #c2658d;
+  color: #fff6fa;
+  border-radius: 36% 64% 45% 55% / 52% 40% 60% 48%;
+}
+
+.mood-blob--siren {
+  top: 375px;
+  right: 4%;
+  width: 34%;
+  min-height: 185px;
+  background-color: #9e8a9c;
+  color: #fdf8fc;
+  border-radius: 55% 45% 38% 62% / 60% 48% 52% 40%;
+}
+
+/* スマホ・タブレット対応（重なりを解除して縦積みに） */
+@media (max-width: 768px) {
+  .mood-board {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .mood-blob {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    min-height: 150px;
+  }
+}

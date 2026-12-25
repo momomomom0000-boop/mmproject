@@ -1,0 +1,231 @@
+/* =========================================
+   01 / ABOUT (About KIRINJI) セクション用CSS
+   ========================================= */
+.about-kirinji-section {
+  background-color: var(--color-cream, #fffce6); /* ページ全体のクリーム色背景 */
+  padding: 64px 16px;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  box-sizing: border-box;
+  scroll-margin-top: var(--header-height-scrolled, 76px); /* 固定ヘッダー分のアンカー余白 */
+}
+
+.about-kirinji-section *,
+.about-kirinji-section *::before,
+.about-kirinji-section *::after {
+  box-sizing: border-box;
+}
+
+/* 見開きコンテナ */
+.about-kirinji-spread {
+  max-width: 1120px;
+  margin: 0 auto;
+  background-color: #9e65a3; /* 紫色の背景 */
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* 上部ヘッダーバー */
+.about-kirinji-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.about-kirinji-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+}
+
+.about-kirinji-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #f4d03f;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.about-kirinji-header-center {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+
+.about-kirinji-header-right {
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* 2カラムレイアウト */
+.about-kirinji-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* 左カラム */
+.about-kirinji-col-left {
+  padding: 36px 32px 20px;
+  border-right: 1px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.about-kirinji-title {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  color: #4a4358;
+  text-shadow: 2px 2px 0 #ffffff, -1px -1px 0 #ffffff, 1px -1px 0 #ffffff, -1px 1px 0 #ffffff;
+  margin: 0 0 28px 0;
+  line-height: 1.1;
+}
+
+.about-kirinji-visual-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.about-kirinji-image-wrap {
+  flex: 1;
+  background: #ffffff;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.about-kirinji-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.about-kirinji-vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 18px;
+  letter-spacing: 0.25em;
+  margin: 8px 0 0 0;
+  padding-top: 4px;
+}
+
+.about-kirinji-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+
+/* 右カラム */
+.about-kirinji-col-right {
+  padding: 36px 40px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-kirinji-text-block {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-kirinji-text-block.no-border {
+  border-bottom: none;
+}
+
+.about-kirinji-text-block p {
+  margin: 0;
+}
+
+.about-kirinji-list-heading {
+  margin-bottom: 14px !important;
+}
+
+.about-kirinji-song-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px 0;
+}
+
+.about-kirinji-song-list li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.about-kirinji-song-list .bullet {
+  font-size: 18px;
+  margin-right: 6px;
+  line-height: 1;
+}
+.about-kirinji-song-list .bullet.yellow { color: #f4d03f; }
+.about-kirinji-song-list .bullet.blue   { color: #6ec6f5; }
+.about-kirinji-song-list .bullet.pink   { color: #f06292; }
+
+/* 各カラム下部フッター */
+.about-kirinji-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 24px;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.about-kirinji-next-link {
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.about-kirinji-next-link:hover {
+  opacity: 0.75;
+}
+
+/* レスポンシブ対応（スマホ・タブレット縦向き） */
+@media (max-width: 768px) {
+  .about-kirinji-section {
+    padding: 40px 16px;
+  }
+
+  .about-kirinji-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 12px 16px;
+  }
+
+  .about-kirinji-body {
+    grid-template-columns: 1fr;
+  }
+
+  .about-kirinji-col-left {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 24px 20px;
+  }
+
+  .about-kirinji-col-right {
+    padding: 24px 20px;
+  }
+
+  .about-kirinji-vertical-text {
+    font-size: 15px;
+    letter-spacing: 0.18em;
+  }
+}

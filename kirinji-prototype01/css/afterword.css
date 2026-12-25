@@ -1,0 +1,176 @@
+/* =====================================================================
+   06 / AFTERWORD : 制作後記
+====================================================================== */
+.aw-section {
+  --aw-ink-title: #3f334a;
+  --aw-ink-body: #ffffff;
+  --aw-cream: #fff8dc;
+
+  background-color: var(--aw-cream);
+  padding: 56px 24px 80px;
+  font-family: "Noto Sans JP", "Zen Kaku Gothic New", sans-serif;
+  box-sizing: border-box;
+}
+
+.aw-section *,
+.aw-section *::before,
+.aw-section *::after {
+  box-sizing: border-box;
+}
+
+/* 角丸カード本体（薄紫〜夕暮れのグラデーション背景） */
+.aw-card {
+  position: relative;
+  max-width: 1024px;
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #b6a5cc 0%,
+    #a88cb8 38%,
+    #c6a3ba 64%,
+    #e2c0b6 76%,
+    #6c5184 100%
+  );
+  box-shadow: 0 22px 50px -18px rgba(51, 38, 74, 0.35);
+}
+
+/* 微細な紙・星屑ノイズ */
+.aw-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 0);
+  background-size: 97px 83px, 149px 113px;
+  background-position: 12px 18px, 46px 62px;
+}
+
+/* 山並みシルエット */
+.aw-mountains {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 44%;
+  min-height: 150px;
+  display: block;
+  pointer-events: none;
+}
+
+/* テキストコンテナ */
+.aw-inner {
+  position: relative;
+  z-index: 2;
+  padding: 56px 40px 156px;
+  text-align: center;
+}
+
+/* 見出し行 */
+.aw-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 40px;
+  color: var(--aw-ink-title);
+}
+
+.aw-title-label {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.aw-book-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 32px;
+  color: var(--aw-ink-title);
+  transform: translateY(1px);
+}
+
+.aw-book-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.aw-title-main {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+/* 本文 */
+.aw-body {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  color: var(--aw-ink-body);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 10px rgba(63, 51, 74, 0.25);
+}
+
+.aw-body p {
+  margin: 0;
+}
+
+/* レスポンシブ */
+@media (max-width: 767px) {
+  .aw-section {
+    padding: 36px 16px 56px;
+  }
+
+  .aw-card {
+    border-radius: 16px;
+  }
+
+  .aw-inner {
+    padding: 40px 22px 128px;
+  }
+
+  .aw-header {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .aw-title-label,
+  .aw-title-main {
+    font-size: 19px;
+  }
+
+  .aw-book-icon {
+    width: 34px;
+    height: 25px;
+  }
+
+  .aw-body {
+    font-size: 15px;
+    gap: 22px;
+    line-height: 1.9;
+    text-align: left;
+  }
+
+  .aw-br-pc {
+    display: none;
+  }
+
+  .aw-mountains {
+    height: 36%;
+    min-height: 110px;
+  }
+}

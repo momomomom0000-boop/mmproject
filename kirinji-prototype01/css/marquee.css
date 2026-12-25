@@ -1,0 +1,234 @@
+/* =========================================
+   M Magazine — OBI Marquee Component
+   ========================================= */
+.obi-marquee {
+  --obi-bg: #ffffff;
+  --obi-ink: #2d1e40;
+  --obi-accent: #d96b43;
+  --obi-border-soft: rgba(45, 30, 64, 0.25);
+  --obi-speed: 22s;
+
+  --obi-font-gothic: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  --obi-font-mincho: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --obi-font-mono: "IBM Plex Mono", "Courier New", Consolas, monospace;
+
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  background-color: var(--obi-bg);
+  color: var(--obi-ink);
+  border-top: 2px solid var(--obi-ink);
+  border-bottom: 2px solid var(--obi-ink);
+  box-shadow: inset 0 1px 0 var(--obi-border-soft), inset 0 -1px 0 var(--obi-border-soft);
+  font-family: var(--obi-font-gothic);
+  overflow: hidden;
+  user-select: none;
+  position: relative;
+  z-index: 2;
+}
+
+.obi-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  flex-shrink: 0;
+  background-color: var(--obi-bg);
+  z-index: 2;
+}
+
+.obi-side--left {
+  border-right: 1px solid var(--obi-border-soft);
+}
+
+.obi-side--right {
+  border-left: 1px solid var(--obi-border-soft);
+}
+
+.obi-logo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--obi-ink);
+  padding: 2px 8px;
+  line-height: 1.15;
+  font-family: var(--obi-font-mono);
+}
+
+.obi-logo-top {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--obi-ink);
+  padding-bottom: 1px;
+  width: 100%;
+  text-align: center;
+}
+
+.obi-logo-bottom {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  padding-top: 1px;
+}
+
+.obi-spec-meta {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--obi-font-mono);
+  line-height: 1.25;
+}
+
+.obi-stereo {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.obi-rpm {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.obi-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.obi-track {
+  display: flex;
+  width: max-content;
+  animation: obi-scroll var(--obi-speed) linear infinite;
+  will-change: transform;
+}
+
+.obi-marquee:hover .obi-track,
+.obi-marquee:active .obi-track,
+.obi-marquee:focus-within .obi-track {
+  animation-play-state: paused;
+}
+
+.obi-marquee-group {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.obi-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0 18px;
+}
+
+.obi-star {
+  color: var(--obi-accent);
+  font-family: var(--obi-font-mincho);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.obi-dash {
+  color: var(--obi-border-soft);
+  font-family: var(--obi-font-mincho);
+  font-size: 13px;
+  letter-spacing: -0.05em;
+  padding: 0 4px;
+}
+
+.obi-catalog {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.3;
+  font-family: var(--obi-font-mono);
+}
+
+.obi-cat-no {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.obi-price {
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+.obi-barcode-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.obi-barcode {
+  width: 68px;
+  height: 22px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--obi-ink) 0px,
+    var(--obi-ink) 2px,
+    transparent 2px,
+    transparent 4px,
+    var(--obi-ink) 4px,
+    var(--obi-ink) 5px,
+    transparent 5px,
+    transparent 8px,
+    var(--obi-ink) 8px,
+    var(--obi-ink) 11px,
+    transparent 11px,
+    transparent 13px,
+    var(--obi-ink) 13px,
+    var(--obi-ink) 14px,
+    transparent 14px,
+    transparent 16px
+  );
+}
+
+.obi-jan {
+  font-family: var(--obi-font-mono);
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+@keyframes obi-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .obi-track {
+    animation: none;
+  }
+}
+
+/* レスポンシブ調整 */
+@media (max-width: 768px) {
+  .obi-side {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .obi-spec-meta,
+  .obi-barcode-wrap {
+    display: none;
+  }
+  .obi-item {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+}

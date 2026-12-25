@@ -1,0 +1,366 @@
+.kz-visual {
+  --kz-v-bg: #8e5694;
+  --kz-v-bg-dark: #6f3f75;
+  --kz-v-ink: #ffffff;
+  --kz-v-dark: #1d1620;
+  --kz-v-yellow: #f6e05e;
+  --kz-v-pink: #d56da3;
+  --kz-v-border: 2px solid #2b1d2e;
+
+  background: var(--kz-v-bg);
+  color: var(--kz-v-ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  border-radius: 16px;
+  padding: 28px 24px;
+  overflow: hidden;
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.kz-visual *, .kz-visual *::before, .kz-visual *::after {
+  box-sizing: border-box;
+}
+
+/* ヘッダー */
+.kz-visual .kz-v-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+}
+.kz-visual .kz-v-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.kz-visual .kz-v-title {
+  margin: 0;
+  font-size: 2rem;
+  font-family: Georgia, serif;
+}
+.kz-visual .kz-v-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+}
+.kz-visual .kz-v-badge {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+/* ヒーロー（ジャケ写＋縦書き＋解説） */
+.kz-visual .kz-v-hero {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) auto 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+
+/* フリップカード */
+.kz-visual .kz-v-flip-card {
+  aspect-ratio: 1 / 1;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.kz-visual .kz-v-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.kz-visual .kz-v-flip-card.is-flipped .kz-v-flip-inner {
+  transform: rotateY(180deg);
+}
+.kz-visual .kz-v-flip-front,
+.kz-visual .kz-v-flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 6px 6px 0 rgba(29, 22, 32, 0.25);
+}
+.kz-visual .kz-v-flip-front {
+  background: linear-gradient(180deg, #f3e6f7 0%, #f7be6d 55%, #d9822b 100%);
+  color: var(--kz-v-dark);
+}
+.kz-visual .kz-v-flip-back {
+  background: var(--kz-v-dark);
+  color: var(--kz-v-ink);
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  gap: 8px;
+}
+.kz-visual .kz-v-flip-back h4 { margin: 8px 0 0; font-size: 1rem; color: var(--kz-v-yellow); }
+.kz-visual .kz-v-flip-back p { margin: 0; font-size: 0.85rem; line-height: 1.6; }
+
+.kz-visual .kz-v-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+.kz-visual .kz-v-pill {
+  background: var(--kz-v-yellow);
+  color: var(--kz-v-dark);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.kz-visual .kz-v-cover-art {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+.kz-visual .kz-v-pyramid {
+  position: absolute;
+  bottom: 22%;
+  width: 0;
+  height: 0;
+  border-left: 48px solid transparent;
+  border-right: 48px solid transparent;
+  border-bottom: 68px solid #5c3a21;
+}
+.kz-visual .kz-v-p1 { left: 10%; transform: scale(0.8); }
+.kz-visual .kz-v-p2 { right: 8%; border-bottom-color: #7c4d25; }
+.kz-visual .kz-v-dune {
+  position: absolute;
+  inset: auto -10% 0 -10%;
+  height: 30%;
+  background: #e09f3e;
+  border-radius: 50% 50% 0 0;
+}
+
+/* 縦書き帯 */
+.kz-visual .kz-v-vertical-strip {
+  writing-mode: vertical-rl;
+  background: #fff;
+  color: var(--kz-v-dark);
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  padding: 12px 6px;
+  font-size: 0.9rem;
+  border-left: 4px solid var(--kz-v-yellow);
+}
+
+/* エッセイ本文 */
+.kz-visual .kz-v-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+}
+.kz-visual .kz-v-tag {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.kz-visual .kz-v-essay h3 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  line-height: 1.35;
+}
+.kz-visual .kz-v-essay p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.kz-visual .kz-v-essay strong {
+  background: rgba(255, 255, 255, 0.22);
+  padding: 0 3px;
+}
+
+/* タイムライン */
+.kz-visual .kz-v-timeline-box {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 24px;
+}
+.kz-visual .kz-v-timeline-head,
+.kz-visual .kz-v-ruler {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+.kz-visual .kz-v-ruler {
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+.kz-visual .kz-v-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.kz-visual .kz-v-tl-card {
+  background: #fff;
+  color: var(--kz-v-dark);
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.kz-visual .kz-v-tl-thumb {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: #fff;
+}
+.kz-visual .kz-v-thumb-dark { background: #2d1b2e; }
+.kz-visual .kz-v-thumb-blue { background: #2b4c7e; }
+.kz-visual .kz-v-thumb-yellow { background: #f6e05e; color: #1d1620; }
+.kz-visual .kz-v-tl-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+.kz-visual .kz-v-tl-tag {
+  background: #6c637a;
+  color: #fff;
+  font-size: 0.6rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  width: fit-content;
+  margin-bottom: 2px;
+}
+.kz-visual .kz-v-tag-pink { background: var(--kz-v-pink); }
+
+/* マーキー */
+.kz-visual .kz-v-marquee {
+  background: var(--kz-v-yellow);
+  color: var(--kz-v-dark);
+  font-weight: bold;
+  font-size: 0.78rem;
+  padding: 6px 0;
+  margin: 0 -24px 28px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.kz-visual .kz-v-marquee-track {
+  display: inline-block;
+  animation: kz-v-scroll 22s linear infinite;
+}
+.kz-visual .kz-v-marquee-track span { margin-right: 40px; }
+@keyframes kz-v-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* MVセクション */
+.kz-visual .kz-v-mv-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.kz-visual .kz-v-mv-grid.kz-v-reverse .kz-v-tv-frame { order: 2; }
+.kz-visual .kz-v-tv-frame {
+  background: var(--kz-v-dark);
+  border-radius: 10px;
+  padding: 12px;
+  border: 3px solid #3c2b40;
+}
+.kz-visual .kz-v-tv-screen {
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.kz-visual .kz-v-tv-screen iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 6px;
+}
+.kz-visual .kz-v-tv-label { font-size: 0.65rem; opacity: 0.7; letter-spacing: 0.1em; }
+.kz-visual .kz-v-play-btn {
+  background: var(--kz-v-yellow);
+  color: var(--kz-v-dark);
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.kz-visual .kz-v-tv-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+.kz-visual .kz-v-badge-yellow {
+  display: inline-block;
+  background: var(--kz-v-yellow);
+  color: var(--kz-v-dark);
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.kz-visual .kz-v-mv-text h3 { margin: 0 0 8px; font-size: 1.2rem; }
+.kz-visual .kz-v-mv-text p { margin: 0 0 8px; font-size: 0.88rem; line-height: 1.65; }
+
+/* 引用 */
+.kz-visual .kz-v-quote {
+  margin: 24px 0 0;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: bold;
+  line-height: 1.7;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+.kz-visual .kz-v-quote span {
+  color: var(--kz-v-yellow);
+}
+
+/* レスポンシブ */
+@media (max-width: 720px) {
+  .kz-visual .kz-v-hero,
+  .kz-visual .kz-v-timeline-grid,
+  .kz-visual .kz-v-mv-grid {
+    grid-template-columns: 1fr;
+  }
+  .kz-visual .kz-v-vertical-strip {
+    writing-mode: horizontal-tb;
+    text-align: center;
+  }
+  .kz-visual .kz-v-mv-grid.kz-v-reverse .kz-v-tv-frame {
+    order: 0;
+  }
+}

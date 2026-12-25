@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>キリンジに魅了された表現者たち — 上部段階タブ＋2段組</title>
+  <style>
+    :root {
+      --bg-page: #d95d39;        /* 外側の背景色 */
+      --card-max-w: 860px;       /* カードの最大幅 */
+      --tab-h: 38px;             /* タブの高さ */
+      --tab-radius: 12px 12px 0 0;
+      --sticky-offset: 24px;     /* 画面上端からの余白 */
+
+      /* 各カードのテーマカラー */
+      --c1: #4f467a; /* Card.01（紫系） */
+      --c2: #9b5fa3; /* Card.02（マゼンタ・ピンク系） */
+      --c3: #4b8bbe; /* Card.03（ブルー系） */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: #fff;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.75;
+      padding: 48px 16px 200px; /* 下にスクロール確認用の余白 */
+    }
+
+    /* セクション見出し・リード文 */
+    .section-header {
+      max-width: var(--card-max-w);
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    /* カード全体を包むコンテナ */
+    .stacked-cards {
+      max-width: var(--card-max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* 各カードの共通設定（Stickyで重なる） */
+    .index-card {
+      position: sticky;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 重なった時に上辺タブが横一列に並ぶよう、topとz-indexを指定 */
+    .index-card:nth-child(1) {
+      --card-color: var(--c1);
+      top: var(--sticky-offset);
+      z-index: 1;
+    }
+    .index-card:nth-child(2) {
+      --card-color: var(--c2);
+      top: var(--sticky-offset);
+      z-index: 2;
+    }
+    .index-card:nth-child(3) {
+      --card-color: var(--c3);
+      top: var(--sticky-offset);
+      z-index: 3;
+    }
+
+    /* 上部タブの配置トラック（左・中・右） */
+    .card-tab-row {
+      display: flex;
+      width: 100%;
+    }
+    .index-card.tab-left .card-tab-row   { justify-content: flex-start; }
+    .index-card.tab-center .card-tab-row { justify-content: center; }
+    .index-card.tab-right .card-tab-row  { justify-content: flex-end; }
+
+    /* タブ本体 */
+    .card-tab {
+      background-color: var(--card-color);
+      height: var(--tab-h);
+      min-width: 140px;
+      padding: 0 24px;
+      border-radius: var(--tab-radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: none;
+    }
+
+    /* カード本体（タブの下に続く部分） */
+    .card-body {
+      background-color: var(--card-color);
+      border-radius: 12px;
+      padding: 20px 24px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    /* タブが左端・右端のときに角丸を自然につなげる */
+    .index-card.tab-left .card-body  { border-top-left-radius: 0; }
+    .index-card.tab-right .card-body { border-top-right-radius: 0; }
+
+    /* ワイド写真エリア */
+    .card-media {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 2段組テキストレイアウト */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card-index {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .card-text p + p {
+      margin-top: 12px;
+    }
+    .card-text {
+      font-size: 0.92rem;
+      opacity: 0.95;
+    }
+
+    /* スマホ幅（640px以下）では1段組に切り替え */
+    @media (max-width: 640px) {
+      .section-header h2 {
+        font-size: 1.35rem;
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .card-tab {
+        min-width: 100px;
+        padding: 0 12px;
+        font-size: 0.75rem;
+      }
+      .card-media {
+        aspect-ratio: 16 / 9;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="section-header">
+    <h2>「キリンジに魅了された表現者たち」</h2>
+    <p>緻密な音楽性や文学的な歌詞の世界観は、ジャンルを超えて多くの表現者を惹きつけてきた。</p>
+  </header>
+
+  <section class="stacked-cards">
+
+    <!-- Card 01（左タブ） -->
+    <article class="index-card tab-left">
+      <div class="card-tab-row">
+        <span class="card-tab">Card.01</span>
+      </div>
+      <div class="card-body">
+        <div class="card-media">
+          <!-- ▼ 画像パスを差し替えてください -->
+          <img src="https://placehold.co/1200x525/2f284d/ffffff?text=Card.01+Image" alt="朝焼けの草原で跳ねる女性" />
+        </div>
+        <div class="card-grid">
+          <div class="card-heading">
+            <span class="card-index">INDEX 01</span>
+            <h3 class="card-title">『雨は毛布のように』 × aiko</h3>
+          </div>
+          <div class="card-text">
+            <p>雨の朝に気持ちをそっと底上げしてくれる一曲。</p>
+            <p>コーラスにaikoが参加していることでも知られ、瑞々しい歌声の重なりが楽曲の輪郭をいっそう鮮やかにしている。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 02（中央タブ） -->
+    <article class="index-card tab-center">
+      <div class="card-tab-row">
+        <span class="card-tab">Card.02</span>
+      </div>
+      <div class="card-body">
+        <div class="card-media">
+          <!-- ▼ 画像パスを差し替えてください -->
+          <img src="https://placehold.co/1200x525/6d3b75/ffffff?text=Card.02+Image" alt="静物の洋梨" />
+        </div>
+        <div class="card-grid">
+          <div class="card-heading">
+            <span class="card-index">INDEX 02</span>
+            <h3 class="card-title">『Drifter』 × ジェーン・スー</h3>
+          </div>
+          <div class="card-text">
+            <p>大切な人との別れや心の揺れに寄り添う『Drifter』。</p>
+            <p>言葉の紡ぎ手であるジェーン・スーも同曲への想いを綴っており、人の記憶や感情に深く刺さる普遍性が光る。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 03（右タブ） -->
+    <article class="index-card tab-right">
+      <div class="card-tab-row">
+        <span class="card-tab">Card.03</span>
+      </div>
+      <div class="card-body">
+        <div class="card-media">
+          <!-- ▼ 画像パスを差し替えてください -->
+          <img src="https://placehold.co/1200x525/2c5d85/ffffff?text=Card.03+Image" alt="夕暮れの海辺とクラシックカーのカップル" />
+        </div>
+        <div class="card-grid">
+          <div class="card-heading">
+            <span class="card-index">INDEX 03</span>
+            <h3 class="card-title">『車と女』 × 星野 源</h3>
+          </div>
+          <div class="card-text">
+            <p>キリンジへのリスペクトや楽曲愛を公言してきた星野源。</p>
+            <p>代表曲『恋』のイントロを聴いて、『車と女』のメロディーを思い浮かべるファンも多く、時代を超えて響き合うポップスの系譜を感じさせる。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+</body>
+</html>

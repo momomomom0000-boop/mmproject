@@ -1,0 +1,227 @@
+/* =========================================
+   ヘッダー本体（フェード切替）
+   ========================================= */
+.m-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.m-header__layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition:
+    opacity var(--header-transition),
+    transform var(--header-transition),
+    visibility var(--header-transition);
+}
+
+/* TOP時レイヤー（初期：表示） */
+.m-header__layer--top {
+  padding: 20px 28px;
+  background: transparent;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.m-header.is-scrolled .m-header__layer--top {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  pointer-events: none;
+}
+
+/* スクロール後レイヤー（初期：非表示） */
+.m-header__layer--scrolled {
+  height: var(--header-height-scrolled);
+  padding: 0 28px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--color-ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.m-header.is-scrolled .m-header__layer--scrolled {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* =========================================
+   WMロゴ表現（3層ステッカー）
+   ========================================= */
+.m-logo {
+  display: inline-block;
+  text-decoration: none;
+  line-height: 0;
+  transition: transform 0.25s ease;
+}
+
+.m-logo:hover {
+  transform: scale(1.04) rotate(-2deg);
+}
+
+.m-logo--large .m-logo__svg {
+  width: 120px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 0 rgba(78, 69, 74, 0.14));
+}
+
+.m-logo--small .m-logo__svg {
+  width: 72px;
+  height: auto;
+  overflow: visible;
+}
+
+.m-logo__text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 74px;
+  letter-spacing: -0.04em;
+}
+
+.m-logo__layer-stroke-dark {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 18px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.m-logo__layer-stroke-white {
+  fill: none;
+  stroke: var(--color-white);
+  stroke-width: 11px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.m-logo__layer-fill {
+  fill: var(--color-coral);
+  stroke: none;
+}
+
+/* =========================================
+   ナビゲーション & ハンバーガー
+   ========================================= */
+.m-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.m-header__nav a {
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.4vw, var(--text-nav));
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.m-header__nav a:hover {
+  color: var(--color-coral);
+}
+
+.m-hamburger {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.m-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-ink);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* =========================================
+   ドロワーメニュー
+   ========================================= */
+.m-drawer {
+  position: fixed;
+  inset: 0;
+  background: var(--color-cream);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.m-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.m-drawer__close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  border: none;
+  background: transparent;
+  font-size: 36px;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.m-drawer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+}
+
+.m-drawer__nav a {
+  font-family: var(--font-serif);
+  font-size: var(--text-card);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+/* レスポンシブ調整 */
+@media (max-width: 768px) {
+  .m-header__layer--top {
+    padding: 16px 20px;
+  }
+  .m-header__layer--scrolled {
+    padding: 0 20px;
+  }
+  .m-logo--large .m-logo__svg {
+    width: 96px;
+  }
+  .m-header__nav {
+    display: none;
+  }
+}

@@ -1,0 +1,181 @@
+/* =========================================
+   キリンジに魅了された表現者たち（上部段階タブ＋2段組）
+   ========================================= */
+.creators-section {
+  --creators-bg: #d66747; /* 上の Music セクションと自然につながる色 */
+  --creators-max-w: 860px;
+  --creators-tab-h: 38px;
+  --creators-sticky-offset: calc(var(--header-height-scrolled, 76px) + 16px);
+
+  --c1: #4f467a; /* Card.01（紫系） */
+  --c2: #9b5fa3; /* Card.02（マゼンタ・ピンク系） */
+  --c3: #4b8bbe; /* Card.03（ブルー系） */
+
+  background-color: var(--creators-bg);
+  color: #fff;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.75;
+  padding: 56px 16px 160px;
+  scroll-margin-top: var(--header-height-scrolled, 76px);
+}
+
+/* セクション見出し・リード文 */
+.creators-header {
+  max-width: var(--creators-max-w);
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.creators-header h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0 0 12px;
+}
+
+.creators-header p {
+  font-size: 0.95rem;
+  opacity: 0.95;
+  margin: 0;
+}
+
+/* カード全体を包むコンテナ */
+.creators-stacked-cards {
+  max-width: var(--creators-max-w);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* 各カードの共通設定（Stickyで重なる） */
+.creators-card {
+  position: sticky;
+  top: var(--creators-sticky-offset);
+  display: flex;
+  flex-direction: column;
+}
+
+.creators-card:nth-child(1) {
+  --card-color: var(--c1);
+  z-index: 1;
+}
+.creators-card:nth-child(2) {
+  --card-color: var(--c2);
+  z-index: 2;
+}
+.creators-card:nth-child(3) {
+  --card-color: var(--c3);
+  z-index: 3;
+}
+
+/* 上部タブの配置トラック（左・中・右） */
+.creators-card-tab-row {
+  display: flex;
+  width: 100%;
+}
+.creators-card.tab-left .creators-card-tab-row   { justify-content: flex-start; }
+.creators-card.tab-center .creators-card-tab-row { justify-content: center; }
+.creators-card.tab-right .creators-card-tab-row  { justify-content: flex-end; }
+
+/* タブ本体 */
+.creators-card-tab {
+  background-color: var(--card-color);
+  height: var(--creators-tab-h);
+  min-width: 140px;
+  padding: 0 24px;
+  border-radius: 12px 12px 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: none;
+}
+
+/* カード本体 */
+.creators-card-body {
+  background-color: var(--card-color);
+  border-radius: 12px;
+  padding: 20px 24px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.creators-card.tab-left .creators-card-body  { border-top-left-radius: 0; }
+.creators-card.tab-right .creators-card-body { border-top-right-radius: 0; }
+
+/* ワイド写真エリア */
+.creators-card-media {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.creators-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 2段組テキストレイアウト */
+.creators-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.creators-card-index {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.creators-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.creators-card-text {
+  font-size: 0.92rem;
+  opacity: 0.95;
+}
+
+.creators-card-text p {
+  margin: 0;
+}
+
+.creators-card-text p + p {
+  margin-top: 12px;
+}
+
+/* スマホ幅（640px以下）では1段組に切り替え */
+@media (max-width: 640px) {
+  .creators-header h2 {
+    font-size: 1.35rem;
+  }
+  .creators-card-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .creators-card-tab {
+    min-width: 100px;
+    padding: 0 12px;
+    font-size: 0.75rem;
+  }
+  .creators-card-media {
+    aspect-ratio: 16 / 9;
+  }
+}

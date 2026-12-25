@@ -1,0 +1,226 @@
+/* =========================================
+   02 / HISTORY セクション（衝突防止プレフィックス付き）
+========================================= */
+.mm-history-section {
+  --mm-hist-bg: #6f9de0;        /* ページのブルー背景 */
+  --mm-hist-text: #ffffff;      /* 基本テキスト色 */
+  --mm-hist-accent: #1d3557;    /* メモカード内の文字色 */
+  --mm-hist-paper: #faf4e8;     /* メモカードの紙色 */
+  --mm-hist-line: rgba(255, 255, 255, 0.45);
+
+  background-color: var(--mm-hist-bg);
+  color: var(--mm-hist-text);
+  padding: 48px 5vw 80px;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.mm-history-section *,
+.mm-history-section *::before,
+.mm-history-section *::after {
+  box-sizing: border-box;
+}
+
+/* ヘッダー */
+.mm-history-header {
+  max-width: 1120px;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.mm-history-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  opacity: 0.85;
+  margin: 0 0 8px;
+  font-family: monospace;
+}
+
+.mm-history-heading {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mm-history-serif {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mm-history-jp {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* タブボタン */
+.mm-history-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mm-history-tab {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--mm-hist-line);
+  color: var(--mm-hist-text);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-family: monospace;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.mm-history-tab:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.mm-history-tab.is-active {
+  background: #ffffff;
+  color: var(--mm-hist-bg);
+  border-color: #ffffff;
+  font-weight: 700;
+}
+
+/* 中央の大きな年号 */
+.mm-history-year-wrap {
+  max-width: 1120px;
+  margin: 0 auto 56px;
+  border-top: 1px solid var(--mm-hist-line);
+  border-bottom: 1px solid var(--mm-hist-line);
+  padding: 28px 0;
+  text-align: center;
+}
+
+.mm-history-year {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(4.5rem, 12vw, 9.5rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* 下部コンテンツ */
+.mm-history-content {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.mm-history-content.is-fading,
+.mm-history-year.is-fading {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* 左側テキスト */
+.mm-history-item-title {
+  margin: 0 0 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+}
+
+.mm-history-item-num {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.mm-history-desc {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--mm-hist-line);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  opacity: 0.95;
+}
+
+/* 右側ビジュアル */
+.mm-history-visual {
+  position: relative;
+  padding-bottom: 36px;
+}
+
+.mm-history-photo-card {
+  width: 85%;
+  margin-left: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+  transform: rotate(-2deg);
+  background: #222;
+}
+
+.mm-history-photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.mm-history-note-card {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 68%;
+  background: var(--mm-hist-paper);
+  color: var(--mm-hist-accent);
+  padding: 16px 20px;
+  border-radius: 4px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  transform: rotate(1.5deg);
+}
+
+.mm-history-note-label {
+  margin: 0 0 6px;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #b5542b;
+}
+
+.mm-history-note-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+  .mm-history-content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .mm-history-photo-card {
+    width: 100%;
+  }
+
+  .mm-history-note-card {
+    position: relative;
+    width: 92%;
+    margin: -24px auto 0;
+  }
+}

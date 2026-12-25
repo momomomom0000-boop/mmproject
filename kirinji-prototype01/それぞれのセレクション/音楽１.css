@@ -1,0 +1,142 @@
+.music-pattern-c {
+  background-color: #d66747; /* 背景オレンジ */
+  color: #fff;
+  padding: 56px 40px 72px;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+.music-c-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 14px;
+  margin-bottom: 40px;
+}
+
+.music-c-header h2 {
+  font-family: "Georgia", serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.music-c-header h2 span {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* ステップ全体のコンテナ */
+.music-c-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 各行：カード + 縦書きキャプション */
+.music-c-row {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 72%;
+  max-width: 620px;
+}
+
+.music-c-row.is-left {
+  align-self: flex-start;
+}
+
+.music-c-row.is-right {
+  align-self: flex-end;
+}
+
+/* カード本体 */
+.music-c-card {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 12px;
+  padding: 28px 32px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.music-c-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+  margin: 0 0 10px;
+}
+
+.music-c-card h3 {
+  font-family: "Shippori Mincho", "Yu Mincho", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.music-c-text {
+  font-size: 13.5px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  margin: 0;
+  opacity: 0.95;
+}
+
+/* 右端の縦書き英語キャプション */
+.music-c-vertical-wrap {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.music-c-vertical-caption {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: "Georgia", serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+/* カード間の斜め破線 */
+.music-c-connector {
+  width: 180px;
+  margin: -6px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.music-c-connector svg {
+  width: 100%;
+  height: auto;
+}
+
+/* スマホ対応（768px以下は縦積み） */
+@media (max-width: 768px) {
+  .music-pattern-c {
+    padding: 40px 20px 56px;
+  }
+
+  .music-c-row {
+    width: 100%;
+  }
+
+  .music-c-row.is-left,
+  .music-c-row.is-right {
+    align-self: stretch;
+  }
+
+  .music-c-card {
+    padding: 22px 20px;
+  }
+
+  .music-c-connector {
+    width: 120px;
+    margin: 0 auto;
+  }
+}

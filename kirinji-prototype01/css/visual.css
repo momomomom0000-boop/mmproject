@@ -1,0 +1,986 @@
+/* =====================================================================
+   Visual（キリンジの視覚表現）— ZINE Editorial Layout
+====================================================================== */
+.kz-visual-section {
+  --kz-purple-main: #985d99;
+  --kz-purple-deep: #854d86;
+  --kz-purple-dark: #6f3d70;
+  --kz-lime: #e8f086;
+  --kz-coral: #ff7a6b;
+  --kz-cream: #f8f5ed;
+  --kz-ink: #221e22;
+
+  padding: 48px 16px 64px;
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  color: var(--kz-ink);
+  box-sizing: border-box;
+}
+
+.kz-visual-section *,
+.kz-visual-section *::before,
+.kz-visual-section *::after {
+  box-sizing: border-box;
+}
+
+/* フォントユーティリティ */
+.kz-font-serif { font-family: "Shippori Mincho", serif; }
+.kz-font-mono { font-family: "Space Mono", monospace; }
+.kz-font-hand-en { font-family: "Caveat", cursive; }
+.kz-font-hand-jp { font-family: "Yomogi", cursive; }
+
+/* ZINE本体シート */
+.kz-zine-canvas {
+  max-width: 780px;
+  margin: 0 auto;
+  background-color: var(--kz-purple-main);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0),
+    linear-gradient(180deg, #9c619d 0%, #925793 52%, #864d87 100%);
+  background-size: 18px 18px, 100% 100%;
+  border-radius: 2rem;
+  box-shadow: 0 24px 60px rgba(45, 20, 45, 0.32);
+  overflow: hidden;
+  color: #fff;
+  position: relative;
+}
+
+/* 1. ヘッダー */
+.kz-v-header {
+  padding: 36px 40px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kz-v-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.kz-v-title {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.kz-v-subtitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.kz-v-vol {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kz-v-vol-pill {
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+}
+
+/* 共通ブロック余白 */
+.kz-v-block {
+  padding: 36px 40px 44px;
+}
+
+/* 2. ヒーロー（ジャケ写＋縦書き＋解説） */
+.kz-v-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: center;
+}
+
+.kz-v-hero-left {
+  grid-column: span 7 / span 7;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 16px;
+  position: relative;
+}
+
+/* ジャケ写＆レコード飛び出し・3Dフリップ */
+.kz-jacket-stage {
+  perspective: 1100px;
+  position: relative;
+  width: 256px;
+  height: 256px;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.kz-vinyl {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: #18181b;
+  border: 2px solid #3f3f46;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(0) rotate(0deg);
+}
+
+.kz-jacket-stage:hover .kz-vinyl,
+.kz-jacket-stage.show-vinyl .kz-vinyl {
+  transform: translateX(36%) rotate(135deg);
+}
+
+.kz-vinyl-groove-outer {
+  width: 208px;
+  height: 208px;
+  border-radius: 50%;
+  border: 1px solid rgba(63, 63, 70, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kz-vinyl-groove-inner {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  border: 1px solid rgba(63, 63, 70, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kz-vinyl-label {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--kz-lime);
+  color: #18181b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.kz-vl-top { font-size: 8px; font-weight: 700; }
+.kz-vl-mid { font-size: 14px; font-weight: 900; line-height: 1; margin: 2px 0; }
+.kz-vl-bot { font-size: 7px; }
+
+.kz-jacket-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.75s cubic-bezier(0.34, 1.45, 0.64, 1);
+  transform-style: preserve-3d;
+  box-shadow: 10px 14px 24px rgba(30, 10, 30, 0.45);
+}
+
+.kz-jacket-stage.is-flipped .kz-jacket-flipper {
+  transform: rotateY(180deg);
+}
+
+.kz-jacket-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 2px;
+}
+
+.kz-jacket-front {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: linear-gradient(180deg, #e6f0f6 0%, #f4eee3 55%, #e59b3c 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kz-jf-top {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.kz-jf-album {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #44403c;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+
+.kz-jf-flip {
+  font-size: 9px;
+  color: #292524;
+  background: var(--kz-lime);
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+
+.kz-jacket-stage:hover .kz-jf-flip {
+  transform: scale(1.05);
+}
+
+.kz-jf-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-top: auto;
+}
+
+.kz-jacket-back {
+  transform: rotateY(180deg);
+  background: var(--kz-cream);
+  color: #292524;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid #1c1917;
+}
+
+.kz-jb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #d6d3d1;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.kz-jb-badge {
+  font-size: 9px;
+  font-weight: 700;
+  background: #1c1917;
+  color: var(--kz-lime);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.kz-jb-return { font-size: 9px; color: #78716c; }
+.kz-jb-title { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: #1c1917; }
+.kz-jb-text { margin: 0; font-size: 11px; line-height: 1.65; color: #44403c; }
+
+.kz-jb-foot {
+  font-size: 9px;
+  color: #78716c;
+  border-top: 1px dashed #d6d3d1;
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 1文字ずつ囲んだ縦書き見出し */
+.kz-v-char-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 2px;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+.kz-char-box {
+  width: 32px;
+  height: 32px;
+  background: #fff;
+  color: #1c1917;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.kz-char-box.is-quote { color: #7c467d; }
+.kz-char-box.is-lime { background: var(--kz-lime); }
+
+/* 右側テキスト */
+.kz-v-hero-right {
+  grid-column: span 5 / span 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kz-v-meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.kz-v-meta-badge {
+  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.kz-v-meta-sub { font-size: 11px; color: rgba(255, 255, 255, 0.75); }
+
+.kz-v-hero-heading {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.kz-v-hero-copy {
+  border-left: 2px solid var(--kz-lime);
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.kz-v-hero-copy p { margin: 0; }
+.kz-txt-lime { font-weight: 700; color: var(--kz-lime); }
+.kz-txt-under {
+  font-weight: 700;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--kz-lime);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* タイムライン比較スケール */
+.kz-v-timeline {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.kz-v-tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.kz-v-tl-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.kz-sq-lime {
+  width: 8px;
+  height: 8px;
+  background: var(--kz-lime);
+  display: inline-block;
+}
+
+.kz-v-tl-range { color: rgba(255, 255, 255, 0.65); }
+
+.kz-v-ruler {
+  height: 10px;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  margin-bottom: 16px;
+  position: relative;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.55) 0px,
+    rgba(255, 255, 255, 0.55) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+.kz-v-ruler span {
+  position: absolute;
+  top: -14px;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.kz-rt-left { left: 12px; }
+.kz-rt-center { left: 50%; transform: translateX(-50%); }
+.kz-rt-right { right: 12px; color: var(--kz-lime) !important; font-weight: 700; }
+
+.kz-v-tl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kz-tl-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kz-tl-card.is-highlight {
+  background: var(--kz-cream);
+  color: #1c1917;
+  border: 2px solid var(--kz-lime);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.kz-tl-thumb {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.kz-tl-thumb span { font-size: 7px; margin-top: 2px; opacity: 0.85; }
+.kz-thumb-10cc { background: #292524; color: var(--kz-lime); border: 1px solid rgba(255, 255, 255, 0.4); }
+.kz-thumb-sas { background: #2d4863; color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); }
+.kz-thumb-k3 { background: linear-gradient(180deg, #bae6fd 0%, #f59e0b 100%); color: #1c1917; border: 1px solid #a8a29e; font-size: 12px; }
+
+.kz-tl-body { font-size: 11px; line-height: 1.35; }
+.kz-tl-tag {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-bottom: 3px;
+}
+
+.kz-tl-tag.is-white { background: #fff; color: #1c1917; }
+.kz-tl-tag.is-translucent { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.kz-tl-tag.is-purple { background: var(--kz-purple-deep); color: #fff; }
+
+.kz-tl-name { margin: 0; font-weight: 700; }
+.kz-tl-desc { margin: 2px 0 0; font-size: 10px; opacity: 0.78; }
+
+/* マーキー帯 */
+.kz-ticker-wrap {
+  background: var(--kz-lime);
+  color: #1c1917;
+  padding: 8px 0;
+  border-top: 2px solid #1c1917;
+  border-bottom: 2px solid #1c1917;
+  overflow: hidden;
+  user-select: none;
+}
+
+.kz-ticker-track {
+  display: flex;
+  width: max-content;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  animation: kzTickerSlide 26s linear infinite;
+}
+
+.kz-ticker-wrap:hover .kz-ticker-track {
+  animation-play-state: paused;
+}
+
+.kz-ticker-track span { margin: 0 16px; white-space: nowrap; }
+
+@keyframes kzTickerSlide {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* MVセクション */
+.kz-mv-block { padding: 44px 40px 48px; }
+.kz-tv-wrap { position: relative; max-width: 672px; margin: 0 auto; }
+
+/* ステッカー＆付箋 */
+.kz-sticker-round {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  z-index: 20;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--kz-lime);
+  color: #1c1917;
+  border: 2px solid #1c1917;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4px;
+}
+
+.kz-st-en { font-size: 16px; font-weight: 700; line-height: 1; color: #7c467d; }
+.kz-st-jp { font-size: 13px; font-weight: 900; line-height: 1.15; margin-top: 2px; }
+
+.kz-badge-float {
+  animation: kzBadgeFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes kzBadgeFloat {
+  0%, 100% { transform: rotate(-6deg) translateY(0px); }
+  50% { transform: rotate(-3deg) translateY(-4px); }
+}
+
+.kz-sticker-pill {
+  position: absolute;
+  top: -16px;
+  right: -20px;
+  z-index: 20;
+  background: var(--kz-coral);
+  color: #0c0a09;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid #1c1917;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.25);
+  transform: rotate(6deg);
+}
+
+.kz-sticky-note {
+  position: absolute;
+  bottom: -16px;
+  z-index: 20;
+  padding: 8px 14px;
+  border-radius: 4px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.22);
+}
+
+.kz-sticky-note p { margin: 0; font-size: 12px; font-weight: 700; line-height: 1.4; }
+.kz-sticky-note.is-white {
+  right: -16px;
+  max-width: 205px;
+  background: #fffdf7;
+  color: #292524;
+  border: 1px solid #d6d3d1;
+  transform: rotate(2deg);
+}
+
+.kz-sticky-tape {
+  width: 32px;
+  height: 8px;
+  background: rgba(152, 93, 153, 0.4);
+  margin: -14px auto 4px;
+  border-radius: 2px;
+}
+
+.kz-sticky-note.is-lime {
+  left: -16px;
+  max-width: 215px;
+  background: var(--kz-lime);
+  color: #1c1917;
+  border: 1px solid #1c1917;
+  transform: rotate(-2deg);
+}
+
+/* TV筐体フレーム */
+.kz-tv-body {
+  padding: 20px;
+  border-radius: 1.8rem;
+}
+
+.kz-tv-body.is-cream {
+  background: var(--kz-cream);
+  color: #1c1917;
+  border: 3px solid #1c1917;
+  box-shadow: 0 18px 40px rgba(30, 10, 30, 0.45);
+}
+
+.kz-tv-body.is-dark {
+  background: #231f24;
+  color: #fff;
+  border: 3px solid var(--kz-lime);
+  box-shadow: 0 18px 40px rgba(25, 8, 25, 0.5);
+}
+
+.kz-tv-layout {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.kz-tv-layout.is-reverse { flex-direction: row-reverse; }
+
+.kz-mv-player {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 16 / 9;
+  background: #1c1917;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid #292524;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.kz-mv-player.is-dark-screen {
+  background: #000;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.kz-crt-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+  background-size: 100% 4px;
+}
+
+.kz-mv-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+}
+
+.kz-mv-cover.is-ch1 { background: linear-gradient(135deg, #292524 0%, #2c1f2d 50%, #1c1917 100%); }
+.kz-mv-cover.is-ch2 { background: linear-gradient(45deg, #0c0a09 0%, #382139 50%, #1c1917 100%); }
+
+.kz-mv-ch-badge {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.kz-mv-ch-badge.is-lime { color: var(--kz-lime); border: 1px solid rgba(232, 240, 134, 0.5); }
+.kz-mv-ch-badge.is-coral { color: var(--kz-coral); border: 1px solid rgba(255, 122, 107, 0.5); }
+
+.kz-mv-play-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s;
+}
+
+.kz-mv-play-circle svg { width: 24px; height: 24px; margin-left: 2px; }
+.kz-mv-player:hover .kz-mv-play-circle { transform: scale(1.1); }
+
+.kz-mv-cover-title { margin: 12px 0 0; font-size: 1rem; font-weight: 700; color: #fff; }
+.kz-mv-cover-hint { margin: 4px 0 0; font-size: 10px; color: #a8a29e; }
+
+.kz-mv-iframe-slot {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #000;
+}
+
+.kz-mv-iframe-slot iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.is-hidden { display: none !important; }
+
+/* TVサイドパネル */
+.kz-tv-panel {
+  width: 64px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kz-tv-panel.is-cream-panel { background: #ebe6d8; border: 1px solid #d6d3d1; }
+.kz-tv-panel.is-dark-panel { background: #292524; border: 1px solid rgba(255, 255, 255, 0.15); }
+
+.kz-tv-ch {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.kz-tv-ch.is-dark { background: #1c1917; color: var(--kz-lime); }
+.kz-tv-ch.is-coral { background: var(--kz-coral); color: #0c0a09; }
+
+.kz-tv-dials { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+
+.kz-dial {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #44403c;
+  border: 2px solid #1c1917;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kz-dial.is-dark-dial { background: #1c1917; border-color: #57534e; }
+.kz-dial-line { width: 2px; height: 14px; background: var(--kz-cream); border-radius: 99px; }
+.kz-dial-line.is-r45 { transform: rotate(45deg); }
+.kz-dial-line.is-rm12 { transform: rotate(-12deg); }
+.kz-dial-line.is-lime-line { background: var(--kz-lime); transform: rotate(-45deg); }
+
+.kz-tv-vents { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 0 4px; }
+.kz-tv-vents span { height: 2px; width: 100%; background: #a8a29e; border-radius: 2px; }
+
+.kz-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: kzPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes kzPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.kz-tv-stereo { font-size: 9px; color: #a8a29e; letter-spacing: -0.02em; }
+
+/* MV解説テキスト */
+.kz-mv-caption {
+  max-width: 576px;
+  margin: 32px auto 0;
+  text-align: center;
+}
+
+.kz-mv-heading-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.kz-yt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 20px;
+  background: #ff0000;
+  border-radius: 5px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+
+.kz-yt-badge svg { width: 12px; height: 12px; margin-left: 1px; }
+
+.kz-mv-heading {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.kz-mv-text,
+.kz-mv-text-stack p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 2.05;
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: 0.04em;
+}
+
+.kz-mv-text-stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* 区切りティッカー② */
+.kz-v-divider-wrap { padding: 0 40px; }
+.kz-v-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* 5. 結びのプルクォート */
+.kz-quote-block { padding: 16px 40px 56px; }
+.kz-quote-card {
+  max-width: 576px;
+  margin: 0 auto;
+  background: rgba(122, 66, 123, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.kz-quote-mark {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--kz-lime);
+  margin-bottom: 8px;
+  user-select: none;
+}
+
+.kz-quote-text {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+
+.kz-quote-accent {
+  color: var(--kz-lime);
+  text-decoration: underline wavy rgba(232, 240, 134, 0.7);
+  text-underline-offset: 8px;
+}
+
+.kz-quote-end {
+  margin-top: 20px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* 6. フッター */
+.kz-v-footer {
+  padding: 16px 40px;
+  background: var(--kz-purple-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.kz-v-pagination { display: flex; align-items: center; gap: 16px; }
+.kz-v-pagination .is-dim { opacity: 0.6; }
+.kz-v-pagination .is-curr { color: var(--kz-lime); font-weight: 700; }
+
+/* スクロール出現アニメーション */
+.kz-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kz-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* レスポンシブ */
+@media (max-width: 767px) {
+  .kz-visual-section { padding: 24px 0 40px; }
+  .kz-zine-canvas { border-radius: 0; }
+  .kz-v-header {
+    padding: 28px 24px 20px;
+    flex-direction: column;
+    text-align: center;
+  }
+  .kz-v-block,
+  .kz-mv-block { padding: 32px 24px 40px; }
+  .kz-v-divider-wrap { padding: 0 24px; }
+  .kz-quote-block { padding: 16px 24px 48px; }
+  .kz-v-footer { padding: 16px 24px; }
+
+  .kz-v-hero-grid { grid-template-columns: 1fr; }
+  .kz-v-hero-left,
+  .kz-v-hero-right { grid-column: auto; }
+  .kz-v-hero-left { justify-content: center; gap: 12px; }
+  .kz-jacket-stage { width: 224px; height: 224px; }
+  .kz-vinyl { width: 208px; height: 208px; }
+  .kz-vinyl-groove-outer { width: 176px; height: 176px; }
+  .kz-vinyl-groove-inner { width: 128px; height: 128px; }
+  .kz-vinyl-label { width: 64px; height: 64px; }
+  .kz-char-box { width: 28px; height: 28px; font-size: 14px; }
+
+  .kz-v-tl-grid { grid-template-columns: 1fr; }
+
+  .kz-sticker-round { width: 80px; height: 80px; left: -8px; }
+  .kz-sticker-pill { right: -8px; }
+  .kz-sticky-note { display: none; }
+
+  .kz-tv-body { padding: 14px; }
+  .kz-tv-layout,
+  .kz-tv-layout.is-reverse { flex-direction: column; }
+  .kz-tv-panel {
+    width: 100%;
+    flex-direction: row;
+    padding: 8px 12px;
+  }
+  .kz-tv-dials { flex-direction: row; }
+  .kz-tv-vents { display: none; }
+
+  .kz-v-divider { font-size: 9px; gap: 6px; }
+  .kz-br-sm { display: none; }
+}
+.kz-mv-player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

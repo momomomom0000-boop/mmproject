@@ -1,0 +1,628 @@
+/* =========================================
+   Music（キリンジの音楽性）セクション用CSS
+   ========================================= */
+.music-pattern-c {
+  background-color: #d66747; /* 背景オレンジ */
+  color: #fff;
+  padding: 56px 40px 72px;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  scroll-margin-top: var(--header-height-scrolled, 76px); /* 固定ヘッダー分のアンカー余白 */
+}
+
+.music-c-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.music-c-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  padding-bottom: 14px;
+  margin-bottom: 40px;
+}
+
+.music-c-header h2 {
+  font-family: "Georgia", serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.music-c-header h2 span {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* ステップ全体のコンテナ */
+.music-c-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 各行：カード + 縦書きキャプション */
+.music-c-row {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 72%;
+  max-width: 620px;
+}
+
+.music-c-row.is-left {
+  align-self: flex-start;
+}
+
+.music-c-row.is-right {
+  align-self: flex-end;
+}
+
+/* カード本体 */
+.music-c-card {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 12px;
+  padding: 28px 32px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.music-c-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+  margin: 0 0 10px;
+}
+
+.music-c-card h3 {
+  font-family: "Shippori Mincho", "Yu Mincho", serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.music-c-text {
+  font-size: 13.5px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  margin: 0;
+  opacity: 0.95;
+}
+
+/* 右端の縦書き英語キャプション */
+.music-c-vertical-wrap {
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.music-c-vertical-caption {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: "Georgia", serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+/* カード間の斜め破線 */
+.music-c-connector {
+  width: 180px;
+  margin: -6px auto;
+  display: flex;
+  justify-content: center;
+}
+
+.music-c-connector svg {
+  width: 100%;
+  height: auto;
+}
+
+/* スマホ対応（768px以下は縦積み） */
+@media (max-width: 768px) {
+  .music-pattern-c {
+    padding: 40px 20px 56px;
+  }
+
+  .music-c-row {
+    width: 100%;
+  }
+
+  .music-c-row.is-left,
+  .music-c-row.is-right {
+    align-self: stretch;
+  }
+
+  .music-c-card {
+    padding: 22px 20px;
+  }
+
+  .music-c-connector {
+    width: 120px;
+    margin: 0 auto;
+  }
+}
+
+/* =========================================
+   Music内：「こんなときにはこの曲！」
+   ========================================= */
+.music-mood-wrap {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px dashed rgba(255, 248, 242, 0.35);
+}
+
+.music-mood-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.music-mood-title {
+  margin: 0;
+  font-family: "Shippori Mincho", "Noto Serif JP", serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #fff8f2;
+}
+
+.music-mood-sub {
+  margin: 8px 0 0;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 248, 242, 0.85);
+}
+
+/* インタラクティブ・ステージ */
+.music-mood-stage {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 248, 242, 0.28);
+  background-color: rgba(168, 62, 41, 0.38);
+  box-shadow: inset 0 2px 12px rgba(55, 16, 8, 0.2);
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.music-mood-corner {
+  position: absolute;
+  pointer-events: none;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 248, 242, 0.45);
+  z-index: 2;
+}
+
+.music-mood-corner--tl {
+  top: 12px;
+  left: 16px;
+}
+
+.music-mood-corner--br {
+  bottom: 12px;
+  right: 16px;
+}
+
+/* ブロブ＆チャーム本体 */
+.blob-entity {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  cursor: grab;
+  transition: filter 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.blob-entity.is-charm {
+  cursor: pointer;
+}
+
+.blob-entity:active {
+  cursor: grabbing;
+}
+
+.blob-entity svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 22px rgba(92, 27, 15, 0.22));
+  transition: filter 0.3s ease;
+}
+
+.blob-entity.is-charm svg {
+  filter: drop-shadow(0 5px 11px rgba(82, 22, 12, 0.18));
+}
+
+.blob-entity.is-hovered svg {
+  filter: drop-shadow(0 16px 32px rgba(65, 16, 8, 0.34));
+}
+
+.blob-path {
+  transition: stroke-width 0.25s ease, fill 0.25s ease;
+}
+
+.blob-entity.is-hovered .blob-path {
+  stroke-width: 3.4px;
+}
+
+.blob-text-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.blob-text-wrap.align-left {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 28px;
+}
+
+.blob-text-wrap.align-right {
+  align-items: flex-end;
+  text-align: right;
+  padding-right: 28px;
+}
+
+.blob-text-wrap.align-center {
+  align-items: center;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.zine-song-title {
+  font-family: "Shippori Mincho", "Noto Serif JP", serif;
+  font-weight: 700;
+  color: #fff8f2;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 8px rgba(35, 15, 12, 0.18);
+  margin-bottom: 6px;
+}
+
+.zine-song-desc {
+  font-family: "Shippori Mincho", "Noto Serif JP", serif;
+  color: rgba(255, 248, 242, 0.92);
+  line-height: 1.55;
+}
+
+/* カーソルオーラ */
+.music-cursor-aura {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: radial-gradient(circle, rgba(255, 248, 242, 0.22) 0%, rgba(255, 248, 242, 0.06) 45%, rgba(255, 248, 242, 0) 72%);
+  border: 1px dashed rgba(255, 248, 242, 0.28);
+  opacity: 0;
+  transition: opacity 0.25s ease, width 0.2s ease, height 0.2s ease;
+  z-index: 40;
+}
+
+/* 下部コントロールバー */
+.music-mood-controls {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 248, 242, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.music-mood-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.music-mood-reset-btn {
+  padding: 8px 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 248, 242, 0.5);
+  background: transparent;
+  color: #fff8f2;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.music-mood-reset-btn:hover {
+  background-color: rgba(255, 248, 242, 0.16);
+}
+
+.music-mood-reset-btn:active {
+  transform: scale(0.95);
+}
+
+.music-mood-hint {
+  font-size: 11px;
+  color: rgba(255, 248, 242, 0.72);
+}
+
+.music-mood-slider-box {
+  background-color: rgba(128, 42, 26, 0.45);
+  border: 1px solid rgba(255, 248, 242, 0.18);
+  border-radius: 16px;
+  padding: 8px 16px;
+}
+
+.music-mood-slider-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 12px;
+  color: rgba(255, 248, 242, 0.92);
+}
+
+.music-mood-slider-val {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  min-width: 28px;
+  text-align: right;
+}
+
+input[type="range"].zine-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 110px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 248, 242, 0.28);
+  outline: none;
+}
+
+input[type="range"].zine-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff8f2;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(80, 20, 10, 0.35);
+}
+
+/* モーダル */
+.music-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: rgba(61, 21, 13, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.music-modal.hidden-modal {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.music-modal.visible-modal {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.music-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 24px;
+  padding: 28px;
+  border: 2px solid #fff8f2;
+  color: #fff8f2;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.music-modal.hidden-modal .music-modal-card {
+  transform: translateY(20px) scale(0.96);
+  opacity: 0;
+}
+
+.music-modal.visible-modal .music-modal-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.music-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.music-modal-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  background-color: rgba(255, 248, 242, 0.16);
+  border: 1px solid rgba(255, 248, 242, 0.3);
+}
+
+.music-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 248, 242, 0.16);
+  color: #fff8f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.music-modal-close:hover {
+  background-color: rgba(255, 248, 242, 0.3);
+}
+
+.music-modal-mood {
+  margin: 0 0 8px;
+  font-family: "Shippori Mincho", "Noto Serif JP", serif;
+  font-size: 14px;
+  color: rgba(255, 248, 242, 0.9);
+}
+
+.music-modal-title {
+  margin: 0 0 14px;
+  font-family: "Shippori Mincho", "Noto Serif JP", serif;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.music-modal-meta {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 12px;
+  color: rgba(255, 248, 242, 0.78);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 248, 242, 0.25);
+}
+
+.music-modal-notes {
+  margin: 0 0 24px;
+  font-family: "Shippori Mincho", "Noto Serif JP", serif;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: rgba(255, 248, 242, 0.95);
+}
+
+/* 疑似プレイヤー */
+.music-player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background-color: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(255, 248, 242, 0.16);
+}
+
+.music-player-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: #fff8f2;
+  color: #4a251d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.music-player-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-player-info {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.music-player-time {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  opacity: 0.82;
+}
+
+.music-player-bar-bg {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: rgba(255, 248, 242, 0.22);
+  overflow: hidden;
+}
+
+.music-player-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: #fff8f2;
+  transition: width 0.2s linear;
+}
+
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+.music-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  opacity: 0.3;
+  transition: opacity 0.2s ease;
+}
+
+.eq-bar {
+  width: 4px;
+  height: 100%;
+  border-radius: 999px;
+  background-color: #fff8f2;
+  transform-origin: bottom;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+.eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.75s; }
+.eq-bar:nth-child(3) { animation-delay: 0.4s; animation-duration: 1.05s; }
+.eq-bar:nth-child(4) { animation-delay: 0.15s; animation-duration: 0.85s; }
+
+/* スマホ調整 */
+@media (max-width: 768px) {
+  .music-mood-stage {
+    height: 540px;
+  }
+  .music-mood-corner--br,
+  .music-mood-hint {
+    display: none;
+  }
+  .music-mood-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .music-mood-controls-left {
+    justify-content: center;
+  }
+  .music-mood-slider-label {
+    justify-content: center;
+  }
+}
